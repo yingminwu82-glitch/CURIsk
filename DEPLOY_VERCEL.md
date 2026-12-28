@@ -64,6 +64,31 @@ curl https://curisk.vercel.app/member-b/health                   # member B · A
 curl https://curisk.vercel.app/gateway/health                    # integration gateway + upstream probes
 ```
 
+## Demo data seeding
+
+The deployed site should look the same as a local run (`http://localhost:8000`). Because the Vercel bundle is read-only, each service restores a bundled gzipped SQLite snapshot into `/tmp` on cold start, before the FastAPI app is imported:
+
+| Service | Seed snapshot | Restored to | Entrypoint |
+|---------|---------------|-------------|------------|
+| `system` | `Agent5,6/backend/seed/fraud_radar_seed.db.gz` | `/tmp/curisk-system.db` | `Agent5,6/index.py` |
+| `member_a` | `agent1,2/seed/agent1_seed.db.gz`, `agent2_seed.db.gz` | `/tmp/agent1_seed.db`, `/tmp/agent2_seed.db` | `agent1,2/vercel_app.py` |
+| `member_b` | `agent 3,4/member_b/seed/fraud_radar_seed.db.gz` | `/tmp/curisk-agent34.db` | `agent 3,4/vercel_app.py` |
+
+- `system` snapshot carries the monitoring targets, documents, events, evidence, alerts, orchestrator tasks and risk cases shown on the Main Dashboard.
+- An explicit `DATABASE_URL`, `AGENT1_DATABASE_URL`, `AGENT2_DATABASE_URL` or `AGENT34_DATABASE_PATH` environment variable always wins over the seed.
+- To refresh the seeded demo data, replace the snapshot from the local database, e.g.:
+
+```python
+import gzip, shutil, sqlite3
+src = sqlite3.connect("Agent5,6/backend/fraud_radar.db")
+dst = sqlite3.connect("/tmp/snapshot.db")
+src.backup(dst); dst.close(); src.close()
+with open("/tmp/snapshot.db", "rb") as fi, gzip.open("Agent5,6/backend/seed/fraud_radar_seed.db.gz", "wb", compresslevel=9) as fo:
+    shutil.copyfileobj(fi, fo)
+```
+
+The seed is a cold-start snapshot: changes made on one serverless instance are not shared with other instances or preserved after the instance is recycled. Set hosted database variables (below) for durable multi-instance data.
+
 ## Data persistence
 
 The repository uses local SQLite and JSON-file demo storage. Vercel serverless functions are not durable across cold starts or concurrent instances.
