@@ -1,0 +1,32 @@
+[
+  {
+    "source_id": "mock_news",
+    "source_name": "示例财经新闻",
+    "source_type": "news",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "shared/mock_data/feeds/news_initial.json",
+    "config": {"synthetic": true}
+  },
+  {
+    "source_id": "mock_announcements",
+    "source_name": "示例上市公司公告",
+    "source_type": "announcement",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "shared/mock_data/feeds/announcements_initial.json",
+    "config": {"synthetic": true}
+  },
+  {
+    "source_id": "mock_regulator",
+    "source_name": "示例监管机构公告",
+    "source_type": "regulator",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 7200,
+    "endpoint": "shared/mock_data/feeds/regulator_initial.json",
+    "config": {"synthetic": true}
+  }
+]

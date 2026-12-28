@@ -1,0 +1,113 @@
+{
+  "note": "Synthetic labeled cases for Member A's Day 9-10 report. These are not real-world accuracy benchmarks.",
+  "cases": [
+    {
+      "case_id": "shared_alias",
+      "text": "星河智能发布公告。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "ambiguous",
+        "ent_xinghe_002": "ambiguous"
+      }
+    },
+    {
+      "case_id": "code_resolves_xinghe_002",
+      "text": "星河智能（MOCK-0002.XSHG）发布公告。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "ambiguous",
+        "ent_xinghe_002": "direct"
+      }
+    },
+    {
+      "case_id": "code_resolves_xinghe_001",
+      "text": "星河智能（MOCK-0001.XSHG）发布公告。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "direct",
+        "ent_xinghe_002": "ambiguous"
+      }
+    },
+    {
+      "case_id": "unique_legal_name_xinghe_002",
+      "text": "星河智能科技有限公司与示例银行签署战略合作协议。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "unmatched",
+        "ent_xinghe_002": "direct"
+      }
+    },
+    {
+      "case_id": "unique_legal_name_xinghe_001",
+      "text": "星河智能股份有限公司发布年度业绩预告。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "direct",
+        "ent_xinghe_002": "unmatched"
+      }
+    },
+    {
+      "case_id": "unique_alias_xinghe_001",
+      "text": "星河智造发布新品。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "direct",
+        "ent_xinghe_002": "unmatched"
+      }
+    },
+    {
+      "case_id": "unique_alias_xinghe_002",
+      "text": "星科智能发布公告。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "unmatched",
+        "ent_xinghe_002": "direct"
+      }
+    },
+    {
+      "case_id": "industry_only",
+      "text": "智能制造行业观察：供应链数字化进入新阶段。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "unmatched",
+        "ent_xinghe_002": "unmatched"
+      }
+    },
+    {
+      "case_id": "indirect_supplier",
+      "text": "远航供应链有限公司披露重大物流服务合同。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "indirect",
+        "ent_xinghe_002": "unmatched"
+      }
+    },
+    {
+      "case_id": "indirect_director",
+      "text": "陈星河出席行业会议并发表演讲。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "indirect",
+        "ent_xinghe_002": "unmatched"
+      }
+    },
+    {
+      "case_id": "unrelated_company",
+      "text": "未登记企业有限公司发布公告。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "unmatched",
+        "ent_xinghe_002": "unmatched"
+      }
+    },
+    {
+      "case_id": "both_direct",
+      "text": "星河智能科技有限公司与星河智能股份有限公司签署战略合作协议。",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "direct",
+        "ent_xinghe_002": "direct"
+      }
+    }
+  ]
+}

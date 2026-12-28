@@ -1,0 +1,22 @@
+[
+  {
+    "event_id": "MOCK-evt-fin-1",
+    "entity_id": "MOCK-E1",
+    "event_type": "financial_distress",
+    "event_time": "2026-01-10T00:00:00Z",
+    "description": "MOCK: liquidity warning",
+    "event_cluster_id": null,
+    "evidence_ids": ["MOCK-evid-fin-1"],
+    "structured_attributes": {}
+  },
+  {
+    "event_id": "MOCK-evt-legal-1",
+    "entity_id": "MOCK-E1",
+    "event_type": "lawsuit",
+    "event_time": "2026-01-11T00:00:00Z",
+    "description": "MOCK: class action filing",
+    "event_cluster_id": null,
+    "evidence_ids": ["MOCK-evid-legal-1"],
+    "structured_attributes": {}
+  }
+]

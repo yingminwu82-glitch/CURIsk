@@ -1,0 +1,118 @@
+/* Agent 6 Modules 01–03 UI upgrade — navigation, metric cards, chart cards and Cytoscape graph.
+   Scoped under .a6-shell so Agent 5, Orchestrator, Monitoring and Main Dashboard are unaffected. */
+
+.a6-page-eyebrow{display:block;font-size:9px;font-weight:700;letter-spacing:1.4px;color:#55d7b9;margin-bottom:4px}
+.a6-page .ep-page-head h2{font-family:Manrope,var(--font-sans,sans-serif);font-size:20px;letter-spacing:-.4px;margin:0 0 4px}
+.a6-page .ep-page-head p{font-size:11px;color:#8fa2b3;line-height:1.55;max-width:980px}
+.a6-content{gap:14px}
+.a6-page{display:flex;flex-direction:column;gap:14px}
+
+/* Sidebar module groups */
+.a6-nav-group{display:flex;flex-direction:column;gap:4px}
+.a6-nav-group-label{font-size:8px;font-weight:700;letter-spacing:1.1px;color:#5f7589;padding:8px 6px 3px;text-transform:uppercase}
+.a6-nav-text b{font-size:12px}
+.a6-nav-text small{font-size:9px;line-height:1.4}
+.a6-nav-item{padding:8px 8px;align-items:flex-start}
+
+/* Module secondary navigation */
+.a6-subnav{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border:1px solid #203144;border-radius:11px;background:#0b1927;position:sticky;top:62px;z-index:4;box-shadow:0 4px 14px rgba(2,8,14,.22)}
+.a6-subnav-item{display:flex;align-items:center;gap:7px;border:1px solid transparent;border-radius:8px;background:transparent;color:#9fb0c0;padding:8px 11px;font-size:11px;font-weight:600;line-height:1.2;transition:background .12s ease,border-color .12s ease,color .12s ease}
+.a6-subnav-item:hover{background:#101f2e;border-color:#1c2e42;color:#e2eaf1}
+.a6-subnav-item.active{background:#102c31;border-color:#1f6f66;color:#7ce3ca;box-shadow:inset 0 0 0 1px rgba(85,215,185,.08)}
+.a6-subnav-index{font-family:ui-monospace,Consolas,monospace;font-size:9px;color:#5f7a8e}
+.a6-subnav-item.active .a6-subnav-index{color:#55d7b9}
+.a6-subnav-icon{flex:none;opacity:.9}
+.a6-subnav-label{white-space:nowrap}
+
+/* Unified metric cards (legacy Fraud Radar metric card structure adapted to Agent 6 data) */
+.a6-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.a6-metric-grid-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.a6-metric-card{position:relative;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#0f2030 0%,#0c1a28 100%);border:1px solid #203144;border-radius:11px;padding:12px 13px;min-width:0;overflow:hidden}
+.a6-metric-card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#6fb4e8;opacity:.85}
+.a6-metric-card.tone-green:before{background:#55d7b9}
+.a6-metric-card.tone-amber:before{background:#f3c58a}
+.a6-metric-card.tone-red:before{background:#ff6b6f}
+.a6-metric-card.tone-purple:before{background:#b79cf0}
+.a6-metric-card.tone-neutral:before{background:#8fa2b3}
+.a6-metric-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.a6-metric-label{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8fa2b3;line-height:1.4}
+.a6-metric-icon{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;background:#14283b;color:#8fc3ec;border:1px solid #233c52}
+.a6-metric-card.tone-green .a6-metric-icon{background:#102c2a;color:#6fe0c3;border-color:#1f5a52}
+.a6-metric-card.tone-amber .a6-metric-icon{background:#2d2518;color:#f3c58a;border-color:#5f4b2a}
+.a6-metric-card.tone-red .a6-metric-icon{background:#301c22;color:#ff898d;border-color:#66343b}
+.a6-metric-card.tone-purple .a6-metric-icon{background:#211c35;color:#c7b4f5;border-color:#42386a}
+.a6-metric-value{font-family:Manrope,var(--font-sans,sans-serif);font-size:22px;font-weight:700;letter-spacing:-.5px;color:#e9f0f6;line-height:1.15;overflow-wrap:anywhere}
+.a6-metric-foot{display:flex;flex-direction:column;gap:3px;min-width:0}
+.a6-metric-hint{font-size:9px;line-height:1.45;color:#8a9daf;overflow-wrap:anywhere}
+.a6-metric-tag{align-self:flex-start;font-size:8px;font-weight:700;letter-spacing:.4px;color:#8fa2b3;border:1px solid #273c50;border-radius:20px;padding:1px 6px;background:#0b1724}
+
+/* Chart cards */
+.a6-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.a6-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.a6-chart-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.a6-chart-card{display:flex;flex-direction:column;gap:8px;background:#0b1927;border:1px solid #203144;border-radius:11px;padding:12px 13px;min-width:0}
+.a6-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.a6-chart-title-wrap{min-width:0}
+.a6-chart-title-wrap h4{margin:0;font-family:Manrope,var(--font-sans,sans-serif);font-size:12px;font-weight:700;color:#e3ebf2;letter-spacing:-.1px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.a6-chart-title-wrap p{margin:4px 0 0;font-size:9.5px;line-height:1.55;color:#8296a8;max-width:860px}
+.a6-chart-tag{font-size:8px;font-weight:700;letter-spacing:.35px;color:#7fbfd8;background:#0e2634;border:1px solid #1d4a60;border-radius:20px;padding:1px 7px;white-space:nowrap}
+.a6-chart-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.a6-chart-legend{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center}
+.a6-chart-legend-item{display:inline-flex;align-items:center;gap:5px;font-size:9px;color:#a9b9c8}
+.a6-legend-dot{display:inline-block;width:7px;height:7px;border-radius:2px;flex:none}
+.a6-legend-line{display:inline-block;width:16px;height:0;border-top:2px solid #6fb4e8;flex:none}
+.a6-legend-line.dashed{border-top-style:dashed}
+.a6-legend-shape{display:inline-block;width:9px;height:9px;border:2px solid #6fb4e8;flex:none}
+.a6-legend-shape.round{border-radius:50%}
+.a6-legend-shape.diamond{transform:rotate(45deg);width:7px;height:7px}
+.a6-legend-shape.hex{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#2b2418}
+.a6-chart-body{min-width:0;display:flex;flex-direction:column;gap:8px}
+.a6-echart{width:100%;min-width:0}
+.a6-chart-state{display:grid;place-items:center;min-height:150px;text-align:center;border:1px dashed #24384c;border-radius:9px;background:#0a1724;padding:18px;font-size:10px;line-height:1.55;color:#8fa2b3}
+.a6-chart-error{margin:0}
+
+/* Cytoscape relationship graph */
+.a6-cy-block{display:flex;flex-direction:column;gap:8px}
+.a6-cy-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.a6-cy-toolbar-actions{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.a6-cy-canvas-wrap{position:relative;border:1px solid #203144;border-radius:11px;overflow:hidden;background:radial-gradient(circle at 50% 46%,#0f2436 0%,#0a1724 68%,#081320 100%)}
+.a6-cy-canvas{width:100%;height:520px;outline:none}
+.a6-relgraph-legend{display:grid;gap:6px;padding:9px 11px;border:1px solid #203144;border-radius:9px;background:#0a1724}
+.a6-relgraph-legend-group{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px}
+.a6-relgraph-legend-title{font-size:8px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#6f869a}
+.a6-relgraph-legend-item{display:inline-flex;align-items:center;gap:5px;font-size:9px;color:#b3c2cf}
+
+/* Module 03 scenario selector */
+.a6-scen-selector{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;padding:9px 11px;border:1px solid #203144;border-radius:10px;background:#0b1927}
+.a6-scen-selector .a6-filter select{min-width:280px;max-width:420px}
+
+/* Module 01 / 02 overview layouts */
+.a6-m01-overview,.a6-rc-overview,.a6-rc-risk-view,.a6-rc-dimension-view,.a6-rc-event-view{display:flex;flex-direction:column;gap:12px;min-width:0}
+.a6-rc-currency-block{display:flex;flex-direction:column;gap:10px}
+
+/* Improve chart/toolbar responsiveness inside Agent 6 only */
+.a6-shell .a6-filter{font-size:9px}
+.a6-shell .a6-filter select,.a6-shell .a6-filter input{font-size:11px}
+.a6-shell .rc-chip{font-size:9px}
+.a6-shell .rc-table th{font-size:8.5px}
+.a6-shell .rc-table td{font-size:9.5px}
+.a6-shell .rc-foot{font-size:9.5px}
+.a6-shell .a6-cls-result{border-color:#223a50;background:#0c1a29}
+
+@media (max-width:1280px){
+  .a6-metric-grid-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .a6-overview-grid,.a6-chart-grid,.a6-chart-grid-2{grid-template-columns:1fr}
+}
+@media (max-width:980px){
+  .a6-subnav{position:static;overflow-x:auto;flex-wrap:nowrap;padding:5px}
+  .a6-subnav-item{flex:0 0 auto}
+  .a6-metric-grid,.a6-metric-grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a6-cy-canvas{height:420px}
+}
+@media (max-width:560px){
+  .a6-metric-grid,.a6-metric-grid-6{grid-template-columns:1fr}
+  .a6-metric-value{font-size:20px}
+  .a6-cy-canvas{height:360px}
+  .a6-page .ep-page-head h2{font-size:17px}
+  .a6-scen-selector .a6-filter select{min-width:0;width:100%}
+}

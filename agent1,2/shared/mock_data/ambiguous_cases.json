@@ -1,0 +1,41 @@
+{
+  "note": "Synthetic cases for Agent 2 contract and regression tests.",
+  "cases": [
+    {
+      "case_id": "shared_alias",
+      "text": "星河智能发布公告",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "ambiguous",
+        "ent_xinghe_002": "ambiguous"
+      }
+    },
+    {
+      "case_id": "shared_alias_resolved_by_identifier",
+      "text": "星河智能（MOCK-0002.XSHG）发布公告",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "ambiguous",
+        "ent_xinghe_002": "direct"
+      }
+    },
+    {
+      "case_id": "unique_legal_name",
+      "text": "星河智能科技有限公司与某银行签署战略合作协议",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "unmatched",
+        "ent_xinghe_002": "direct"
+      }
+    },
+    {
+      "case_id": "industry_only_no_entity",
+      "text": "智能制造行业观察：供应链数字化进入新阶段",
+      "target_entity_ids": ["ent_xinghe_001", "ent_xinghe_002"],
+      "expected_decisions": {
+        "ent_xinghe_001": "unmatched",
+        "ent_xinghe_002": "unmatched"
+      }
+    }
+  ]
+}

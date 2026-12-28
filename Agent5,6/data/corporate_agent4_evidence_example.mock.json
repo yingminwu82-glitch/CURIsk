@@ -1,0 +1,46 @@
+[
+  {
+    "evidence_id": "MOCK-evid-fin-1",
+    "event_id": "MOCK-evt-fin-1",
+    "source_url": "https://mock.example/fin",
+    "verification_status": "verified",
+    "source_reliability": 0.9,
+    "published_at": "2026-01-10T00:00:00Z",
+    "verified_at": "2026-01-14T00:00:00Z",
+    "contradiction_group_id": null,
+    "verification_notes": null
+  },
+  {
+    "evidence_id": "MOCK-evid-legal-1",
+    "event_id": "MOCK-evt-legal-1",
+    "source_url": "https://mock.example/legal",
+    "verification_status": "partially_supported",
+    "source_reliability": 0.6,
+    "published_at": "2026-01-11T00:00:00Z",
+    "verified_at": null,
+    "contradiction_group_id": null,
+    "verification_notes": null
+  },
+  {
+    "evidence_id": "MOCK-evid-rep-1",
+    "event_id": "MOCK-evt-rep-1",
+    "source_url": "https://mock.example/rep",
+    "verification_status": "pending",
+    "source_reliability": 0.4,
+    "published_at": "2026-01-12T00:00:00Z",
+    "verified_at": null,
+    "contradiction_group_id": null,
+    "verification_notes": null
+  },
+  {
+    "evidence_id": "MOCK-evid-cyber-1",
+    "event_id": "MOCK-evt-cyber-1",
+    "source_url": "https://mock.example/cyber",
+    "verification_status": "contradicted",
+    "source_reliability": 0.5,
+    "published_at": "2026-01-13T00:00:00Z",
+    "verified_at": null,
+    "contradiction_group_id": "grp-1",
+    "verification_notes": "Conflicts with an independent report"
+  }
+]

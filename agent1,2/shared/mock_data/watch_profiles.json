@@ -1,0 +1,27 @@
+[
+  {
+    "target_id": "target_xinghe",
+    "label": "星河智能监测目标",
+    "company_names": [
+      "星河智能股份有限公司",
+      "星河智能科技有限公司",
+      "星河智能"
+    ],
+    "stock_codes": [
+      "MOCK-0001.XSHG",
+      "MOCK-0002.XSHG"
+    ],
+    "industry": "智能制造",
+    "keywords_include": [
+      "业绩预告",
+      "监管措施",
+      "股权变更"
+    ],
+    "keywords_exclude": [
+      "招聘广告"
+    ],
+    "source_ids": [],
+    "schedule_seconds": 3600,
+    "active": true
+  }
+]

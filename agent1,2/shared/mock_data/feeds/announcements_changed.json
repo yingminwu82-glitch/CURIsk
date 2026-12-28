@@ -1,0 +1,20 @@
+{
+  "documents": [
+    {
+      "source_item_id": "announcement-2001",
+      "url": "https://example.invalid/announcements/2001",
+      "title": "星河智能科技有限公司与示例银行签署战略合作协议（更正）",
+      "content": "星河智能科技有限公司（股票代码：MOCK-0002.XSHG）与示例银行签署战略合作协议。更正说明：原公告中合作期限由三年调整为五年。",
+      "published_at": "2025-01-18T16:00:00+08:00",
+      "language": "zh"
+    },
+    {
+      "source_item_id": "announcement-2002",
+      "url": "https://example.invalid/announcements/2002",
+      "title": "远航供应链有限公司关于重大合同的公告",
+      "content": "远航供应链有限公司披露一项重大物流服务合同。该合同的履行预计对公司的年度营业收入产生积极影响。",
+      "published_at": "2025-01-18T17:30:00+08:00",
+      "language": "zh"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "system": {
+      "root": "Agent5,6/",
+      "framework": "fastapi",
+      "entrypoint": "index:app",
+      "buildCommand": "npm --prefix frontend ci && npm --prefix frontend run build",
+      "functions": {
+        "index.py": {
+          "includeFiles": "frontend/dist/**",
+          "maxDuration": 60
+        }
+      },
+      "bindings": [
+        {
+          "type": "service",
+          "service": "integration",
+          "format": "url",
+          "env": "CURISK_GATEWAY_SERVICE_URL"
+        }
+      ]
+    },
+    "member_a": {
+      "root": "agent1,2/",
+      "framework": "fastapi",
+      "entrypoint": "vercel_app:app",
+      "functions": {
+        "vercel_app.py": {
+          "includeFiles": "**/*",
+          "maxDuration": 60
+        }
+      }
+    },
+    "member_b": {
+      "root": "agent 3,4/",
+      "framework": "fastapi",
+      "entrypoint": "vercel_app:app",
+      "functions": {
+        "vercel_app.py": {
+          "includeFiles": "**/*",
+          "maxDuration": 60
+        }
+      }
+    },
+    "integration": {
+      "root": ".",
+      "framework": "fastapi",
+      "entrypoint": "integration_vercel:app",
+      "functions": {
+        "integration_vercel.py": {
+          "includeFiles": "**/*",
+          "maxDuration": 60
+        }
+      },
+      "bindings": [
+        {
+          "type": "service",
+          "service": "member_a",
+          "format": "url",
+          "env": "CURISK_MEMBER_A_SERVICE_URL"
+        },
+        {
+          "type": "service",
+          "service": "member_b",
+          "format": "url",
+          "env": "CURISK_MEMBER_B_SERVICE_URL"
+        },
+        {
+          "type": "service",
+          "service": "system",
+          "format": "url",
+          "env": "CURISK_MEMBER_C_SERVICE_URL"
+        }
+      ]
+    }
+  },
+  "rewrites": [
+    { "source": "/agent1", "destination": { "service": "member_a" } },
+    { "source": "/agent1/(.*)", "destination": { "service": "member_a" } },
+    { "source": "/agent2", "destination": { "service": "member_a" } },
+    { "source": "/agent2/(.*)", "destination": { "service": "member_a" } },
+    { "source": "/member-b", "destination": { "service": "member_b" } },
+    { "source": "/member-b/(.*)", "destination": { "service": "member_b" } },
+    { "source": "/gateway", "destination": { "service": "integration" } },
+    { "source": "/gateway/(.*)", "destination": { "service": "integration" } },
+    { "source": "/(.*)", "destination": { "service": "system" } }
+  ]
+}

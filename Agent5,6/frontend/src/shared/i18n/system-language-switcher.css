@@ -1,0 +1,63 @@
+.system-language-switcher {
+  position: relative;
+  display: inline-flex;
+  z-index: 30;
+}
+
+.system-language-button {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 9px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #172b45);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.system-language-button:hover,
+.system-language-button.open {
+  border-color: #5487c7;
+}
+
+.system-language-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  min-width: 150px;
+  padding: 5px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(23, 43, 69, .14);
+}
+
+.system-language-option {
+  width: 100%;
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #172b45;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.system-language-option:hover,
+.system-language-option.active {
+  border-color: #c6d7ec;
+  background: #edf4fc;
+  color: #285d9f;
+}
+
+.system-language-option svg { color: #356fc0; }

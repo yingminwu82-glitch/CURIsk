@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-27T05:06:30.698959+00:00",
+  "scope": "Fraud Radar 2.0 member A, Day 1-10",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "tests": {
+    "command": "C:\\Users\\qzyje\\Desktop\\BS\\.venv\\Scripts\\python.exe -m pytest -q",
+    "returncode": 0,
+    "summary": "22 passed, 2 warnings in 4.33s"
+  },
+  "metrics": {
+    "monitoring_coverage": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "entity_matching_accuracy": {
+      "value": 1.0,
+      "numerator": 24,
+      "denominator": 24
+    },
+    "entity_matching_case_accuracy": {
+      "value": 1.0,
+      "numerator": 12,
+      "denominator": 12
+    },
+    "graph_provenance_coverage": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "agent1_scenario_latency_ms": 131.38,
+    "entity_matching_latency_ms": 80.92,
+    "review_required_pairs": 4
+  },
+  "datasets": {
+    "monitoring_sources": 3,
+    "evaluation_cases": 12,
+    "evaluation_target_pairs": 24
+  },
+  "scenario": {
+    "first_run": {
+      "new_documents": 6,
+      "updated_documents": 0,
+      "unchanged_documents": 0
+    },
+    "second_run": {
+      "new_documents": 2,
+      "updated_documents": 1,
+      "unchanged_documents": 2
+    },
+    "expected_second_run": {
+      "new_documents": 2,
+      "updated_documents": 1,
+      "unchanged_documents": 2
+    },
+    "incremental_counts_ok": true,
+    "decision_distribution": {
+      "ambiguous": 4,
+      "direct": 8,
+      "unmatched": 10,
+      "indirect": 2
+    },
+    "mismatches": [],
+    "graph_path_expected_ok": true,
+    "pending_relation_gating_ok": true
+  },
+  "out_of_scope": [
+    "Event Detection Precision: member B",
+    "Evidence Verification Accuracy: member B",
+    "Risk Scoring Consistency: member C",
+    "Alert Precision: member C"
+  ]
+}

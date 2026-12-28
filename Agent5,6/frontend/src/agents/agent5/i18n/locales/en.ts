@@ -1,0 +1,113 @@
+/**
+ * English (en) — source language of the Agent 5 workspace.
+ *
+ * Most message keys ARE the English display strings (gettext-style), so `t('Overview')` resolves to
+ * 'Overview'. This file holds explicit English entries for *semantic* keys that are used for dynamic
+ * system-controlled labels (API enum values mapped to a display label, never sent back to the API).
+ */
+export const en: Record<string, string> = {
+  // Evidence verification states (API enum → display label)
+  'status.VERIFIED': 'Verified',
+  'status.PARTIALLY_SUPPORTED': 'Partially Supported',
+  'status.PENDING': 'Pending',
+  'status.CONTRADICTED': 'Contradicted',
+  'status.NOT_RECORDED': 'Not recorded (legacy)',
+  // Claim verification statuses
+  'claim.SUPPORTED': 'Supported',
+  'claim.PARTIALLY_SUPPORTED': 'Partially Supported',
+  'claim.PENDING_VERIFICATION': 'Pending Verification',
+  'claim.CONTRADICTED': 'Contradicted',
+  'claim.INSUFFICIENT_EVIDENCE': 'Insufficient Evidence',
+  // Persistent-claim lifecycle statuses
+  'lifecycle.NEW': 'New',
+  'lifecycle.PENDING': 'Pending',
+  'lifecycle.SUPPORTED': 'Supported',
+  'lifecycle.PARTIALLY_SUPPORTED': 'Partially Supported',
+  'lifecycle.CONTRADICTED': 'Contradicted',
+  'lifecycle.RESOLVED': 'Resolved',
+  'lifecycle.INACTIVE': 'Inactive',
+  'lifecycle.UNCERTAIN': 'Uncertain',
+  // Claim change types
+  'change.NEW_CLAIM': 'New claim',
+  'change.CONTINUING_CLAIM': 'Continuing',
+  'change.STATUS_UPGRADED': 'Status upgraded',
+  'change.STATUS_DOWNGRADED': 'Status downgraded',
+  'change.CONTRADICTION_ADDED': 'Contradiction added',
+  'change.CONTRADICTION_REMOVED': 'Contradiction removed',
+  'change.CONFLICT_RESOLVED': 'Conflict resolved',
+  'change.RESOLVED': 'Resolved',
+  'change.INACTIVE': 'Inactive',
+  'change.NOT_OBSERVED': 'Not observed',
+  'change.UNCERTAIN_MATCH': 'Uncertain match',
+  'change.EVIDENCE_CHANGED': 'Evidence changed',
+  'change.INSUFFICIENT_COVERAGE': 'Insufficient coverage',
+  // Evidence role / attention severity
+  'role.SUPPORTING': 'Supporting',
+  'role.CONTRADICTING': 'Contradicting',
+  'role.PENDING': 'Pending',
+  'role.UNKNOWN': 'Unknown',
+  'severity.DESCRIPTIVE_HIGH': 'High attention',
+  'severity.DESCRIPTIVE_MEDIUM': 'Medium attention',
+  'severity.DESCRIPTIVE_LOW': 'Low attention',
+  // Source independence / traceability
+  'independence.MULTIPLE_INDEPENDENT_SOURCES': 'Multiple independent sources',
+  'independence.SINGLE_SOURCE': 'Single source',
+  'independence.REPRINT_DETECTED': 'Reprint detected',
+  'independence.UNKNOWN': 'Unknown (no metadata)',
+  'independence.CONFIRMED_MULTIPLE_INDEPENDENT_SOURCES': 'Confirmed multiple independent sources',
+  'independence.UNKNOWN_OR_UNCONFIRMED': 'Unknown / unconfirmed',
+  'independence.NOT_APPLICABLE': 'Not applicable',
+  'traceability.FULLY_TRACEABLE': 'Fully traceable',
+  'traceability.PARTIALLY_TRACEABLE': 'Partially traceable',
+  'traceability.NOT_TRACEABLE': 'Not traceable',
+  // Resolution
+  'resolution.EFFECTIVE': 'EFFECTIVE',
+  'resolution.PENDING_EFFECTIVE': 'PENDING_EFFECTIVE',
+  'resolution.MANUAL_VERIFICATION': 'MANUAL_VERIFICATION',
+  'resolution.EVIDENCE_BACKED': 'Evidence backed',
+  'resolutionType.ISSUE_REMEDIATED': 'Issue remediated',
+  'resolutionType.REGULATORY_MATTER_CLOSED': 'Regulatory matter closed',
+  'resolutionType.CONTRACTUAL_DISPUTE_SETTLED': 'Contractual dispute settled',
+  'resolutionType.INCIDENT_CONTAINED': 'Incident contained',
+  'resolutionType.FALSE_POSITIVE_CONFIRMED': 'False positive confirmed',
+  'resolutionType.OTHER': 'Other',
+  // Evidence tiers (semantics preserved: OBSERVED / INFERRED / HYPOTHETICAL)
+  'tier.OBSERVED': 'OBSERVED',
+  'tier.INFERRED': 'INFERRED',
+  'tier.HYPOTHETICAL': 'HYPOTHETICAL',
+  // Data nature
+  'nature.HYPOTHETICAL': 'HYPOTHETICAL scenario — not observed company data',
+  'nature.MOCK': 'MOCK demo entity — not a real company',
+  'nature.REAL': 'REAL data',
+  // Change direction
+  'dir.INCREASED': 'Increased',
+  'dir.DECREASED': 'Decreased',
+  'dir.UNCHANGED': 'Unchanged',
+  'dir.NOT_COMPARABLE': 'Not comparable',
+  'dir.increase': 'Increase',
+  'dir.decrease': 'Decrease',
+  'dir.unchanged': 'Unchanged',
+  'dir.unavailable': 'Unavailable',
+  // Risk dimensions (full + short chip labels)
+  'dim.financial_risk': 'Financial Risk',
+  'dim.legal_regulatory_risk': 'Legal & Regulatory Risk',
+  'dim.reputation_risk': 'Reputation Risk',
+  'dim.operational_risk': 'Operational Risk',
+  'dim.transaction_risk': 'Transaction Risk',
+  'dim.cyber_network_risk': 'Cyber & Network Risk',
+  'dimShort.financial_risk': 'Financial',
+  'dimShort.legal_regulatory_risk': 'Legal & Regulatory',
+  'dimShort.reputation_risk': 'Reputation',
+  'dimShort.operational_risk': 'Operational',
+  'dimShort.transaction_risk': 'Transaction',
+  'dimShort.cyber_network_risk': 'Cyber & Network',
+  // Context / misc
+  'context.RECORDED_CONTEXT': 'recorded context',
+  'context.LEGACY': 'legacy',
+  'context.LEGACY_NO_CONTEXT': 'legacy (no context)',
+  'misc.unclassified': 'unclassified',
+  'misc.available': 'available',
+  'misc.unavailable': 'unavailable',
+  'misc.notAvailableNA': 'not available',
+  'misc.noMetadata': 'no metadata',
+}

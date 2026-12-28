@@ -1,0 +1,12 @@
+{
+  "documents": [
+    {
+      "source_item_id": "regulator-3001",
+      "url": "https://example.invalid/regulator/3001",
+      "title": "关于对星河智能股份有限公司采取监管措施的公告",
+      "content": "监管部门对星河智能股份有限公司采取出具警示函的监管措施，原因是公司相关信息披露存在不及时情形。",
+      "published_at": "2025-01-19T11:00:00+08:00",
+      "language": "zh"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "entity_id": "ent_xinghe_001",
+    "entity_kind": "company",
+    "company_name": "星河智能股份有限公司",
+    "aliases": [
+      {"name": "星河智能", "alias_type": "short_name", "is_confirmed": true, "source": "mock"},
+      {"name": "星河智造", "alias_type": "brand", "is_confirmed": true, "source": "mock"},
+      {"name": "Xinghe Intelligent", "alias_type": "english_name", "is_confirmed": true, "source": "mock"}
+    ],
+    "identifiers": [
+      {"identifier_type": "stock_code", "value": "MOCK-0001.XSHG", "exchange": "MOCK", "is_primary": true},
+      {"identifier_type": "uscc", "value": "MOCKUSCC000000001", "is_primary": true}
+    ],
+    "registration": {
+      "address": "示例市高新区星火路 1 号",
+      "industry": "智能制造",
+      "province": "示例省"
+    },
+    "status": "active"
+  },
+  {
+    "entity_id": "ent_xinghe_002",
+    "entity_kind": "company",
+    "company_name": "星河智能科技有限公司",
+    "aliases": [
+      {"name": "星河智能", "alias_type": "short_name", "is_confirmed": true, "source": "mock"},
+      {"name": "星科智能", "alias_type": "short_name", "is_confirmed": true, "source": "mock"}
+    ],
+    "identifiers": [
+      {"identifier_type": "stock_code", "value": "MOCK-0002.XSHG", "exchange": "MOCK", "is_primary": true},
+      {"identifier_type": "uscc", "value": "MOCKUSCC000000002", "is_primary": true}
+    ],
+    "registration": {
+      "address": "示例市经开区软件大道 2 号",
+      "industry": "软件和信息技术服务",
+      "province": "示例省"
+    },
+    "status": "active"
+  },
+  {
+    "entity_id": "ent_yuanhang_001",
+    "entity_kind": "company",
+    "company_name": "远航供应链有限公司",
+    "aliases": [
+      {"name": "远航供应链", "alias_type": "short_name", "is_confirmed": true, "source": "mock"}
+    ],
+    "identifiers": [
+      {"identifier_type": "stock_code", "value": "MOCK-0003.XSHG", "exchange": "MOCK", "is_primary": true},
+      {"identifier_type": "uscc", "value": "MOCKUSCC000000003", "is_primary": true}
+    ],
+    "registration": {
+      "address": "示例市临港区物流园 3 号",
+      "industry": "供应链服务",
+      "province": "示例省"
+    },
+    "status": "active"
+  },
+  {
+    "entity_id": "ent_chen_xinghe_001",
+    "entity_kind": "person",
+    "company_name": "陈星河",
+    "aliases": [],
+    "identifiers": [],
+    "registration": {
+      "role": "示例自然人"
+    },
+    "status": "active"
+  }
+]

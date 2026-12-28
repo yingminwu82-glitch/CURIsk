@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fraud Radar 2.0 · Member B Evidence Console</title>
+  <style>
+    :root {
+      --navy: #f5f7fa;
+      --panel: #ffffff;
+      --panel-2: #ffffff;
+      --panel-3: #f1f5f9;
+      --line: #e2e8f0;
+      --line-2: #e2e8f0;
+      --ink: #172b45;
+      --ink-2: #42546b;
+      --muted: #64748b;
+      --muted-2: #64748b;
+      --accent: #356fc0;
+      --accent-strong: #356fc0;
+      --blue: #5487c7;
+      --green: #299d72;
+      --green-bg: #e9f7f1;
+      --red: #b42318;
+      --red-bg: #fcebea;
+      --amber: #d98b2b;
+      --amber-bg: #fff6e8;
+      --purple: #5487c7;
+      --purple-bg: #edf4fc;
+      --gray-bg: #f1f5f9;
+      --radius: 12px;
+      --font-body: "DM Sans", "Segoe UI", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-display: "Manrope", "DM Sans", "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--navy); }
+    body {
+      margin: 0;
+      min-width: 360px;
+      background: var(--navy);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 12px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font: inherit; cursor: pointer; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      min-height: 64px;
+      padding: 0 clamp(16px, 4vw, 42px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: rgba(11, 25, 39, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      background: #0c3435;
+      border: 1px solid #145a55;
+      border-radius: 9px;
+    }
+    .radar-mark { width: 18px; height: 18px; border: 1px solid #55d7b9; border-radius: 50%; position: relative; overflow: hidden; }
+    .radar-mark:before { content: ''; position: absolute; left: 50%; top: 50%; width: 1px; height: 9px; background: #55d7b9; transform-origin: top; transform: rotate(35deg); }
+    .radar-mark span { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #5ddbbb; left: 7px; top: 7px; }
+    .radar-mark i { position: absolute; inset: 3px; border: 1px solid #23716b; border-radius: 50%; }
+    .radar-mark i:nth-child(3) { inset: 6px; }
+    .brand-text { display: grid; gap: 1px; min-width: 0; }
+    .brand-text b { font-family: var(--font-display); font-size: 14px; letter-spacing: -.2px; white-space: nowrap; }
+    .brand-text small { color: var(--muted-2); font-size: 8px; letter-spacing: 1.35px; font-weight: 700; white-space: nowrap; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .mode-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px rgba(104, 216, 174, .7); }
+    button.primary {
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 14px;
+      color: #06201f;
+      background: var(--accent-strong);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -.1px;
+    }
+    button.primary:hover { background: var(--accent); }
+    button.primary:disabled { opacity: .6; cursor: wait; }
+    main { max-width: 1440px; margin: 0 auto; padding: 0 clamp(14px, 4vw, 42px) 48px; }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding: 28px 0 18px; }
+    .eyebrow { color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: 1.25px; text-transform: uppercase; }
+    h1 { margin: 7px 0 0; font-family: var(--font-display); font-size: clamp(25px, 3.6vw, 34px); line-height: 1.08; letter-spacing: -1px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--line-2);
+      border-top: 2px solid transparent;
+      border-radius: 10px;
+      padding: 8px 14px 14px;
+    }
+    .stat-card.tone-teal { border-top-color: var(--accent); }
+    .stat-card.tone-red { border-top-color: var(--red); }
+    .stat-card.tone-amber { border-top-color: var(--amber); }
+    .stat-card.tone-slate { border-top-color: #52687e; }
+    .stat-label { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+    .stat-value { margin-top: 4px; font-family: var(--font-display); font-size: 29px; font-weight: 800; line-height: 1; letter-spacing: -1px; color: var(--ink); }
+    .intake-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 22px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+    .intake-bar.hidden { display: none; }
+    .intake-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .intake-label { color: var(--muted-2); font-size: 9px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+    .chip {
+      display: inline-block;
+      max-width: 100%;
+      padding: 2px 7px;
+      border: 1px solid var(--line-2);
+      border-radius: 5px;
+      background: var(--panel-3);
+      color: var(--ink-2);
+      font-size: 10px;
+      line-height: 1.45;
+      vertical-align: middle;
+      overflow-wrap: anywhere;
+    }
+    .chip.amber { background: var(--amber-bg); border-color: #5a4a2a; color: #f3c98f; }
+    .chip.gray { background: var(--gray-bg); border-color: #334356; color: #a9b7c3; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius);
+      padding: 18px 18px 8px;
+    }
+    .panel-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding-bottom: 4px; }
+    .section-kicker { display: block; margin-bottom: 3px; color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .panel-head h2 { margin: 0; font-family: var(--font-display); font-size: 18px; letter-spacing: -.35px; }
+    .panel-meta { color: var(--muted-2); font-size: 10px; white-space: nowrap; }
+    .event-card {
+      margin: 14px 0 16px;
+      padding: 16px 18px 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--line-2);
+      border-left: 2px solid #2f4358;
+      border-radius: 10px;
+    }
+    .event-card.verified { border-left-color: var(--green); }
+    .event-card.partially_supported { border-left-color: var(--blue); }
+    .event-card.pending { border-left-color: var(--amber); }
+    .event-card.contradicted { border-left-color: var(--red); }
+    .event-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .event-main { min-width: 0; }
+    .event-title { margin: 0; font-family: var(--font-display); font-size: 16px; line-height: 1.35; letter-spacing: -.2px; color: var(--ink); }
+    .event-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 3px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge-teal { background: #123336; border-color: #2a5a50; color: #68d8be; }
+    .badge-blue { background: #12203a; border-color: #29406f; color: #9db4ff; }
+    .badge-green { background: var(--green-bg); border-color: #2a5a45; color: var(--green); }
+    .badge-red { background: var(--red-bg); border-color: #6a333d; color: #ff9da2; }
+    .badge-amber { background: var(--amber-bg); border-color: #5a4a2a; color: #f3bd86; }
+    .badge-gray { background: var(--gray-bg); border-color: #344357; color: #a9b7c3; }
+    .badge-purple { background: var(--purple-bg); border-color: #483a73; color: var(--purple); }
+    .event-desc {
+      display: -webkit-box;
+      margin: 11px 0 9px;
+      color: #a9b7c3;
+      font-size: 11.5px;
+      line-height: 1.65;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+    .event-stats { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 10px; }
+    .event-stats strong { margin-right: 3px; color: var(--ink-2); font-family: var(--font-display); font-size: 12px; font-weight: 700; }
+    .timeline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 4px; }
+    .timeline-item { padding: 5px 8px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--panel-3); color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .timeline-item b { color: var(--accent); font-weight: 700; }
+    .alert { margin: 10px 0 0; padding: 9px 11px; border: 1px solid transparent; border-radius: 7px; font-size: 10.5px; line-height: 1.55; }
+    .alert-danger { background: #241316; border-color: #5a2a2e; color: #ffb3b6; }
+    .alert-warn { background: #241d12; border-color: #5a4a2a; color: #f3c98f; }
+    .alert-label { display: block; margin-bottom: 4px; font-size: 9px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; opacity: .9; }
+    .conflict-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-top: 4px; }
+    .conflict-row b { color: #ffd1d3; font-size: 10.5px; }
+    .table-wrap { margin-top: 12px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+    table { width: 100%; min-width: 940px; border-collapse: collapse; font-size: 10.5px; }
+    th {
+      padding: 8px 9px;
+      background: var(--panel-3);
+      border-bottom: 1px solid var(--line-2);
+      color: var(--muted-2);
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: .55px;
+      text-align: left;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    td { padding: 9px 9px; border-bottom: 1px solid #16273a; color: #a9b7c3; vertical-align: top; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: #0e1d2b; }
+    .doc-id { color: var(--ink-2); font-weight: 700; white-space: nowrap; }
+    .rev { margin-top: 2px; color: var(--muted-2); font-size: 9px; white-space: nowrap; }
+    .source-link { color: var(--accent); overflow-wrap: anywhere; }
+    .rel { min-width: 78px; }
+    .rel-score { display: block; margin-bottom: 3px; color: var(--ink-2); font-family: var(--font-display); font-size: 11px; font-weight: 700; }
+    .rel-track { width: 62px; height: 4px; overflow: hidden; border-radius: 4px; background: #1b2b3d; }
+    .rel-fill { display: block; height: 100%; border-radius: 4px; }
+    .rel-high { background: var(--green); }
+    .rel-mid { background: var(--amber); }
+    .rel-low { background: var(--red); }
+    .stance { font-weight: 800; white-space: nowrap; }
+    .stance-support { color: var(--green); }
+    .stance-contradict { color: var(--red); }
+    .stance-neutral { color: var(--muted); }
+    .claim-chip {
+      display: inline-block;
+      margin: 1px 4px 1px 0;
+      padding: 1px 5px;
+      border: 1px solid var(--line-2);
+      border-radius: 4px;
+      background: var(--panel-3);
+      color: var(--ink-2);
+      font-size: 9.5px;
+      white-space: nowrap;
+    }
+    .muted { color: var(--muted); }
+    .empty { padding: 22px 4px; color: var(--muted); font-size: 11px; }
+    .error-box { margin: 14px 0; padding: 12px 14px; border: 1px solid #6a333d; border-radius: 8px; background: var(--red-bg); color: #ffb3b6; white-space: pre-wrap; }
+    @media (max-width: 980px) {
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel { padding: 16px 14px 8px; }
+      .event-card { padding: 14px; }
+    }
+    @media (max-width: 660px) {
+      .topbar { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+      .brand-text small { display: none; }
+      .page-head { align-items: flex-start; flex-direction: column; }
+      .summary-grid { gap: 8px; }
+      .stat-card { padding: 8px 10px 11px; }
+      .stat-value { font-size: 24px; }
+      .panel-head { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .event-head { flex-direction: column; }
+    }
+    @media (max-width: 460px) {
+      .summary-grid { grid-template-columns: 1fr; }
+      .top-actions { width: 100%; justify-content: space-between; }
+    }
+
+    /* Focused entry points used by the main dashboard. Standalone /dashboard
+       keeps the original combined Member B console unchanged. */
+    body[data-agent-view="agent3"] #summary .stat-card:not(:first-child),
+    body[data-agent-view="agent3"] .event-card .event-stats,
+    body[data-agent-view="agent3"] .event-card .timeline,
+    body[data-agent-view="agent3"] .event-card .alert,
+    body[data-agent-view="agent3"] .event-card .table-wrap,
+    body[data-agent-view="agent3"] .event-card .event-head > .badge {
+      display: none;
+    }
+
+    body[data-agent-view="agent4"] #summary .stat-card:first-child,
+    body[data-agent-view="agent4"] #summary .stat-card:last-child,
+    body[data-agent-view="agent4"] #intake {
+      display: none;
+    }
+
+    body[data-agent-view="agent4"] .event-card .event-meta {
+      display: none;
+    }
+    /* Light analytical content with a consistent navy product bar. */
+    .topbar { background: #17263c; border-color: #223650; }
+    .brand-mark { background: #eaf1f8; border-color: #cbd9ea; color: #356fc0; box-shadow: none; }
+    button.primary { border-color: #356fc0; background: #356fc0; color: #fff; }
+    button.primary:hover { background: #285d9f; }
+    .event-card, .table-wrap { background: #fff; border-color: #e2e8f0; }
+    th { background: #f1f5f9; color: #52647b; border-color: #e2e8f0; }
+    td { color: #42546b; border-color: #e2e8f0; }
+    tbody tr:hover td { background: #f8fafc; }
+    .alert-danger, .error-box { background: #fcebea; border-color: #efc5c2; color: #b42318; }
+    .alert-warn { background: #fff6e8; border-color: #f0d9b3; color: #87540f; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><span class="radar-mark"><i></i><i></i><span></span></span></span>
+      <span class="brand-text"><b>Fraud Radar 2.0</b><small>MEMBER B · RISK INTELLIGENCE</small></span>
+    </div>
+    <div class="top-actions">
+      <span class="mode-badge"><span class="mode-dot"></span><span id="modeBadge">connecting…</span></span>
+      <button id="runBtn" class="primary" type="button">Run demo</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <span class="eyebrow">AGENT 3 · EVENT DETECTION &nbsp;→&nbsp; AGENT 4 · EVIDENCE VERIFICATION</span>
+        <h1>Event &amp; Evidence Console</h1>
+      </div>
+    </div>
+
+    <section class="summary-grid" id="summary"></section>
+    <section class="intake-bar hidden" id="intake"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <span class="section-kicker">Event intelligence</span>
+          <h2>Risk events &amp; evidence</h2>
+        </div>
+        <span class="panel-meta" id="eventCount"></span>
+      </div>
+      <div id="events"><div class="empty">Loading mock data…</div></div>
+    </section>
+  </main>
+
+  <script>
+    const agentView = new URLSearchParams(window.location.search).get('view');
+    if (agentView === 'agent3' || agentView === 'agent4') {
+      document.body.dataset.agentView = agentView;
+      document.querySelector('.page-head .eyebrow').textContent = agentView === 'agent3'
+        ? 'AGENT 3 · EVENT DETECTION'
+        : 'AGENT 4 · EVIDENCE VERIFICATION';
+      document.querySelector('.page-head h1').textContent = agentView === 'agent3'
+        ? 'Risk Event Detection'
+        : 'Evidence Verification';
+      document.querySelector('.panel-head .section-kicker').textContent = agentView === 'agent3'
+        ? 'Event detection'
+        : 'Evidence verification';
+      document.querySelector('.panel-head h2').textContent = agentView === 'agent3'
+        ? 'Detected risk events'
+        : 'Verified evidence and contradictions';
+    }
+
+    const DIMENSION_LABELS = {
+      financial_risk: 'Financial Risk · 财务风险',
+      legal_regulatory_risk: 'Legal & Regulatory Risk · 法律与监管风险',
+      reputation_risk: 'Reputation Risk · 声誉风险',
+      operational_risk: 'Operational Risk · 运营风险',
+      transaction_risk: 'Transaction Risk · 交易风险',
+      cyber_network_risk: 'Cyber & Network Risk · 网络安全风险'
+    };
+    const COARSE_DIMENSION = {
+      financial: 'financial_risk',
+      legal_regulatory: 'legal_regulatory_risk',
+      reputational: 'reputation_risk',
+      operational: 'operational_risk',
+      transaction: 'transaction_risk',
+      cyber: 'cyber_network_risk'
+    };
+    const VERIFICATION_LABELS = {
+      verified: 'Verified · 已验证',
+      partially_supported: 'Partially supported · 部分支持',
+      pending: 'Pending · 待验证',
+      contradicted: 'Contradicted · 存在矛盾'
+    };
+    const EVENT_STATUS_LABELS = { new: 'new · 新事件', ongoing: 'ongoing · 持续', update: 'update · 进展' };
+    const SEVERITY_LABELS = { low: 'low · 低', medium: 'medium · 中', high: 'high · 高', critical: 'critical · 严重' };
+    const SOURCE_TYPE_LABELS = {
+      regulator: 'Regulator',
+      exchange: 'Exchange',
+      company_official: 'Company official',
+      mainstream_news: 'Mainstream news',
+      financial_media: 'Financial media',
+      self_media: 'Self media',
+      unknown: 'Unknown'
+    };
+    const REVIEW_REASON_LABELS = {
+      low_entity_match_confidence: 'Low entity match confidence',
+      missing_entity_id: 'Missing entity match',
+      entity_match_needs_human_review: 'Entity match needs review',
+      entity_match_ambiguous: 'Ambiguous entity match',
+      entity_match_unmatched: 'Unmatched entity'
+    };
+
+    const state = { documents: [], detection: null, verifications: [] };
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function formatDate(value) {
+      if (!value) return '';
+      return String(value).replace('T', ' ').slice(0, 16);
+    }
+
+    function badge(text, tone) {
+      return `<span class="badge badge-${tone}">${escapeHtml(text)}</span>`;
+    }
+
+    function verificationTone(status) {
+      return { verified: 'green', partially_supported: 'blue', pending: 'amber', contradicted: 'red' }[status] || 'gray';
+    }
+
+    function severityTone(severity) {
+      return { low: 'gray', medium: 'blue', high: 'amber', critical: 'red' }[severity] || 'gray';
+    }
+
+    function reviewReasonLabel(item) {
+      if (item.detail) return item.detail;
+      if (REVIEW_REASON_LABELS[item.reason]) return REVIEW_REASON_LABELS[item.reason];
+      if (String(item.reason || '').startsWith('extraction_failed')) return 'Event extraction failed';
+      return item.reason;
+    }
+
+    async function api(path, options = {}) {
+      const response = await fetch(path, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      if (!response.ok) {
+        let detail = '';
+        try { detail = JSON.stringify(await response.json()); }
+        catch (_) { detail = await response.text().catch(() => ''); }
+        throw new Error(`${response.status} ${response.statusText}: ${detail}`);
+      }
+      return response.json();
+    }
+
+    async function loadMode() {
+      try {
+        const health = await api('/health');
+        const client = health.llm_client || 'unknown';
+        document.getElementById('modeBadge').textContent = client.toLowerCase().includes('mock')
+          ? 'Mock LLM'
+          : 'DeepSeek';
+      } catch (error) {
+        document.getElementById('modeBadge').textContent = 'API offline';
+      }
+    }
+
+    async function runDemo() {
+      const button = document.getElementById('runBtn');
+      button.disabled = true;
+      button.textContent = 'Running…';
+      const eventsBox = document.getElementById('events');
+      eventsBox.innerHTML = '<div class="empty">Running Agent 3 and Agent 4…</div>';
+
+      try {
+        const docsResponse = await api('/mock/documents');
+        const documents = docsResponse.documents || [];
+        const detection = await api('/events/detect', {
+          method: 'POST',
+          body: JSON.stringify({ documents })
+        });
+
+        const verifications = [];
+        for (const event of detection.events || []) {
+          const related = documents.filter(document => (event.document_ids || []).includes(document.document_id));
+          const verification = await api('/evidence/verify', {
+            method: 'POST',
+            body: JSON.stringify({ event, documents: related })
+          });
+          verifications.push({ event, result: verification.result });
+        }
+
+        state.documents = documents;
+        state.detection = detection;
+        state.verifications = verifications;
+        render();
+      } catch (error) {
+        eventsBox.innerHTML = `<div class="error-box">${escapeHtml(error.message || error)}</div>`;
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Run demo';
+      }
+    }
+
+    function statCard(label, value, tone) {
+      return `<div class="stat-card tone-${tone}"><div class="stat-label">${escapeHtml(label)}</div><div class="stat-value">${escapeHtml(value)}</div></div>`;
+    }
+
+    function render() {
+      const detection = state.detection;
+      const events = detection?.events || [];
+      const verifications = state.verifications || [];
+      const reviewItems = detection?.review_items || [];
+      const ignored = detection?.ignored_documents || [];
+
+      const contradictionCount = verifications.reduce(
+        (sum, item) => sum + ((item.result?.contradictions || []).length), 0
+      );
+      const eventReviewCount = verifications.filter(item => item.result?.needs_human_review).length;
+      const humanReviewCount = reviewItems.length + eventReviewCount;
+
+      document.getElementById('summary').innerHTML = [
+        statCard('Events · 事件', events.length, 'teal'),
+        statCard('Contradictions · 矛盾', contradictionCount, 'red'),
+        statCard('Human review · 人工复核', humanReviewCount, 'amber'),
+        statCard('Ignored · 已忽略', ignored.length, 'slate')
+      ].join('');
+
+      const intake = document.getElementById('intake');
+      const intakeParts = [];
+      if (reviewItems.length) {
+        intakeParts.push(`<div class="intake-group"><span class="intake-label">Document review</span>${reviewItems.map(item => `<span class="chip amber" title="${escapeHtml(item.reason)}">${escapeHtml(item.document_id)} · ${escapeHtml(reviewReasonLabel(item))}</span>`).join('')}</div>`);
+      }
+      if (ignored.length) {
+        intakeParts.push(`<div class="intake-group"><span class="intake-label">Ignored documents</span>${ignored.map(id => `<span class="chip gray">${escapeHtml(id)}</span>`).join('')}</div>`);
+      }
+      intake.innerHTML = intakeParts.join('');
+      intake.classList.toggle('hidden', intakeParts.length === 0);
+
+      document.getElementById('eventCount').textContent = `${events.length} events`;
+      const eventsBox = document.getElementById('events');
+      if (!events.length) {
+        eventsBox.innerHTML = '<div class="empty">No risk events detected.</div>';
+      } else {
+        eventsBox.innerHTML = events.map(event => {
+          const verification = verifications.find(item => item.event.event_id === event.event_id);
+          return renderEvent(event, verification?.result);
+        }).join('');
+      }
+    }
+
+    function renderEvent(event, result) {
+      const status = result?.verification_status || 'pending';
+      const dimensionId = event.dimension_id || COARSE_DIMENSION[event.event_type] || '';
+      const dimensionLabel = DIMENSION_LABELS[dimensionId] || dimensionId || event.event_type;
+      const subtype = event.event_subtype || event.event_type;
+      const verificationLabel = result
+        ? (VERIFICATION_LABELS[result.verification_status] || result.verification_status)
+        : 'Not verified';
+      const eventStatusLabel = EVENT_STATUS_LABELS[event.event_status] || event.event_status;
+      const severityLabel = SEVERITY_LABELS[event.event_severity] || event.event_severity;
+
+      const timeline = (event.timeline || []).map(item => `
+        <span class="timeline-item"><b>${escapeHtml(item.event_time)}</b> · ${escapeHtml(item.document_id)}</span>
+      `).join('');
+
+      const conflicts = result?.contradictions || [];
+      const conflictHtml = conflicts.length
+        ? `<div class="alert alert-danger"><span class="alert-label">Evidence conflict</span>${conflicts.map(conflict => `
+            <div class="conflict-row"><b>${escapeHtml(conflict.claim)}</b>${Object.entries(conflict.values || {}).map(([value, docs]) => `<span class="claim-chip">${escapeHtml(value)}: ${escapeHtml(docs.join(', '))}</span>`).join('')}</div>
+          `).join('')}</div>`
+        : '';
+
+      const reviewHtml = result?.needs_human_review
+        ? `<div class="alert alert-warn"><span class="alert-label">Human review</span>${escapeHtml((result.review_reasons || []).join(' · '))}</div>`
+        : '';
+
+      const evidenceRows = (result?.evidence || []).map(item => {
+        const stance = item.supports_event === true
+          ? ['supports', 'stance-support']
+          : item.supports_event === false
+            ? ['contradicts', 'stance-contradict']
+            : ['neutral', 'stance-neutral'];
+        const relTone = item.reliability_score >= 0.9 ? 'high' : item.reliability_score >= 0.6 ? 'mid' : 'low';
+        const claims = Object.entries(item.claims || {})
+          .map(([key, value]) => `<span class="claim-chip">${escapeHtml(key)}: ${escapeHtml(value)}</span>`)
+          .join('');
+        const source = item.url
+          ? `<a class="source-link" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(item.source)}</a>`
+          : escapeHtml(item.source);
+        const revision = item.revision_id ? `<div class="rev">${escapeHtml(item.revision_id)}</div>` : '';
+        return `
+          <tr>
+            <td><span class="doc-id">${escapeHtml(item.document_id)}</span>${revision}</td>
+            <td>${source}</td>
+            <td>${escapeHtml(SOURCE_TYPE_LABELS[item.source_type] || item.source_type)}</td>
+            <td>${escapeHtml(formatDate(item.published_at))}</td>
+            <td>${escapeHtml(item.independence_group)}</td>
+            <td><div class="rel"><span class="rel-score">${escapeHtml(item.reliability_score)}</span><span class="rel-track"><i class="rel-fill rel-${relTone}" style="width:${Math.round(item.reliability_score * 100)}%"></i></span></div></td>
+            <td><span class="stance ${stance[1]}">${stance[0]}</span></td>
+            <td>${badge(VERIFICATION_LABELS[item.verification_status] || item.verification_status, verificationTone(item.verification_status))}</td>
+            <td>${claims || '<span class="muted">—</span>'}</td>
+          </tr>`;
+      }).join('');
+
+      return `
+        <article class="event-card ${escapeHtml(status)}">
+          <div class="event-head">
+            <div class="event-main">
+              <h3 class="event-title">${escapeHtml(event.event_title)}</h3>
+              <div class="event-meta">
+                ${badge(dimensionLabel, 'teal')}
+                ${badge(subtype, 'gray')}
+                ${badge(eventStatusLabel, 'blue')}
+                ${badge(severityLabel, severityTone(event.event_severity))}
+                ${badge(event.event_time, 'gray')}
+              </div>
+            </div>
+            ${badge(verificationLabel, verificationTone(status))}
+          </div>
+
+          <p class="event-desc">${escapeHtml(event.description)}</p>
+
+          <div class="event-stats">
+            <span><strong>${result?.independent_sources ?? '—'}</strong> supporting source groups</span>
+            <span><strong>${result?.independent_sources_total ?? '—'}</strong> total source groups</span>
+            <span><strong>${(result?.evidence || []).length}</strong> evidence items</span>
+            <span><strong>${(result?.contradicting_evidence || []).length}</strong> contradicting docs</span>
+          </div>
+
+          <div class="timeline">${timeline}</div>
+          ${conflictHtml}
+          ${reviewHtml}
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Document</th><th>Source</th><th>Type</th><th>Published</th>
+                  <th>Origin group</th><th>Reliability</th><th>Stance</th>
+                  <th>Status</th><th>Claims</th>
+                </tr>
+              </thead>
+              <tbody>${evidenceRows}</tbody>
+            </table>
+          </div>
+        </article>
+      `;
+    }
+
+    document.getElementById('runBtn').addEventListener('click', runDemo);
+    loadMode().then(runDemo);
+  </script>
+</body>
+</html>

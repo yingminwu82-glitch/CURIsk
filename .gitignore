@@ -1,0 +1,33 @@
+# Local Python and test artifacts
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+
+# Local frontend build and dependency artifacts
+**/node_modules/
+**/dist/
+**/*.tsbuildinfo
+
+# Local configuration and databases
+**/.env
+**/.env.*
+!**/.env.example
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+
+# Agent/tool state is local to this workspace
+.memorax-code/
+**/.claude/skills/
+**/.agents/skills/
+Agent5,6/skills-lock.json
+
+# Unreferenced local image artifact
+Agent5,6/t8N-Pqh8igI5OGbl4VLoYEQY3eeWbd9InWQ8KpdDJr1MW7Li6mLAFckJxl-IZ-PcvmL8M5Lb96yLq_D2_iwlNdJ7ip8UIps1sBPQrBYN0-XfuK9TETmAgGqEH0-JdUUk3Dy3Nj-Nasyd7aLv3aj9_64WODi9D-ttNrYzim4MthJkBAp-ehMBdqU_bVh8Km7Z.jpg
+
+# Vercel
+.vercel/
+
+# Integration gateway local state
+integration/.state/

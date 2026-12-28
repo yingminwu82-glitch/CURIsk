@@ -1,0 +1,42 @@
+[
+  {
+    "relationship_id": "rel_mock_supplier_001",
+    "source_entity_id": "ent_yuanhang_001",
+    "target_entity_id": "ent_xinghe_001",
+    "relationship_type": "supplier_of",
+    "ownership_pct": null,
+    "valid_from": "2025-01-01T00:00:00+00:00",
+    "valid_to": null,
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "document_id": null,
+        "revision_id": null,
+        "source_url": "https://example.invalid/relationships/mock-supplier-001",
+        "quote": "远航供应链为星河智能股份有限公司提供原材料供应服务"
+      }
+    ],
+    "extraction_method": "manual_seed",
+    "review_status": "accepted"
+  },
+  {
+    "relationship_id": "rel_mock_director_001",
+    "source_entity_id": "ent_chen_xinghe_001",
+    "target_entity_id": "ent_xinghe_001",
+    "relationship_type": "director_of",
+    "ownership_pct": null,
+    "valid_from": "2025-01-01T00:00:00+00:00",
+    "valid_to": null,
+    "confidence": 0.85,
+    "evidence": [
+      {
+        "document_id": null,
+        "revision_id": null,
+        "source_url": "https://example.invalid/relationships/mock-director-001",
+        "quote": "陈星河担任星河智能股份有限公司董事"
+      }
+    ],
+    "extraction_method": "manual_seed",
+    "review_status": "accepted"
+  }
+]

@@ -1,0 +1,100 @@
+/* Agent 6 — language switcher and multilingual layout tweaks (scoped to Agent 6 workspace only). */
+
+.a6-lang-switcher { position: relative; }
+
+.a6-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #101f2e;
+  border: 1px solid #22354a;
+  color: #dfe7ed;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 10px;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.a6-lang-btn:hover, .a6-lang-btn.open { border-color: #4dc9b0; }
+
+.a6-lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  min-width: 156px;
+  background: #0e1d2b;
+  border: 1px solid #2a3a50;
+  border-radius: 8px;
+  padding: 4px;
+  z-index: 40;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.a6-lang-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  color: #c9d5e0;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.a6-lang-option:hover { background: #12283a; }
+.a6-lang-option.active { background: #102a33; border-color: #1f6f66; color: #e6edf4; font-weight: 600; }
+.a6-lang-check { color: #55d7b9; flex: none; }
+
+/* Chinese text has no uppercase/letter-spacing benefit — keep spacing tight and allow wrapping instead of truncation. */
+.a6-shell[data-lang="zh-CN"] .a6-nav-text b,
+.a6-shell[data-lang="zh-TW"] .a6-nav-text b,
+.a6-shell[data-lang="zh-CN"] .a6-nav-text small,
+.a6-shell[data-lang="zh-TW"] .a6-nav-text small { letter-spacing: 0; word-break: break-word; overflow-wrap: anywhere; }
+
+.a6-shell[data-lang="zh-CN"] .a6-finding-cat,
+.a6-shell[data-lang="zh-TW"] .a6-finding-cat,
+.a6-shell[data-lang="zh-CN"] .a6-card-label,
+.a6-shell[data-lang="zh-TW"] .a6-card-label,
+.a6-shell[data-lang="zh-CN"] .a6-block-title,
+.a6-shell[data-lang="zh-TW"] .a6-block-title,
+.a6-shell[data-lang="zh-CN"] .a6-field,
+.a6-shell[data-lang="zh-TW"] .a6-field,
+.a6-shell[data-lang="zh-CN"] .a6-filter,
+.a6-shell[data-lang="zh-TW"] .a6-filter { letter-spacing: 0; }
+
+.a6-shell[data-lang="zh-CN"] .a6-topbar-title h1,
+.a6-shell[data-lang="zh-TW"] .a6-topbar-title h1 { line-height: 1.3; }
+
+.a6-shell[data-lang^="zh"] .a6-topbar-actions { row-gap: 6px; }
+.a6-shell[data-lang^="zh"] .a6-field { line-height: 1.35; }
+.a6-shell[data-lang^="zh"] .rc-chip { letter-spacing: 0; }
+.a6-shell[data-lang^="zh"] .a6-list,
+.a6-shell[data-lang^="zh"] .a6-notice,
+.a6-shell[data-lang^="zh"] .a6-summary-text { line-height: 1.7; }
+.a6-shell[data-lang^="zh"] .a6-nav-item { padding-top: 6px; padding-bottom: 6px; }
+.a6-shell[data-lang^="zh"] .a6-topbar .rc-btn,
+.a6-shell[data-lang^="zh"] .a6-page .rc-btn { white-space: nowrap; }
+.a6-shell[data-lang^="zh"] .a6-filter select,
+.a6-shell[data-lang^="zh"] .a6-filter input { min-width: 150px; }
+
+.a6-topbar-actions { min-width: 0; max-width: 100%; }
+.a6-entity-select { min-width: 0; }
+
+@media (max-width: 620px) {
+  .a6-topbar-actions { width: 100%; }
+  .a6-entity-select { flex: 1 1 100%; min-width: 0; max-width: 100%; }
+  .a6-entity-select select { flex: 1 1 auto; width: 100%; min-width: 0 !important; max-width: 100% !important; }
+  .a6-shell[data-lang^="zh"] .a6-topbar-actions { width: 100%; min-width: 0; }
+  .a6-shell[data-lang^="zh"] .a6-entity-select { flex: 1 1 100%; min-width: 0; max-width: 100%; }
+  .a6-shell[data-lang^="zh"] .a6-entity-select select { flex: 1 1 auto; width: 100%; min-width: 0 !important; max-width: 100% !important; }
+}
