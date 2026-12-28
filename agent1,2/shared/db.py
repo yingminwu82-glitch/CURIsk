@@ -17,16 +17,18 @@ def create_db_engine(database_url: str) -> Engine:
     connect_args: dict[str, object] = {}
     if url.get_backend_name() == "sqlite":
         connect_args = {"check_same_thread": False, "timeout": 30}
-        if url.database and url.database != ":memory:":
-            database_path = Path(url.database)
-            database_path.parent.mkdir(parents=True, exist_ok=True)
-        if url.database == ":memory:":
+        # `sqlite://` (no database path) and `sqlite:///:memory:` are both
+        # in-memory databases. Every new connection would otherwise get an
+        # empty database, so share a single connection via StaticPool.
+        if not url.database or url.database == ":memory:":
             return create_engine(
                 database_url,
                 future=True,
                 connect_args=connect_args,
                 poolclass=StaticPool,
             )
+        database_path = Path(url.database)
+        database_path.parent.mkdir(parents=True, exist_ok=True)
     return create_engine(
         database_url,
         future=True,

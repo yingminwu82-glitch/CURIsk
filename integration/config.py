@@ -68,6 +68,21 @@ class GatewaySettings:
             kwargs["member_b_url"] = f"{member_b_service}/member-b"
         if member_c_service:
             kwargs["member_c_url"] = member_c_service
+        else:
+            # Service bindings cannot form a cycle (system -> integration -> system),
+            # so the gateway reaches the system service over HTTP. On production the
+            # public production domain is used (per-deployment URLs are protected by
+            # Vercel Authentication); previews fall back to the deployment URL.
+            vercel_host = None
+            if env.get("VERCEL_ENV") == "production" and env.get("VERCEL_PROJECT_PRODUCTION_URL"):
+                vercel_host = env["VERCEL_PROJECT_PRODUCTION_URL"]
+            elif env.get("VERCEL_URL"):
+                vercel_host = env["VERCEL_URL"]
+            if vercel_host:
+                vercel_host = vercel_host.rstrip("/")
+                if not vercel_host.startswith(("http://", "https://")):
+                    vercel_host = f"https://{vercel_host}"
+                kwargs["member_c_url"] = vercel_host
         for field, name in (
             ("member_b_project_dir", "MEMBER_B_PROJECT_DIR"),
             ("entity_map_path", "INTEGRATION_ENTITY_MAP"),

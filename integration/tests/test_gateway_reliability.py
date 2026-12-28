@@ -319,3 +319,20 @@ def test_async_run_reaches_completion_and_is_listed_in_history(tmp_path):
 
 def test_async_run_unknown_id_is_404(tmp_path):
     assert _client(tmp_path, Fake()).get("/api/integration/runs/does-not-exist").status_code == 404
+
+
+def test_sync_run_completes_inline_without_polling(tmp_path):
+    client = _client(tmp_path, Fake())
+    r = client.post(
+        "/api/integration/runs?sync=true",
+        json={"c_entity_id": "ent_xinghe_001", "company_name": "星河智能股份有限公司"},
+    )
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "ok", body
+    assert body["finished_at"]
+    assert [s["name"] for s in body["steps"]] == ["collect", "match", "detect", "verify", "ingest", "assess", "impact", "alert"]
+    assert all(s["status"] == "success" for s in body["steps"])
+    assert body["result"]["assessment"]["risk_score"] == 30.0
+    history = client.get("/api/integration/runs").json()
+    assert history["runs"][0]["run_id"] == body["run_id"] and history["runs"][0]["status"] == "ok"

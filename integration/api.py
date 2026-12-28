@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import httpx
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -143,7 +143,7 @@ def create_app(
         return pipeline.run(body.c_entity_id, body.company_name, body.run_collection, body.weights)
 
     @app.post("/api/integration/runs", status_code=202)
-    def start_run(body: RunRequest) -> dict:
+    def start_run(body: RunRequest, response: Response, sync: bool = False) -> dict:
         record = new_run_record(
             entity_id=body.c_entity_id, company_name=body.company_name,
             run_collection=body.run_collection, step_names=RUN_STEP_NAMES,
@@ -154,7 +154,7 @@ def create_app(
         def on_step(steps_snapshot: list[dict]) -> None:
             run_store.update(run_id, steps=steps_snapshot)
 
-        def worker() -> None:
+        def execute() -> None:
             try:
                 result = pipeline.run(
                     body.c_entity_id, body.company_name, body.run_collection, body.weights,
@@ -166,7 +166,7 @@ def create_app(
                     errors=result["errors"], warnings=result["warnings"],
                 )
             except Exception as exc:  # never leave a run stuck in "running"
-                logger.exception("async integration run %s crashed", run_id)
+                logger.exception("integration run %s crashed", run_id)
                 current = run_store.get(run_id) or {}
                 steps = copy.deepcopy(current.get("steps") or [])
                 for step in steps:
@@ -182,7 +182,15 @@ def create_app(
                     errors=["internal gateway error"],
                 )
 
-        threading.Thread(target=worker, name=f"integration-{run_id}", daemon=True).start()
+        if sync:
+            # Serverless functions are frozen once the response is sent, so a
+            # background thread would never finish. Callers that cannot rely on
+            # background work (e.g. the Vercel deployment) pass `sync=true` and
+            # receive the completed run record directly.
+            execute()
+            response.status_code = 200
+        else:
+            threading.Thread(target=execute, name=f"integration-{run_id}", daemon=True).start()
         return run_store.get(run_id) or record
 
     @app.get("/api/integration/runs")

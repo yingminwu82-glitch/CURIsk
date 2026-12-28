@@ -397,12 +397,17 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
     }
     // 2) Gateway 8-step pipeline (collect → ... → alert evaluation).
     try {
-      const started = await integrationApi.startRun({
+      const started = await integrationApi.runSync({
         c_entity_id: selectedEntity.c_entity_id,
         company_name: selectedEntity.company_name,
       })
       setRun(started)
-      pollRun(started.run_id)
+      if (started.status === 'running') {
+        pollRun(started.run_id)
+      } else {
+        setRunning(false)
+        await refreshSide()
+      }
     } catch (e) {
       setRunError(errorMessage(e))
       setRunning(false)

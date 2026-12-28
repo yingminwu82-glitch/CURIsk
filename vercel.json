@@ -9,6 +9,7 @@
       "functions": {
         "index.py": {
           "includeFiles": "frontend/dist/**",
+          "excludeFiles": "{**/frontend/node_modules/**,**/frontend/src/**,**/frontend/*.html,**/.agents/**,**/.claude/**,**/backend/tests/**,**/__pycache__/**,**/*.pyc,**/*.db,**/*.md}",
           "maxDuration": 60
         }
       },
@@ -27,7 +28,7 @@
       "entrypoint": "vercel_app:app",
       "functions": {
         "vercel_app.py": {
-          "includeFiles": "**/*",
+          "excludeFiles": "{**/tests/**,**/scripts/**,**/*.docx,**/__pycache__/**,**/.pytest_cache/**,**/*.pyc,**/*.db}",
           "maxDuration": 60
         }
       }
@@ -38,7 +39,7 @@
       "entrypoint": "vercel_app:app",
       "functions": {
         "vercel_app.py": {
-          "includeFiles": "**/*",
+          "excludeFiles": "{**/tests/**,**/scripts/**,**/docs/**,**/__pycache__/**,**/.pytest_cache/**,**/*.pyc,**/*.db,**/*.md}",
           "maxDuration": 60
         }
       }
@@ -49,7 +50,7 @@
       "entrypoint": "integration_vercel:app",
       "functions": {
         "integration_vercel.py": {
-          "includeFiles": "**/*",
+          "excludeFiles": "{**/Agent5[,]6/**,**/agent1[,]2/**,**/docs/**,**/*.md,**/*.docx,**/*.zip,**/__pycache__/**,**/*.pyc,**/agent 3[,]4/member_b/tests/**}",
           "maxDuration": 60
         }
       },
@@ -65,25 +66,64 @@
           "service": "member_b",
           "format": "url",
           "env": "CURISK_MEMBER_B_SERVICE_URL"
-        },
-        {
-          "type": "service",
-          "service": "system",
-          "format": "url",
-          "env": "CURISK_MEMBER_C_SERVICE_URL"
         }
       ]
     }
   },
   "rewrites": [
-    { "source": "/agent1", "destination": { "service": "member_a" } },
-    { "source": "/agent1/(.*)", "destination": { "service": "member_a" } },
-    { "source": "/agent2", "destination": { "service": "member_a" } },
-    { "source": "/agent2/(.*)", "destination": { "service": "member_a" } },
-    { "source": "/member-b", "destination": { "service": "member_b" } },
-    { "source": "/member-b/(.*)", "destination": { "service": "member_b" } },
-    { "source": "/gateway", "destination": { "service": "integration" } },
-    { "source": "/gateway/(.*)", "destination": { "service": "integration" } },
-    { "source": "/(.*)", "destination": { "service": "system" } }
+    {
+      "source": "/agent1",
+      "destination": {
+        "service": "member_a"
+      }
+    },
+    {
+      "source": "/agent1/(.*)",
+      "destination": {
+        "service": "member_a"
+      }
+    },
+    {
+      "source": "/agent2",
+      "destination": {
+        "service": "member_a"
+      }
+    },
+    {
+      "source": "/agent2/(.*)",
+      "destination": {
+        "service": "member_a"
+      }
+    },
+    {
+      "source": "/member-b",
+      "destination": {
+        "service": "member_b"
+      }
+    },
+    {
+      "source": "/member-b/(.*)",
+      "destination": {
+        "service": "member_b"
+      }
+    },
+    {
+      "source": "/gateway",
+      "destination": {
+        "service": "integration"
+      }
+    },
+    {
+      "source": "/gateway/(.*)",
+      "destination": {
+        "service": "integration"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "system"
+      }
+    }
   ]
 }

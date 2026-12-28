@@ -448,8 +448,16 @@
       return item.reason;
     }
 
+    // When the dashboard is mounted under a prefix (e.g. /member-b/dashboard),
+    // resolve the API against that prefix instead of the origin root.
+    const API_BASE = (() => {
+      const path = window.location.pathname;
+      const marker = path.indexOf('/dashboard');
+      return marker > 0 ? path.slice(0, marker) : '';
+    })();
+
     async function api(path, options = {}) {
-      const response = await fetch(path, {
+      const response = await fetch(`${API_BASE}${path}`, {
         headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
         ...options
       });

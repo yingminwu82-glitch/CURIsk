@@ -1,80 +1,89 @@
 # CURisk on Vercel
 
-CURisk is deployed as **one Vercel project** with **four Vercel Services** (Beta). The public URL is the Orchestra / system dashboard. Vercel routes the original Agent 1–2, Agent 3–4, Integration Gateway, and Agent 5–6 services behind that same origin.
+CURisk is deployed as **one Vercel project** with **four Vercel Services**. Users open a single public URL — the Orchestra / system dashboard — and every Agent page and API is reached from there on the same origin.
 
-## Repository
+- **Public entry (production):** `https://curisk.vercel.app`
+- **Project:** `yingminwu82-glitchs-projects/curisk` (linked to `yingminwu82-glitch/CURIsk`, production branch `main`)
+- **Repository:** `https://github.com/yingminwu82-glitch/CURIsk` (branch `main`)
 
-- GitHub: `https://github.com/yingminwu82-glitch/CURIsk`
-- All code is on the `main` branch.
-
-## Import settings (Vercel Dashboard)
-
-1. Go to [vercel.com/new](https://vercel.com/new) and import the GitHub repository.
-2. **Project Root Directory**: set to repository root (`.`) — do **not** pick one of the detected subdirectories. The root `vercel.json` declares all four Services, their bindings, and the public route map.
-3. Keep the root `vercel.json`; it is already committed.
-4. Framework preset: **Other** (the Services config handles everything).
-
-## Deploy with Vercel CLI
+Pushing to `main` triggers a production deployment through the GitHub integration. You can also deploy from the CLI:
 
 ```bash
-# from the repository root
 vercel          # preview deployment
 vercel --prod   # production deployment
 ```
-
-The CLI will detect `vercel.json` and build all four Services automatically.
 
 ## Services overview
 
 | Service | Root | Entrypoint | Public routes | Bindings |
 |---------|------|------------|---------------|----------|
-| `system` | `Agent5,6/` | `index:app` | `/` and `/api/*` (catch-all) | → `integration` |
+| `system` | `Agent5,6/` | `index:app` | `/` and everything not listed below | → `integration` |
 | `member_a` | `agent1,2/` | `vercel_app:app` | `/agent1/*`, `/agent2/*` | — |
-| `member_b` | `agent 3,4/` | `vercel_app:app` | `/member-b/*` | — |
-| `integration` | `.` | `integration_vercel:app` | `/gateway/*` | → `member_a`, `member_b`, `system` |
+| `member_b` | `agent 3,4/` | `vercel_app:app` | `/member-b/*` (API + `/member-b/dashboard`) | — |
+| `integration` | `.` | `integration_vercel:app` | `/gateway/*` | → `member_a`, `member_b` |
 
-Service bindings provide private internal URLs at runtime. The gateway uses them to call Agent 1–2, Agent 3–4, and the system (Agent 5–6) without exposing separate public origins.
+### Routing
 
-### Build command (system service only)
-
-The `system` service builds the React/Vite frontend before the Python function is packaged:
-
-```
-npm --prefix frontend ci && npm --prefix frontend run build
-```
-
-The built `frontend/dist/` is included in the serverless function via `includeFiles`.
-
-## Public routes
+Top-level `rewrites` in the root `vercel.json` select the service; the service receives the original path:
 
 | URL path | Service | Contents |
 |----------|---------|----------|
-| `/` and `/api/*` | `system` | Orchestra, Main Dashboard, Agent 5, Agent 6, system APIs |
+| `/` | `system` | Orchestra / Main Dashboard React app (built by `npm --prefix frontend ci && npm --prefix frontend run build`) |
+| `/api/*` | `system` | Agent 5 / Agent 6 / Orchestrator / monitoring APIs |
+| `/agent12.html?agent=1#timeline` | `system` (static) | Agent 1 dashboard (same-origin bundle calling `/agent1` APIs) |
+| `/agent12.html?agent=2#matching` | `system` (static) | Agent 2 dashboard (same-origin bundle calling `/agent2` APIs) |
 | `/agent1/*`, `/agent2/*` | `member_a` | Agent 1 and Agent 2 APIs |
-| `/member-b/*` | `member_b` | Agent 3 and Agent 4 APIs and dashboard |
+| `/member-b/*` | `member_b` | Agent 3 and Agent 4 APIs and dashboard (`/member-b/dashboard`) |
 | `/gateway/*` | `integration` | Integration Gateway and end-to-end pipeline endpoints |
+
+The main dashboard opens Agents 1–4 in an iframe (Agent 1/2 → `/agent12.html?...`, Agent 3/4 → `/member-b/dashboard?view=agentN`). Agents 5 and 6 render inside the main React app. The Orchestrator workspace opens Agents 1–6 from its execution trace.
+
+### Service bindings
+
+- `system` → `integration` (`CURISK_GATEWAY_SERVICE_URL`): the Orchestrator's external mode calls the gateway privately.
+- `integration` → `member_a` (`CURISK_MEMBER_A_SERVICE_URL`) and `member_b` (`CURISK_MEMBER_B_SERVICE_URL`): the gateway calls Agent 1–4 privately.
+
+Vercel rejects **circular** service bindings, so the gateway cannot bind back to `system`. Instead `integration/config.py` calls the system service over HTTP using the public production domain (`VERCEL_PROJECT_PRODUCTION_URL`, e.g. `https://curisk.vercel.app`) on production, and `VERCEL_URL` on previews. Per-deployment URLs (`curisk-*.vercel.app`) are behind Vercel Authentication, so the production alias must stay public.
+
+### Build notes
+
+- If a project-level environment variable `CURISK_MEMBER_C_SERVICE_URL` is set it takes precedence over the production-domain fallback; normally it should not be set.
+- Python functions bundle all files in the service at build time. Each service's `functions.<entry>.excludeFiles` keeps `frontend/node_modules`, tests, caches and databases out of the bundle so it stays under Vercel's 225 MB function limit.
+- `integration` bundles the repo root and needs `agent 3,4/` (member B adapters + `shared` schemas), so `Agent5,6/**` and `agent1,2/**` are excluded from its bundle.
+- `Agent5,6/requirements.txt` includes `feedparser` (imported by the system service at startup).
+- `POST /gateway/api/integration/runs` defaults to the original async behaviour (202 + polling). Pass `?sync=true` to run the pipeline inline and receive the finished run record (status 200). The Integration Workspace UI uses the sync mode because serverless functions are frozen once the response has been sent.
+
+## Public routes quick check
+
+```bash
+curl https://curisk.vercel.app/                                  # Orchestra / Main Dashboard
+curl https://curisk.vercel.app/api/health                        # system API
+curl https://curisk.vercel.app/agent1/health                     # member A · Agent 1
+curl https://curisk.vercel.app/agent2/health                     # member A · Agent 2
+curl https://curisk.vercel.app/member-b/health                   # member B · Agent 3/4
+curl https://curisk.vercel.app/gateway/health                    # integration gateway + upstream probes
+```
 
 ## Data persistence
 
-The current repository includes local SQLite and JSON-file demo storage. Vercel serverless function filesystems and in-memory SQLite are **not durable** across cold starts or concurrent instances.
+The repository uses local SQLite and JSON-file demo storage. Vercel serverless functions are not durable across cold starts or concurrent instances.
 
-| Service | Storage | Vercel behavior |
-|---------|---------|-----------------|
-| Agent 1–2 (`member_a`) | SQLAlchemy `sqlite://` (in-memory) | Data lost on cold start |
-| Agent 3–4 (`member_b`) | SQLite file at `/tmp/curisk-agent34.db` | Data lost on cold start |
-| Agent 5–6 (`system`) | SQLAlchemy `sqlite://` (in-memory) | Data lost on cold start |
-| Gateway (`integration`) | JSON files at `/tmp/curisk-integration/` | Data lost on cold start |
+| Service | Storage | Vercel behaviour |
+|---------|---------|------------------|
+| Agent 1–2 (`member_a`) | SQLAlchemy in-memory SQLite (`sqlite://`, StaticPool) | Seeded on cold start, lost afterwards |
+| Agent 3–4 (`member_b`) | SQLite file at `/tmp/curisk-agent34.db` | Lost on cold start |
+| Agent 5–6 (`system`) | SQLAlchemy in-memory SQLite (`sqlite://`, StaticPool) | Seeded on cold start, lost afterwards |
+| Gateway (`integration`) | JSON files at `/tmp/curisk-integration/` | Lost on cold start |
 
-To preserve production data, set hosted database connection variables (e.g. `DATABASE_URL`, `AGENT1_DATABASE_URL`, `AGENT34_DATABASE_PATH`) as Vercel project environment variables pointing to a managed PostgreSQL or external database.
+To preserve production data, set hosted database connection variables (e.g. `DATABASE_URL`, `AGENT1_DATABASE_URL`, `AGENT2_DATABASE_URL`, `AGENT34_DATABASE_PATH`) as Vercel project environment variables pointing at a managed PostgreSQL or other external store.
 
 ## Environment variables
 
-The following are set automatically by service bindings at runtime — do **not** set them manually:
+Set automatically by service bindings at runtime — do **not** set them manually:
 
 - `CURISK_GATEWAY_SERVICE_URL` (in `system`)
 - `CURISK_MEMBER_A_SERVICE_URL` (in `integration`)
 - `CURISK_MEMBER_B_SERVICE_URL` (in `integration`)
-- `CURISK_MEMBER_C_SERVICE_URL` (in `integration`)
 
 Optional environment variables you may set:
 
@@ -82,6 +91,7 @@ Optional environment variables you may set:
 |----------|---------|---------|
 | `DATABASE_URL` | SQLAlchemy URL for Agent 5–6 | `sqlite://` |
 | `AGENT1_DATABASE_URL` | SQLAlchemy URL for Agent 1 | `sqlite://` |
+| `AGENT2_DATABASE_URL` | SQLAlchemy URL for Agent 2 | `sqlite://` |
 | `AGENT34_DATABASE_PATH` | SQLite file path for Agent 3–4 | `/tmp/curisk-agent34.db` |
 | `DEEPSEEK_API_KEY` | Enable real LLM for Agent 3 | Mock LLM |
 | `LLM_PROVIDER` | `auto`, `mock`, or `deepseek` | `auto` |
