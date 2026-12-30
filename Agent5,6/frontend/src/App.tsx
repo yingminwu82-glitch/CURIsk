@@ -6,11 +6,20 @@ import MonitoringWorkspace from './pages/monitoring/MonitoringWorkspace'
 import OrchestratorWorkspace from './pages/orchestrator/OrchestratorWorkspace'
 import IntegrationWorkspace from './integration/IntegrationWorkspace'
 import AgentModuleWorkspace from './agent-modules/AgentModuleWorkspace'
+import { LanguageProvider } from './agents/agent5/i18n/LanguageProvider'
 
 const ORCH_VIEWS = ['orchestrator', 'reviews', 'cases', 'trace']
 const MEMBER_AGENT_VIEWS = ['agent1', 'agent2', 'agent3', 'agent4']
 
 export default function App() {
+  return (
+    <LanguageProvider>
+      <AppInner />
+    </LanguageProvider>
+  )
+}
+
+function AppInner() {
   // Restore the Agent 6 workspace from its own URL query state after a browser refresh (`?a6=...`).
   // The Integration Workspace opens via `?integration` (or `#integration`) and is otherwise opt-in.
   // Default entry remains the Main Dashboard for every URL without `a6`/`integration`.

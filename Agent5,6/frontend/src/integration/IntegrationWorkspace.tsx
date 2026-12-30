@@ -72,15 +72,47 @@ const STATUS_ICON: Record<StepStatus, LucideIcon> = {
 
 // Which agent owns each pipeline step, and which steps C Orchestrator drives
 // (in external mode) through the gateway before the gateway finishes the chain.
-const STEP_AGENT: Record<StepName, { zh: string; en: string }> = {
-  collect: { zh: 'Agent 1 · 信息监测', en: 'Agent 1 · Information Monitoring' },
-  match: { zh: 'Agent 2 · 实体情报', en: 'Agent 2 · Entity Intelligence' },
-  detect: { zh: 'Agent 3 · 事件检测', en: 'Agent 3 · Event Detection' },
-  verify: { zh: 'Agent 4 · 证据验证', en: 'Agent 4 · Evidence Verification' },
-  ingest: { zh: 'Member C · 数据入库', en: 'Member C · Persistence' },
-  assess: { zh: 'Agent 5 · 风险评估', en: 'Agent 5 · Corporate Risk Assessment' },
-  impact: { zh: 'Agent 6 · 影响评估', en: 'Agent 6 · Impact Assessment' },
-  alert: { zh: 'Agent 6 · 预警评估', en: 'Agent 6 · Alert Evaluation' },
+const STEP_AGENT: Record<StepName, Record<Lang, string>> = {
+  collect: {
+    zh: 'Agent 1 · 信息监测',
+    'zh-TW': 'Agent 1 · 資訊監測',
+    en: 'Agent 1 · Information Monitoring',
+  },
+  match: {
+    zh: 'Agent 2 · 实体情报',
+    'zh-TW': 'Agent 2 · 實體情報',
+    en: 'Agent 2 · Entity Intelligence',
+  },
+  detect: {
+    zh: 'Agent 3 · 事件检测',
+    'zh-TW': 'Agent 3 · 事件偵測',
+    en: 'Agent 3 · Event Detection',
+  },
+  verify: {
+    zh: 'Agent 4 · 证据验证',
+    'zh-TW': 'Agent 4 · 證據核驗',
+    en: 'Agent 4 · Evidence Verification',
+  },
+  ingest: {
+    zh: 'Member C · 数据入库',
+    'zh-TW': 'Member C · 資料入庫',
+    en: 'Member C · Persistence',
+  },
+  assess: {
+    zh: 'Agent 5 · 风险评估',
+    'zh-TW': 'Agent 5 · 風險評估',
+    en: 'Agent 5 · Corporate Risk Assessment',
+  },
+  impact: {
+    zh: 'Agent 6 · 影响评估',
+    'zh-TW': 'Agent 6 · 影響評估',
+    en: 'Agent 6 · Impact Assessment',
+  },
+  alert: {
+    zh: 'Agent 6 · 预警评估',
+    'zh-TW': 'Agent 6 · 預警評估',
+    en: 'Agent 6 · Alert Evaluation',
+  },
 }
 const ORCHESTRATOR_STEPS: ReadonlySet<StepName> = new Set<StepName>(['collect', 'match', 'detect', 'verify'])
 
@@ -267,7 +299,7 @@ interface Props {
 
 export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
   const systemLanguage = useSystemLanguage()
-  const lang: Lang = systemLanguage === 'en' ? 'en' : 'zh'
+  const lang: Lang = systemLanguage === 'en' ? 'en' : systemLanguage === 'zh-TW' ? 'zh-TW' : 'zh'
   const t = dict[lang]
 
   const [entities, setEntities] = useState<EntityEntry[]>([])
@@ -556,7 +588,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
           </div>
           <div className="iw-hint">{t.orchestratorHint}</div>
           {companyInput.trim() && !selectedEntity && !booting && (
-            <div className="iw-reason error">{lang === 'zh' ? '未在实体映射中找到该企业，请从下拉列表选择。' : 'Company not found in the entity map; pick one from the list.'}</div>
+            <div className="iw-reason error">{t.companyNotFound}</div>
           )}
 
           <div className="iw-meta-grid">
@@ -633,7 +665,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
         {/* ---------------- Pipeline visualization ---------------- */}
         <section className="iw-card" data-testid="iw-pipeline">
           <div className="iw-card-title">
-            <Activity size={15} /> {lang === 'zh' ? '流水线可视化 · 8 步' : 'Pipeline Visualization · 8 steps'}
+            <Activity size={15} /> {t.pipelineVisualization}
             <small>{run ? `${run.run_id} · ${fmtTime(run.started_at)}` : t.clickToExpand}</small>
           </div>
           <div className="iw-bands">

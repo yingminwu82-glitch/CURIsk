@@ -11,6 +11,7 @@ import {
   kindLabels,
   relationshipLabel,
 } from "../utils";
+import { useMemberATranslate } from "../i18n";
 
 const kindOrder = ["company", "person", "fund", "other"];
 const kindColors: Record<string, string> = {
@@ -26,11 +27,15 @@ const kindSymbols: Record<string, number> = {
   other: 42,
 };
 
-const reviewLabels: Record<string, string> = {
-  accepted: "已接受",
-  pending: "待复核",
-  rejected: "已拒绝",
+const reviewLabelKeys: Record<string, string> = {
+  accepted: "Accepted",
+  pending: "Pending review",
+  rejected: "Rejected",
 };
+
+function reviewLabel(status: string, t: (key: string) => string): string {
+  return t(reviewLabelKeys[status] ?? status);
+}
 
 const reviewTones: Record<string, "green" | "amber" | "red" | "slate"> = {
   accepted: "green",
@@ -56,6 +61,7 @@ function relationColor(status: string): string {
 }
 
 export function RelationshipGraphPage() {
+  const t = useMemberATranslate();
   const [entities, setEntities] = useState<EntityProfile[]>([]);
   const [selectedEntityId, setSelectedEntityId] = useState("");
   const [depth, setDepth] = useState(2);
@@ -203,11 +209,11 @@ export function RelationshipGraphPage() {
               `<strong>${source || relationship.source_entity_id} → ${
                 target || relationship.target_entity_id
               }</strong>`,
-              `关系：${relationshipLabel(relationship.relationship_type)}`,
-              `置信度：${formatPercent(relationship.confidence)}`,
-              `状态：${reviewLabels[relationship.review_status] || relationship.review_status}`,
+              t("Relationship: {value}", { value: relationshipLabel(relationship.relationship_type) }),
+              t("Confidence: {value}", { value: formatPercent(relationship.confidence) }),
+              t("Status: {value}", { value: reviewLabel(relationship.review_status, t) }),
               relationship.evidence?.[0]?.quote
-                ? `证据：${relationship.evidence[0].quote}`
+                ? t("Evidence: {value}", { value: relationship.evidence[0].quote })
                 : "",
             ]
               .filter(Boolean)
@@ -219,9 +225,9 @@ export function RelationshipGraphPage() {
           }
           return [
             `<strong>${entity.company_name}</strong>`,
-            `类型：${kindLabels[entity.entity_kind] || entity.entity_kind}`,
+            t("Type: {value}", { value: kindLabels[entity.entity_kind] || entity.entity_kind }),
             entity.aliases.length
-              ? `别名：${entity.aliases.map((item) => item.name).join("、")}`
+              ? t("Aliases: {value}", { value: entity.aliases.map((item) => item.name).join(" / ") })
               : "",
           ]
             .filter(Boolean)
@@ -261,7 +267,7 @@ export function RelationshipGraphPage() {
         },
       ],
     } as EChartsOption;
-  }, [entityMap, graph]);
+  }, [entityMap, graph, t]);
 
   const handleChartClick = (params: any) => {
     if (params?.dataType === "edge" && params?.data?.relation) {
@@ -279,10 +285,10 @@ export function RelationshipGraphPage() {
     <section className="page-shell">
       <header className="page-header">
         <div>
-          <p className="eyebrow">Agent 2 · Corporate Knowledge Graph</p>
-          <h1>Corporate Relationship Graph</h1>
+          <p className="eyebrow">{t("Agent 2 · Corporate Knowledge Graph")}</p>
+          <h1>{t("Corporate Relationship Graph")}</h1>
           <p className="page-subtitle">
-            企业、人员与关联关系网络。点击关系边可以查看证据和复核状态。
+            {t("Network of companies, people and relationships. Click an edge to view evidence and review status.")}
           </p>
         </div>
         <button
@@ -290,25 +296,25 @@ export function RelationshipGraphPage() {
           onClick={() => setReloadKey((value) => value + 1)}
           disabled={loadingGraph}
         >
-          刷新数据
+          {t("Refresh data")}
         </button>
       </header>
 
       {loadingEntities && !entities.length ? (
-        <LoadingState label="正在读取实体列表…" />
+        <LoadingState label={t("Loading entity list…")} />
       ) : error && !graph ? (
         <ErrorState message={error} onRetry={() => setReloadKey((value) => value + 1)} />
       ) : !entities.length ? (
         <EmptyState
-          title="还没有企业实体"
-          description="启动 Agent 2 后会从 Mock 数据种入示例企业，或通过 /api/v1/entities 新增实体。"
+          title={t("No company entities yet")}
+          description={t("After starting Agent 2, example companies are seeded from mock data, or add entities through /api/v1/entities.")}
         />
       ) : (
         <>
           <div className="card toolbar-card">
             <div className="control-row">
               <label className="control">
-                <span>中心实体</span>
+                <span>{t("Central entity")}</span>
                 <select
                   className="select select-wide"
                   value={selectedEntityId}
@@ -316,22 +322,21 @@ export function RelationshipGraphPage() {
                 >
                   {entities.map((entity) => (
                     <option key={entity.entity_id} value={entity.entity_id}>
-                      {entity.company_name}（
-                      {kindLabels[entity.entity_kind] || entity.entity_kind}）
+                      {entity.company_name} ({kindLabels[entity.entity_kind] || entity.entity_kind})
                     </option>
                   ))}
                 </select>
               </label>
               <label className="control">
-                <span>查询深度</span>
+                <span>{t("Query depth")}</span>
                 <select
                   className="select"
                   value={depth}
                   onChange={(event) => setDepth(Number(event.target.value))}
                 >
-                  <option value={1}>1 层</option>
-                  <option value={2}>2 层</option>
-                  <option value={3}>3 层</option>
+                  <option value={1}>{t("1 hop")}</option>
+                  <option value={2}>{t("2 hops")}</option>
+                  <option value={3}>{t("3 hops")}</option>
                 </select>
               </label>
               <label className="checkbox-control">
@@ -340,23 +345,23 @@ export function RelationshipGraphPage() {
                   checked={acceptedOnly}
                   onChange={(event) => setAcceptedOnly(event.target.checked)}
                 />
-                仅显示已接受关系
+                {t("Accepted relationships only")}
               </label>
-              {loadingGraph ? <span className="muted">刷新中…</span> : null}
+              {loadingGraph ? <span className="muted">{t("Refreshing…")}</span> : null}
             </div>
             <div className="graph-summary">
               <span>
-                中心：<strong>{rootName || selectedEntityId}</strong>
+                {t("Central: {name}", { name: rootName || selectedEntityId })}
               </span>
-              <span>节点 {graph?.nodes.length ?? 0}</span>
-              <span>关系 {graph?.relationships.length ?? 0}</span>
+              <span>{t("Nodes {n}", { n: graph?.nodes.length ?? 0 })}</span>
+              <span>{t("Relationships {n}", { n: graph?.relationships.length ?? 0 })}</span>
             </div>
           </div>
 
           {graph && !graph.relationships.length ? (
             <EmptyState
-              title="当前实体没有可展示的关系"
-              description="可以取消“仅显示已接受关系”查看待复核关系，或通过 /api/v1/relationships 导入关系。"
+              title={t("This entity has no relationships to display")}
+              description={t("Uncheck “Accepted relationships only” to view pending relationships, or import relationships through /api/v1/relationships.")}
             />
           ) : null}
 
@@ -364,8 +369,8 @@ export function RelationshipGraphPage() {
             <div className="card chart-card graph-card">
               <div className="card-heading">
                 <div>
-                  <h2>关系网络</h2>
-                  <p>拖拽节点、滚轮缩放；关系边颜色区分复核状态。</p>
+                  <h2>{t("Relationship network")}</h2>
+                  <p>{t("Drag nodes and scroll to zoom; edge colors distinguish review status.")}</p>
                 </div>
               </div>
               <EChart
@@ -378,14 +383,14 @@ export function RelationshipGraphPage() {
             <aside className="card detail-card">
               <div className="card-heading">
                 <div>
-                  <h2>关系详情</h2>
-                  <p>点击图中的关系边查看。</p>
+                  <h2>{t("Relationship details")}</h2>
+                  <p>{t("Click an edge in the graph to inspect it.")}</p>
                 </div>
               </div>
               {selectedRelationship ? (
                 <div className="detail-body">
                   <div className="detail-row">
-                    <span>方向</span>
+                    <span>{t("Direction")}</span>
                     <strong>
                       {entityMap.get(selectedRelationship.source_entity_id)?.company_name ||
                         selectedRelationship.source_entity_id}
@@ -395,49 +400,48 @@ export function RelationshipGraphPage() {
                     </strong>
                   </div>
                   <div className="detail-row">
-                    <span>关系</span>
+                    <span>{t("Relationship")}</span>
                     <Badge tone="blue">
                       {relationshipLabel(selectedRelationship.relationship_type)}
                     </Badge>
                   </div>
                   <div className="detail-row">
-                    <span>置信度</span>
+                    <span>{t("Confidence")}</span>
                     <strong>{formatPercent(selectedRelationship.confidence)}</strong>
                   </div>
                   <div className="detail-row">
-                    <span>复核状态</span>
+                    <span>{t("Review status")}</span>
                     <Badge tone={statusTone(selectedRelationship.review_status)}>
-                      {reviewLabels[selectedRelationship.review_status] ||
-                        selectedRelationship.review_status}
+                      {reviewLabel(selectedRelationship.review_status, t)}
                     </Badge>
                   </div>
                   <div className="detail-row">
-                    <span>提取方式</span>
+                    <span>{t("Extraction method")}</span>
                     <code>{selectedRelationship.extraction_method}</code>
                   </div>
                   <div className="detail-row">
-                    <span>有效期</span>
+                    <span>{t("Valid period")}</span>
                     <span>
                       {formatFullDateTime(selectedRelationship.valid_from)} →{" "}
                       {selectedRelationship.valid_to
                         ? formatFullDateTime(selectedRelationship.valid_to)
-                        : "长期"}
+                        : t("Ongoing")}
                     </span>
                   </div>
                   {selectedRelationship.ownership_pct !== null &&
                   selectedRelationship.ownership_pct !== undefined ? (
                     <div className="detail-row">
-                      <span>持股比例</span>
+                      <span>{t("Ownership")}</span>
                       <strong>{selectedRelationship.ownership_pct}%</strong>
                     </div>
                   ) : null}
                   <div className="evidence-list">
-                    <span>证据</span>
+                    <span>{t("Evidence")}</span>
                     {selectedRelationship.evidence.length ? (
                       selectedRelationship.evidence.map((evidence, index) => (
                         <div className="evidence-card" key={index}>
                           <div className="evidence-quote">
-                            “{evidence.quote || "无引文"}”
+                            “{evidence.quote || t("No quote")}”
                           </div>
                           {evidence.source_url ? (
                             <div className="muted mono small">
@@ -447,12 +451,12 @@ export function RelationshipGraphPage() {
                         </div>
                       ))
                     ) : (
-                      <div className="muted">暂无证据</div>
+                      <div className="muted">{t("No evidence")}</div>
                     )}
                   </div>
                 </div>
               ) : (
-                <div className="inline-empty">点击关系图中的边查看详情。</div>
+                <div className="inline-empty">{t("Click an edge in the graph to view details.")}</div>
               )}
             </aside>
           </div>
@@ -460,20 +464,20 @@ export function RelationshipGraphPage() {
           <div className="card table-card">
             <div className="card-heading">
               <div>
-                <h2>关系列表</h2>
-                <p>当前子图内的规范关系与证据状态。</p>
+                <h2>{t("Relationship list")}</h2>
+                <p>{t("Canonical relationships and evidence status in the current subgraph.")}</p>
               </div>
             </div>
             <div className="table-scroll">
               <table>
                 <thead>
                   <tr>
-                    <th>来源</th>
-                    <th>关系</th>
-                    <th>目标</th>
-                    <th>置信度</th>
-                    <th>复核状态</th>
-                    <th>证据</th>
+                    <th>{t("Source")}</th>
+                    <th>{t("Relationship")}</th>
+                    <th>{t("Target")}</th>
+                    <th>{t("Confidence")}</th>
+                    <th>{t("Review status")}</th>
+                    <th>{t("Evidence")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -500,8 +504,7 @@ export function RelationshipGraphPage() {
                       <td>{formatPercent(relationship.confidence)}</td>
                       <td>
                         <Badge tone={statusTone(relationship.review_status)}>
-                          {reviewLabels[relationship.review_status] ||
-                            relationship.review_status}
+                          {reviewLabel(relationship.review_status, t)}
                         </Badge>
                       </td>
                       <td>

@@ -10,6 +10,7 @@ import PrioritisationPage from './PrioritisationPage'
 import RelationshipExposurePage from './RelationshipExposurePage'
 import ScenarioAnalysisPage from './ScenarioAnalysisPage'
 import { A6LanguageProvider, useA6 } from './i18n'
+import LanguageSwitcher from './components/LanguageSwitcher'
 import { DataNatureChip, ErrorBox, LevelChip, Notice, fmtMoney } from './shared'
 import './agent6-i18n.css'
 import './agent6-modules.css'
@@ -212,6 +213,7 @@ function Agent6WorkspaceInner({ onBack }: { onBack: () => void }) {
             </div>
           </div>
           <div className="a6-topbar-actions">
+            <LanguageSwitcher />
             <label className="a6-entity-select">
               <span>{t('Company')}</span>
               <select data-testid="a6-entity-select" value={entityId} onChange={(ev) => selectEntity(ev.target.value)}>

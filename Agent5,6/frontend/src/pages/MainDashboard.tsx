@@ -5,24 +5,24 @@ import { api } from '../shared/services/api'
 import type { MonitorStatus, OrchestratorOverview } from '../shared/types'
 import { memberAgentNumber } from '../agent-modules/agentNavigation'
 import SystemLanguageSwitcher from '../shared/i18n/SystemLanguageSwitcher'
-import { systemTranslate, useSystemLanguage } from '../shared/i18n/systemLanguage'
+import {
+  formatSystemDateTime,
+  systemActionLabel,
+  systemAgentLabel,
+  systemPriorityLabel,
+  systemStatusLabel,
+  systemTaskTypeLabel,
+  useSystemLanguage,
+  useSystemTranslate,
+} from '../shared/i18n/systemLanguage'
 
 const ICONS: Record<number, typeof Radio> = {
   1: Radio, 2: Network, 3: Activity, 4: ShieldCheck, 5: Gauge, 6: Bell,
 }
 
-const AGENT_SHORT_EN: Record<number, string> = {
-  1: 'Collect news, announcements and regulatory updates, then monitor changes.',
-  2: 'Identify companies, resolve entities and map corporate relationships.',
-  3: 'Extract, classify, deduplicate and track risk events.',
-  4: 'Cross-check sources, assess reliability and identify contradictions.',
-  5: 'Score six risk dimensions, levels, trends and evidence confidence.',
-  6: 'Analyze banking impact, exposure scenarios, alerts and follow-up actions.',
-}
-
 export default function MainDashboard({ onOpenView }: { onOpenView: (view: string) => void }) {
   const language = useSystemLanguage()
-  const t = (key: string) => systemTranslate(language, key)
+  const t = useSystemTranslate()
   const [status, setStatus] = useState<MonitorStatus | null>(null)
   const [statusError, setStatusError] = useState(false)
   const [orch, setOrch] = useState<OrchestratorOverview | null>(null)
@@ -58,7 +58,7 @@ export default function MainDashboard({ onOpenView }: { onOpenView: (view: strin
         </div>
         {status?.last_run && (
           <p className="agent-runtime-line">
-            {t('Last monitoring run')}: {status.last_run.entity_id} · {status.last_run.status} · {status.last_run.finished_at ? new Date(status.last_run.finished_at).toLocaleString() : '—'}
+            {t('Last monitoring run')}: {status.last_run.entity_id} · {systemStatusLabel(language, status.last_run.status)} · {status.last_run.finished_at ? formatSystemDateTime(language, status.last_run.finished_at) : '—'}
           </p>
         )}
       </header>
@@ -82,7 +82,7 @@ export default function MainDashboard({ onOpenView }: { onOpenView: (view: strin
               </div>
               <span className="agent-icon"><Icon size={20} /></span>
               <h3>{t(agent.name)}</h3>
-              <p>{language === 'en' ? AGENT_SHORT_EN[agent.number] : t(agent.short)}</p>
+              <p>{t(agent.short)}</p>
               <span className="agent-runtime">{runtime(agent.number)}</span>
               <span className="agent-cta">{t('Open module →')}</span>
             </button>
@@ -107,22 +107,22 @@ export default function MainDashboard({ onOpenView }: { onOpenView: (view: strin
           <button className="orch-kpi" onClick={() => onOpenView('orchestrator')}>
             <ClipboardList size={16} /><small>{t('Active Investigations')}</small>
             <b>{orch ? orch.active_investigations : '—'}</b>
-            <span>{orch ? `${orch.tasks_total} ${t('total')} · ${orch.tasks_waiting_review} ${t('waiting review')}` : t('loading…')}</span>
+            <span>{orch ? `${orch.tasks_total} ${t('total')} · ${orch.tasks_waiting_review} ${t('waiting review')}` : t('Loading…')}</span>
           </button>
           <button className="orch-kpi" onClick={() => onOpenView('reviews')}>
             <UserCheck size={16} /><small>{t('Pending Human Reviews')}</small>
             <b>{orch ? orch.pending_reviews : '—'}</b>
-            <span>{orch ? `${orch.reviews_total} ${t('review(s) recorded')}` : t('loading…')}</span>
+            <span>{orch ? `${orch.reviews_total} ${t('review(s) recorded')}` : t('Loading…')}</span>
           </button>
           <button className="orch-kpi" onClick={() => onOpenView('cases')}>
             <FolderKanban size={16} /><small>{t('Open Risk Cases')}</small>
             <b>{orch ? orch.open_cases : '—'}</b>
-            <span>{orch ? `${orch.cases_total} ${t('case(s) total')}` : t('loading…')}</span>
+            <span>{orch ? `${orch.cases_total} ${t('case(s) total')}` : t('Loading…')}</span>
           </button>
           <div className="orch-kpi">
             <Gauge size={16} /><small>{t('Investigation Success Rate')}</small>
             <b>{orch && orch.success_rate != null ? `${orch.success_rate}%` : '—'}</b>
-            <span>{orch ? `${orch.tasks_completed} ${t('completed')} · ${orch.tasks_failed} ${t('failed')}` : t('loading…')}</span>
+            <span>{orch ? `${orch.tasks_completed} ${t('completed')} · ${orch.tasks_failed} ${t('failed')}` : t('Loading…')}</span>
           </div>
         </div>
 
@@ -135,11 +135,11 @@ export default function MainDashboard({ onOpenView }: { onOpenView: (view: strin
                 <li key={a.agent}>
                   <span className={`dot ${a.last_status === 'success' ? 'ok' : a.last_status === 'failed' ? 'err' : 'warn'}`} />
                   {memberAgentNumber(a.agent)
-                    ? <button type="button" className="orch-agent-name orch-agent-jump" onClick={() => onOpenView(`agent${memberAgentNumber(a.agent)}`)}>{a.agent}</button>
-                    : <span className="orch-agent-name">{a.agent}</span>}
-                  <span className="mon-badge muted">{a.last_action}</span>
-                  <span className={`mon-badge ${a.last_status === 'success' ? 'ok' : a.last_status === 'failed' ? 'err' : 'muted'}`}>{a.last_status}</span>
-                  <small className="muted">{a.last_run_at ? new Date(a.last_run_at).toLocaleString() : '—'} · {Math.round(a.duration_ms)} ms</small>
+                    ? <button type="button" className="orch-agent-name orch-agent-jump" onClick={() => onOpenView(`agent${memberAgentNumber(a.agent)}`)}>{systemAgentLabel(language, a.agent)}</button>
+                    : <span className="orch-agent-name">{systemAgentLabel(language, a.agent)}</span>}
+                  <span className="mon-badge muted">{systemActionLabel(language, a.last_action)}</span>
+                  <span className={`mon-badge ${a.last_status === 'success' ? 'ok' : a.last_status === 'failed' ? 'err' : 'muted'}`}>{systemStatusLabel(language, a.last_status)}</span>
+                  <small className="muted">{a.last_run_at ? formatSystemDateTime(language, a.last_run_at) : '—'} · {Math.round(a.duration_ms)} ms</small>
                 </li>
               ))}</ul>}
           </div>
@@ -149,9 +149,9 @@ export default function MainDashboard({ onOpenView }: { onOpenView: (view: strin
               ? <p className="muted">{t('No alerts yet.')}</p>
               : <ul className="orch-alert-list">{orch.recent_alerts.map((a) => (
                 <li key={a.alert_id}>
-                  <span className={`mon-badge ${a.priority.toLowerCase()}`}>{a.priority}</span>
+                  <span className={`mon-badge ${a.priority.toLowerCase()}`}>{systemPriorityLabel(language, a.priority)}</span>
                   <span>{a.title}</span>
-                  <small className="muted">{a.entity_id} · <span className={`mon-badge ${a.status}`}>{a.status}</span></small>
+                  <small className="muted">{a.entity_id} · <span className={`mon-badge ${a.status}`}>{systemStatusLabel(language, a.status)}</span></small>
                 </li>
               ))}</ul>}
           </div>
@@ -159,10 +159,10 @@ export default function MainDashboard({ onOpenView }: { onOpenView: (view: strin
             <h3>{t('Recent Investigations')}</h3>
             {!orch || orch.recent_tasks.length === 0
               ? <p className="muted">{t('No investigations yet.')}</p>
-              : <ul className="orch-task-list">{orch.recent_tasks.map((t) => (
-                <li key={t.task_id}>
-                  <button className="orch-link" onClick={() => onOpenView('orchestrator')}><b>{t.goal}</b></button>
-                  <small className="muted">{t.task_type_label} · <span className={`mon-badge ${t.status}`}>{t.status.replace(/_/g, ' ')}</span> · risk {t.summary?.risk_score ?? 'N/A'}</small>
+              : <ul className="orch-task-list">{orch.recent_tasks.map((task) => (
+                <li key={task.task_id}>
+                  <button className="orch-link" onClick={() => onOpenView('orchestrator')}><b>{task.goal}</b></button>
+                  <small className="muted">{systemTaskTypeLabel(language, task.task_type_label)} · <span className={`mon-badge ${task.status}`}>{systemStatusLabel(language, task.status)}</span> · {t('risk')} {task.summary?.risk_score ?? 'N/A'}</small>
                 </li>
               ))}</ul>}
           </div>
@@ -174,9 +174,10 @@ export default function MainDashboard({ onOpenView }: { onOpenView: (view: strin
 }
 
 function AgentMetaFooter() {
+  const t = useSystemTranslate()
   return (
     <p className="muted" style={{ marginTop: 14 }}>
-      Runtime figures come from <code>/api/monitor/status</code> (live monitoring state) and <code>/api/orchestrator/overview</code> (tasks, reviews, cases, execution trace). Signals are real collected documents; nothing is fabricated.
+      {t('Runtime figures come from')} <code>/api/monitor/status</code> {t('(live monitoring state)')} {t('and')} <code>/api/orchestrator/overview</code> {t('(tasks, reviews, cases, execution trace)')}. {t('Signals are real collected documents; nothing is fabricated.')}
     </p>
   )
 }
