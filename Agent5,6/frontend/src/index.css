@@ -1081,4 +1081,8 @@ h1, h2, h3, h4, h5, .metric-number, .corp-score, .result-score, .a6-metric-value
 .brand b, .a6-brand b { font-size: 14px; font-weight: 700; }
 .brand-mark, .a6-brand-mark { width: 34px; height: 34px; border-radius: var(--ui-radius-sm); }
 .metric-number, .corp-score, .a6-metric-value { font-weight: 700; }
+.mon-badge, .rc-chip, .agent-status, .new-badge, .sim-badge, .a6-chart-tag {
+  font-size: 10px;
+  font-weight: 600;
+}
 
