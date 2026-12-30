@@ -125,6 +125,9 @@
   border-radius: var(--ui-radius-lg);
   box-shadow: var(--ui-shadow-card);
 }
+.a6-shell .a6-main .a6-chart-title-wrap h4 { color: var(--ui-text); }
+.a6-shell .a6-main .a6-chart-title-wrap p { color: var(--ui-muted); }
+.a6-shell .a6-main .a6-chart-head { border-color: var(--ui-border); }
 .a6-shell .a6-main .a6-chart-body,
 .a6-shell .a6-main .a6-echart,
 .a6-shell .a6-main .a6-cy-canvas-wrap,
