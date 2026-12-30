@@ -197,7 +197,7 @@ export const zhCN: Record<string, string> = {
   "DERIVED: share of potentially affected exposure per facility; HHI = Σ share² (concentration index, 0–1).": "推算（DERIVED）：各额度在可能受影响敞口中所占份额；HHI = Σ 份额²（集中度指数，0–1）。",
   "DERIVED: sum of active facility outstanding_amount × affected_fraction where the maximum mapped Agent 5 dimension score ≥ dimension_threshold. Not a probability-weighted expected loss.": "推算（DERIVED）：对映射的最高 Agent 5 维度评分 ≥ dimension_threshold 的有效额度，取其 outstanding_amount × affected_fraction 之和。并非概率加权预期损失。",
   "DUPLICATE_ACTIVE_ALERT": "已存在未关闭的重复告警",
-  "Dashboard": "主仪表盘",
+  "Dashboard": "主页面",
   "Main Dashboard": "主页面",
   "Dashboard scope": "仪表盘范围",
   "Data Gaps": "数据缺口",
