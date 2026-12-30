@@ -556,7 +556,7 @@ export const zhCN: Record<string, string> = {
  "MANUAL_VERIFICATION": "人工核验",
  "MOCK DATA": "模拟数据",
  "MODULES · 8": "模块 · 8",
- "Main Dashboard": "主仪表盘",
+ "Main Dashboard": "主页面",
  "Manual-verification resolutions (no evidence row — rely on recorded notes)": "人工核验的解决记录（无证据行——以记录备注为依据）",
  "Maps report sections to their data source.": "将报告各部分映射到其数据来源。",
  "Match": "匹配",

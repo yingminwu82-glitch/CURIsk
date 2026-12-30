@@ -4,7 +4,7 @@
  */
 export const overviewMessages: Record<'zh-CN' | 'zh-TW', Record<string, string>> = {
   'zh-CN': {
-    'Main Dashboard overview': '主界面总览',
+    'Main Dashboard overview': '主页面概览',
     'This is the entry point to CURisk. The page is arranged into four main areas.': '这是 CURisk 的入口页面，主要分为四个区域。',
     'Platform and pipeline': '平台与流水线',
     'The hero introduces the platform and shows the six-agent chain from monitoring to impact and alerts.': '顶部介绍平台用途，并展示从监测到影响评估和预警的六智能体链路。',
@@ -87,7 +87,7 @@ export const overviewMessages: Record<'zh-CN' | 'zh-TW', Record<string, string>>
     'New investigation': '新建调查',
   },
   'zh-TW': {
-    'Main Dashboard overview': '主介面總覽',
+    'Main Dashboard overview': '主頁面概覽',
     'This is the entry point to CURisk. The page is arranged into four main areas.': '這是 CURisk 的入口頁面，主要分為四個區域。',
     'Platform and pipeline': '平台與流水線',
     'The hero introduces the platform and shows the six-agent chain from monitoring to impact and alerts.': '頂部介紹平台用途，並展示從監測到影響評估和預警的六智慧體鏈路。',

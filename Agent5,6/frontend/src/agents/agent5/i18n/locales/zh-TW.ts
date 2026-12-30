@@ -556,7 +556,7 @@ export const zhTW: Record<string, string> = {
  "MANUAL_VERIFICATION": "人工核驗",
  "MOCK DATA": "模擬資料",
  "MODULES · 8": "模組 · 8",
- "Main Dashboard": "主儀表盤",
+ "Main Dashboard": "主頁面",
  "Manual-verification resolutions (no evidence row — rely on recorded notes)": "人工核驗的解決記錄（無證據行——以記錄備註為依據）",
  "Maps report sections to their data source.": "將報告各部分映射到其資料來源。",
  "Match": "匹配",

@@ -126,7 +126,7 @@ export const systemMessages: Record<Exclude<Language, 'en'>, Record<string, stri
     'Analyze banking impact, exposure scenarios, alerts and follow-up actions.': '分析银行业务影响、敞口情景、预警和后续行动。',
 
     // Module host
-    'Main Dashboard': '主界面',
+    'Main Dashboard': '主页面',
 
     // Orchestrator / execution summaries
     'error: {error}': '错误：{error}',
@@ -438,7 +438,7 @@ export const systemMessages: Record<Exclude<Language, 'en'>, Record<string, stri
     'Score six risk dimensions, levels, trends and evidence confidence.': '計算六維風險評分、風險等級、趨勢與證據信心度。',
     'Analyze banking impact, exposure scenarios, alerts and follow-up actions.': '分析銀行業務影響、曝險情境、預警和後續行動。',
 
-    'Main Dashboard': '主介面',
+    'Main Dashboard': '主頁面',
 
     'error: {error}': '錯誤：{error}',
     '{ok}/{total} sources ok · {n} new docs · {status}': '{ok}/{total} 個來源正常 · 新增 {n} 篇文件 · {status}',
