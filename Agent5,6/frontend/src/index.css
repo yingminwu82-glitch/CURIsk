@@ -1065,7 +1065,7 @@ h1, h2, h3, h4, h5, .metric-number, .corp-score, .result-score, .a6-metric-value
 .sidebar .back-link span { color: inherit; }
 
 /* One primary-button weight and one small-label scale across all workspaces. */
-.primary-button, .mon-btn.primary, .rc-btn.primary, .submit-button { font-weight: 600; }
+.primary-button, .mon-btn.primary, .rc-btn.primary, .submit-button { font-weight: 600; box-shadow: none; }
 .primary-button, .rc-btn, .mon-btn, .lang-btn, .a6-lang-btn, .system-language-button,
 .a6-topbar .rc-btn, .agent-module-hostbar .mon-btn { font-size: 11px; font-weight: 600; }
 .breadcrumbs, .eyebrow, .nav-label, .a6-page-eyebrow, .a6-nav-group-label,
