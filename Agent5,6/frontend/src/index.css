@@ -1053,16 +1053,16 @@ h1, h2, h3, h4, h5, .metric-number, .corp-score, .result-score, .a6-metric-value
   height: var(--ui-control-h);
   padding: 0 12px;
   margin-bottom: 14px;
-  border: 1px solid #3b506a;
+  border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-sm);
-  background: transparent;
-  color: #d5dfeb;
+  background: #fff;
+  color: var(--ui-text);
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
   flex: none;
 }
-.sidebar .back-link:hover { background: #223650; color: #fff; border-color: #3b506a; }
+.sidebar .back-link:hover { background: #f8fafc; color: var(--ui-blue); border-color: #9db6d4; }
 .sidebar .back-link span { color: inherit; }
 
 /* One primary-button weight and one small-label scale across all workspaces. */
