@@ -7,9 +7,21 @@ export interface TourStep {
   placement?: TourPlacement
 }
 
+export interface TourSection {
+  title: string
+  body: string
+}
+
+export interface TourOverview {
+  title: string
+  description: string
+  sections: TourSection[]
+}
+
 export interface TourDefinition {
   id: string
   version: number
+  overview: TourOverview
   steps: TourStep[]
 }
 
@@ -27,7 +39,29 @@ export type TourId =
 
 const main: TourDefinition = {
   id: 'main',
-  version: 1,
+  version: 2,
+  overview: {
+    title: 'Main Dashboard overview',
+    description: 'This is the entry point to CURisk. The page is arranged into four main areas.',
+    sections: [
+      {
+        title: 'Platform and pipeline',
+        body: 'The hero introduces the platform and shows the six-agent chain from monitoring to impact and alerts.',
+      },
+      {
+        title: 'Agent cards',
+        body: 'Six cards open the Agent 1–6 workspaces. Each card shows the role and current runtime status.',
+      },
+      {
+        title: 'Orchestrator',
+        body: 'The lower panel shows active investigations, pending human reviews, risk cases, recent alerts and recent tasks.',
+      },
+      {
+        title: 'Language and guide',
+        body: 'The top-right controls switch languages and replay this guide.',
+      },
+    ],
+  },
   steps: [
     {
       target: 'main-hero',
@@ -59,7 +93,25 @@ const main: TourDefinition = {
 
 const agent1: TourDefinition = {
   id: 'agent1',
-  version: 1,
+  version: 2,
+  overview: {
+    title: 'Agent 1 workspace overview',
+    description: 'This page combines a host bar with the embedded Agent 1 information-monitoring dashboard.',
+    sections: [
+      {
+        title: 'Host bar',
+        body: 'Return to the main dashboard, view the current Agent and switch language.',
+      },
+      {
+        title: 'Source Coverage',
+        body: 'Configured sources, source health, coverage ratio and latest collection errors.',
+      },
+      {
+        title: 'Monitoring Timeline',
+        body: 'Collection runs, new/updated/unchanged documents and failed sources. Coverage is not whole-web coverage.',
+      },
+    ],
+  },
   steps: [
     {
       target: 'module-hostbar',
@@ -79,7 +131,25 @@ const agent1: TourDefinition = {
 
 const agent2: TourDefinition = {
   id: 'agent2',
-  version: 1,
+  version: 2,
+  overview: {
+    title: 'Agent 2 workspace overview',
+    description: 'This page combines a host bar with the embedded Agent 2 entity-intelligence dashboard.',
+    sections: [
+      {
+        title: 'Host bar',
+        body: 'Return to the main dashboard, view the current Agent and switch language.',
+      },
+      {
+        title: 'Entity Confidence',
+        body: 'Matching decisions, confidence, candidate companies and human-review flags.',
+      },
+      {
+        title: 'Relationship Graph',
+        body: 'Corporate relationships, evidence, review status and indirect relationship paths.',
+      },
+    ],
+  },
   steps: [
     {
       target: 'module-hostbar',
@@ -99,7 +169,29 @@ const agent2: TourDefinition = {
 
 const agent3: TourDefinition = {
   id: 'agent3',
-  version: 1,
+  version: 2,
+  overview: {
+    title: 'Agent 3 workspace overview',
+    description: 'This page combines a host bar with the embedded Agent 3 event-detection console.',
+    sections: [
+      {
+        title: 'Host bar',
+        body: 'Return to the main dashboard, view the current Agent and switch language.',
+      },
+      {
+        title: 'Event summary',
+        body: 'Counts for detected events, contradictions, human-review items and ignored documents.',
+      },
+      {
+        title: 'Event cards',
+        body: 'Each event shows dimensions, severity, timeline, supporting groups and verification status.',
+      },
+      {
+        title: 'Evidence table',
+        body: 'Per-document source type, independence group, reliability, stance and claim status.',
+      },
+    ],
+  },
   steps: [
     {
       target: 'module-hostbar',
@@ -119,7 +211,29 @@ const agent3: TourDefinition = {
 
 const agent4: TourDefinition = {
   id: 'agent4',
-  version: 1,
+  version: 2,
+  overview: {
+    title: 'Agent 4 workspace overview',
+    description: 'This page combines a host bar with the embedded Agent 4 evidence-verification console.',
+    sections: [
+      {
+        title: 'Host bar',
+        body: 'Return to the main dashboard, view the current Agent and switch language.',
+      },
+      {
+        title: 'Verification summary',
+        body: 'Contradiction counts, human-review flags and verification results.',
+      },
+      {
+        title: 'Event and evidence cards',
+        body: 'Each event shows its verification outcome, review reasons and evidence items.',
+      },
+      {
+        title: 'Evidence table',
+        body: 'Source type, origin group, reliability, stance and claim details for each document.',
+      },
+    ],
+  },
   steps: [
     {
       target: 'module-hostbar',
@@ -139,7 +253,25 @@ const agent4: TourDefinition = {
 
 const agent5: TourDefinition = {
   id: 'agent5',
-  version: 1,
+  version: 2,
+  overview: {
+    title: 'Agent 5 workspace overview',
+    description: 'The Agent 5 workspace has three main areas.',
+    sections: [
+      {
+        title: 'Header',
+        body: 'Current module title, language switch, guide and search.',
+      },
+      {
+        title: 'Sidebar',
+        body: 'Eight risk modules from overview and explainability to monitoring, claims and lifecycle.',
+      },
+      {
+        title: 'Main content',
+        body: 'Scores, evidence confidence, reports, dashboards and drill-down views for the selected module.',
+      },
+    ],
+  },
   steps: [
     {
       target: 'agent5-header',
@@ -161,7 +293,25 @@ const agent5: TourDefinition = {
 
 const agent6: TourDefinition = {
   id: 'agent6',
-  version: 1,
+  version: 2,
+  overview: {
+    title: 'Agent 6 workspace overview',
+    description: 'The Agent 6 workspace has three main areas.',
+    sections: [
+      {
+        title: 'Top bar',
+        body: 'Selected company, language, guide, refresh and the HYPOTHETICAL demo seed.',
+      },
+      {
+        title: 'Sidebar',
+        body: 'Seven modules: relationship exposure, impact, scenarios, prioritisation, actions, cases and dashboard.',
+      },
+      {
+        title: 'Module content',
+        body: 'Entity-specific impact, alerts, recommendations and case data. Agent 6 never changes the official Agent 5 score.',
+      },
+    ],
+  },
   steps: [
     {
       target: 'a6-topbar',
@@ -183,7 +333,29 @@ const agent6: TourDefinition = {
 
 const orchestrator: TourDefinition = {
   id: 'orchestrator',
-  version: 1,
+  version: 2,
+  overview: {
+    title: 'Orchestrator overview',
+    description: 'The Orchestrator page is arranged around investigation control, workflow views and task history.',
+    sections: [
+      {
+        title: 'Overview KPIs',
+        body: 'Active investigations, pending reviews, risk cases, success rate and task counts.',
+      },
+      {
+        title: 'Workflow tabs',
+        body: 'Investigations, Human Review Center, Risk Cases and Execution Trace.',
+      },
+      {
+        title: 'New investigation',
+        body: 'Describe a goal and select or enter a company to start a plan.',
+      },
+      {
+        title: 'Investigations',
+        body: 'Click a task to inspect the plan, trace, reviews and final report.',
+      },
+    ],
+  },
   steps: [
     {
       target: 'orch-top',
@@ -211,7 +383,29 @@ const orchestrator: TourDefinition = {
 
 const integration: TourDefinition = {
   id: 'integration',
-  version: 1,
+  version: 2,
+  overview: {
+    title: 'Integration workspace overview',
+    description: 'The Integration page has four main areas.',
+    sections: [
+      {
+        title: 'Header and service modes',
+        body: 'Back, language, guide, refresh and the C Orchestrator / Gateway modes.',
+      },
+      {
+        title: 'Enterprise controls',
+        body: 'Select a mapped enterprise and run the full pipeline.',
+      },
+      {
+        title: 'Pipeline',
+        body: 'Eight steps with status, duration, counts and failure reasons.',
+      },
+      {
+        title: 'Results and manual review',
+        body: 'Agent 5 risk score, evidence confidence, Agent 6 impact, alerts and pending human reviews.',
+      },
+    ],
+  },
   steps: [
     {
       target: 'iw-controls',
@@ -233,7 +427,25 @@ const integration: TourDefinition = {
 
 const monitoring: TourDefinition = {
   id: 'monitoring',
-  version: 1,
+  version: 2,
+  overview: {
+    title: 'Monitoring console overview',
+    description: 'The monitoring console is divided into a top bar, view tabs and data panels.',
+    sections: [
+      {
+        title: 'Top bar',
+        body: 'Title, language switch, guide, refresh and return to the main dashboard.',
+      },
+      {
+        title: 'View tabs',
+        body: 'Monitoring Center, Entities, Event Intelligence, Evidence Verification and Alert Center.',
+      },
+      {
+        title: 'Data panels',
+        body: 'Targets, sources, documents, events, evidence, alerts and rules for the selected view.',
+      },
+    ],
+  },
   steps: [
     {
       target: 'mon-top',
