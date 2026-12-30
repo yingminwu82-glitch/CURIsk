@@ -1003,7 +1003,7 @@ h1, h2, h3, h4, h5, .metric-number, .corp-score, .result-score, .a6-metric-value
   box-shadow: var(--ui-shadow-card);
 }
 .primary-button, .rc-btn, .mon-btn, .date-button, .select-button, .lang-btn, .a6-lang-btn,
-.a6-topbar .rc-btn, .a6-topbar .a6-lang-btn, .agent-module-hostbar .mon-btn {
+.a6-topbar .rc-btn, .a6-topbar .a6-lang-btn, .agent-module-hostbar .mon-btn, .system-language-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1043,4 +1043,42 @@ h1, h2, h3, h4, h5, .metric-number, .corp-score, .result-score, .a6-metric-value
   border: 1px solid #c9d9ee;
   color: var(--ui-blue);
 }
+
+/* One back-button treatment for the dark side rails. */
+.sidebar .back-link {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--ui-control-h);
+  padding: 0 12px;
+  margin-bottom: 14px;
+  border: 1px solid #3b506a;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: #d5dfeb;
+  font-size: 11px;
+  font-weight: 600;
+  flex: none;
+}
+.sidebar .back-link:hover { background: #223650; color: #fff; border-color: #3b506a; }
+.sidebar .back-link span { color: inherit; }
+
+/* One primary-button weight and one small-label scale across all workspaces. */
+.primary-button, .mon-btn.primary, .rc-btn.primary, .submit-button { font-weight: 600; }
+.primary-button, .rc-btn, .mon-btn, .lang-btn, .a6-lang-btn, .system-language-button,
+.a6-topbar .rc-btn, .agent-module-hostbar .mon-btn { font-size: 11px; font-weight: 600; }
+.breadcrumbs, .eyebrow, .nav-label, .a6-page-eyebrow, .a6-nav-group-label,
+.a6-sidebar-section-label, .metric-top, .panel-head p, .agent-runtime,
+.agent-runtime-line, .a6-topbar-title small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .35px;
+}
+.panel-head h3, .agent-bubble h3, .a6-block-title, .a6-chart-title-wrap h4,
+.a6-finding h4, .a6-action-card h4 { font-size: 15px; font-weight: 600; }
+.main-dashboard small, .page-content small, .a6-content small, .mon-workspace small { font-size: 11px; }
+.brand b, .a6-brand b { font-size: 14px; font-weight: 700; }
+.brand-mark, .a6-brand-mark { width: 34px; height: 34px; border-radius: var(--ui-radius-sm); }
+.metric-number, .corp-score, .a6-metric-value { font-weight: 700; }
 

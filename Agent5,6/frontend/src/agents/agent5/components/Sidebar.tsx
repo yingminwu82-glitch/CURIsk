@@ -26,7 +26,7 @@ export default function Sidebar({ page, setPage, online, onBack }: { page: strin
   }, [activeModuleId])
 
   return <aside className="sidebar a5-sidebar" aria-label={t("Agent 5 navigation")} data-tour="agent5-sidebar">
-    {onBack && <button className="nav-link back-link" onClick={onBack}><ArrowLeft size={16} /><span>{t("Main Dashboard")}</span></button>}
+    {onBack && <button className="nav-link back-link" onClick={onBack}><ArrowLeft size={14} /><span>{t("Main Dashboard")}</span></button>}
     <div className="brand"><span className="brand-mark"><Gauge size={16} /></span><span><b>{t("Corporate Risk")}</b><small>{t("AGENT 5 · INTELLIGENCE")}</small></span></div>
     <div className="workspace-select"><div className="workspace-icon">{t("A5")}</div><span><b>{t("Agent 5")}</b><small>{t("Corporate Risk Assessment")}</small></span></div>
     <nav className="nav-section a5-nav" aria-label={t("Eight modules")}>

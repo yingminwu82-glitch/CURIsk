@@ -191,7 +191,7 @@ function Agent6WorkspaceInner({ onBack }: { onBack: () => void }) {
   return (
     <div className="a6-shell" data-testid="a6-workspace" data-lang={language}>
       <aside className="a6-sidebar" data-testid="a6-sidebar" data-tour="a6-sidebar">
-        <button type="button" className="rc-btn a6-dashboard-back" data-testid="a6-back" onClick={onBack}><ArrowLeft size={13} /> {t('Dashboard')}</button>
+        <button type="button" className="rc-btn a6-dashboard-back" data-testid="a6-back" onClick={onBack}><ArrowLeft size={14} /> {t('Dashboard')}</button>
         <div className="a6-brand">
           <span className="a6-brand-mark"><Bell size={16} /></span>
           <div><b>CURisk · Agent 6</b><small>{t('IMPACT & ALERT')}</small></div>

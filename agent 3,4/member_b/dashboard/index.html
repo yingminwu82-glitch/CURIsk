@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fraud Radar 2.0 · Evidence Console</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
     :root {
       --navy: #f5f7fa;
       --panel: #ffffff;
@@ -318,6 +319,44 @@
     tbody tr:hover td { background: #f8fafc; }
     .alert-danger, .error-box { background: #fcebea; border-color: #efc5c2; color: #b42318; }
     .alert-warn { background: #fff6e8; border-color: #f0d9b3; color: #87540f; }
+
+    /* Unified controls: solid primary, subtle secondary, no pill outlines. */
+    body { font-size: 13px; }
+    h1 { font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -.4px; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .7px; }
+    .event-title { font-size: 15px; font-weight: 600; }
+    .stat-label { font-size: 11px; font-weight: 600; letter-spacing: .5px; }
+    .mode-badge {
+      height: 34px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    select.mode-badge { color: var(--ink); font-weight: 600; }
+    .mode-dot { box-shadow: none; }
+    .top-actions { gap: 8px; }
+    .chip, .badge { border-color: transparent; }
+    button.primary {
+      height: 34px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: none;
+    }
+    button.primary:hover { background: #285d9f; }
+    .stat-value { font-size: 24px; font-weight: 700; }
+    .stat-card, .panel, .event-card, .table-wrap { border-radius: 12px; }
+    .section-kicker, .alert-label { font-size: 11px; font-weight: 600; letter-spacing: .5px; }
+    .panel-head h2 { font-size: 18px; font-weight: 700; }
+    .stance { font-weight: 600; }
   </style>
 </head>
 <body>
