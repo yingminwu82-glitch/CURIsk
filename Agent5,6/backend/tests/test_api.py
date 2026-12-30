@@ -45,7 +45,18 @@ def test_same_transaction_can_be_rescored_with_another_profile(client):
     first = client.post("/api/analyze", json={**base, "risk_profile_id": security["id"]}).json()
     second = client.post("/api/analyze", json={**base, "risk_profile_id": behavior["id"]}).json()
     assert first["risk_score"] != second["risk_score"]
-    assert first["provider_results"] == second["provider_results"]
+    # Provider data is intentionally reusable across risk profiles.  The
+    # ``cached`` flag is request metadata, not part of the provider result, so
+    # it is excluded when comparing the two analyses.
+    def provider_payload(rows):
+        return [
+            {key: value for key, value in row.items() if key != "cached"}
+            for row in rows
+        ]
+
+    assert provider_payload(first["provider_results"]) == provider_payload(
+        second["provider_results"]
+    )
 
 
 def test_ai_report_uses_risk_engine_score_and_is_cached(client):
