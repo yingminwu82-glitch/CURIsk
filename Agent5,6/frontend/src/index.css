@@ -1086,4 +1086,6 @@ h1, h2, h3, h4, h5, .metric-number, .corp-score, .result-score, .a6-metric-value
   font-size: 10px;
   font-weight: 600;
 }
+.orch-main-head h2, .orch-h4, .orch-main-panel h3, .orch-report h5 { color: var(--ui-text); }
+.orch-main-head p { color: var(--ui-muted); }
 
