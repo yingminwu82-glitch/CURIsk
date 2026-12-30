@@ -1,0 +1,49 @@
+[
+  {
+    "entity_id": "ENT-ABC",
+    "company_name": "ABC Trading Limited",
+    "aliases": ["ABC Trading", "ABC Trading Ltd."],
+    "relationships": [
+      {
+        "relation": "subsidiary",
+        "target": "ABC Trading (Cayman) Limited",
+        "target_type": "company",
+        "confidence": 0.6
+      },
+      {
+        "relation": "finance_director",
+        "target": "Lisa Chan",
+        "target_type": "person",
+        "confidence": 0.9
+      },
+      {
+        "relation": "supplier",
+        "target": "XYZ Logistics Limited",
+        "target_type": "company",
+        "confidence": 0.7
+      }
+    ],
+    "match_confidence": 1.0
+  },
+  {
+    "entity_id": "ENT-XYZ",
+    "company_name": "XYZ Logistics Limited",
+    "aliases": ["XYZ Logistics"],
+    "relationships": [
+      {
+        "relation": "supplier_to",
+        "target": "ENT-ABC",
+        "target_type": "company",
+        "confidence": 0.7
+      }
+    ],
+    "match_confidence": 1.0
+  },
+  {
+    "entity_id": "ENT-ABC-CAYMAN",
+    "company_name": "ABC Trading (Cayman) Limited",
+    "aliases": [],
+    "relationships": [],
+    "match_confidence": 0.45
+  }
+]

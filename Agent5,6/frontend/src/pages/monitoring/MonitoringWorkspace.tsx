@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ArrowLeft, RefreshCw } from 'lucide-react'
+import { ArrowLeft, HelpCircle, RefreshCw } from 'lucide-react'
 import { api } from '../../shared/services/api'
 import type { MonitorAlert, MonitorDocument, MonitorEvent, MonitorEvidence, MonitorFeed, MonitorRule, MonitorRunSummary, MonitorStatus, MonitorTarget } from '../../shared/types'
 import { useTranslation } from '../../agents/agent5/i18n/useTranslation'
 import { tStatic } from '../../agents/agent5/i18n/runtime'
 import SystemLanguageSwitcher from '../../shared/i18n/SystemLanguageSwitcher'
 import { useSystemLanguage, systemPriorityLabel, systemStatusLabel } from '../../shared/i18n/systemLanguage'
+import GuidedTour from '../../shared/onboarding/GuidedTour'
+import { TOURS } from '../../shared/onboarding/tours'
+import { useGuidedTour } from '../../shared/onboarding/useGuidedTour'
 
 const TABS: [string, string][] = [
   ['monitoring', 'Monitoring Center'],
@@ -27,6 +30,7 @@ function Badge({ v }: { v: string }) {
 export default function MonitoringWorkspace({ initialTab, onBack }: { initialTab: string; onBack: () => void }) {
   const { t } = useTranslation()
   const language = useSystemLanguage()
+  const tour = useGuidedTour('monitoring')
   const [tab, setTab] = useState(TABS.some((t) => t[0] === initialTab) ? initialTab : 'monitoring')
   const [status, setStatus] = useState<MonitorStatus | null>(null)
   const [targets, setTargets] = useState<MonitorTarget[]>([])
@@ -101,15 +105,16 @@ export default function MonitoringWorkspace({ initialTab, onBack }: { initialTab
 
   return (
     <div className="mon-workspace">
-      <div className="mon-top">
+      <div className="mon-top" data-tour="mon-top">
         <div><div className="eyebrow">{t("CURISK · AUTONOMOUS MONITORING")}</div><h1>{t("Agent 1–4 & 6 · Monitoring & Alerting")}</h1></div>
         <div className="mon-actions">
           <SystemLanguageSwitcher />
+          <button className="mon-btn" onClick={tour.start} data-testid="monitoring-guide-button"><HelpCircle size={13} /> {t("Guide")}</button>
           <button className="mon-btn" onClick={onBack}><ArrowLeft size={13} />{' '}{t("Main Dashboard")}</button>
           <button className="mon-btn" onClick={() => void refresh()}><RefreshCw size={13} />{' '}{t("Refresh")}</button>
         </div>
       </div>
-      <div className="mon-tabs">{TABS.map(([id, label]) => <button key={id} className={`mon-tab ${tab === id ? 'active' : ''}`} onClick={() => setTab(id)}>{t(label)}</button>)}</div>
+      <div className="mon-tabs" data-tour="mon-tabs">{TABS.map(([id, label]) => <button key={id} className={`mon-tab ${tab === id ? 'active' : ''}`} onClick={() => setTab(id)}>{t(label)}</button>)}</div>
       {error && <div className="error-box">{error}</div>}
 
       {tab === 'monitoring' && <>
@@ -258,6 +263,7 @@ export default function MonitoringWorkspace({ initialTab, onBack }: { initialTab
           ))}
         </section>
       </>}
+      <GuidedTour tour={TOURS.monitoring} controller={tour} />
     </div>
   )
 }

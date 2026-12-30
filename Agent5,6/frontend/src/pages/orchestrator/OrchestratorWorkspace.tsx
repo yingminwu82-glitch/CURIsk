@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, Bot, CheckCircle2, Play, RefreshCw, RotateCcw } from 'lucide-react'
+import { ArrowLeft, Bot, CheckCircle2, HelpCircle, Play, RefreshCw, RotateCcw } from 'lucide-react'
 import { api } from '../../shared/services/api'
 import type { ExecutionStep, HumanReview, MonitorTarget, OrchestratorOverview, OrchestratorTask, OrchestratorTaskSummary, RiskCase } from '../../shared/types'
 import { memberAgentNumber, type MemberAgentNumber } from '../../agent-modules/agentNavigation'
 import SystemLanguageSwitcher from '../../shared/i18n/SystemLanguageSwitcher'
+import GuidedTour from '../../shared/onboarding/GuidedTour'
+import { TOURS } from '../../shared/onboarding/tours'
+import { useGuidedTour } from '../../shared/onboarding/useGuidedTour'
 import {
   formatSystemDateTime,
   formatSystemTime,
@@ -126,6 +129,7 @@ export default function OrchestratorWorkspace({ initialTab, onBack, onOpenAgent 
 }) {
   const language = useSystemLanguage()
   const t = useSystemTranslate()
+  const tour = useGuidedTour('orchestrator')
   const [tab, setTab] = useState(TABS.some((t) => t[0] === initialTab) ? initialTab : 'orchestrator')
   const [overview, setOverview] = useState<OrchestratorOverview | null>(null)
   const [tasks, setTasks] = useState<OrchestratorTaskSummary[]>([])
@@ -165,15 +169,16 @@ export default function OrchestratorWorkspace({ initialTab, onBack, onOpenAgent 
 
   return (
     <div className="mon-workspace orch-workspace">
-      <div className="mon-top">
+      <div className="mon-top" data-tour="orch-top">
         <div><div className="eyebrow">{t('CURISK · AUTONOMOUS ORCHESTRATOR & HUMAN-IN-THE-LOOP')}</div><h1>{t('Orchestrator · Human Review · Risk Cases')}</h1></div>
         <div className="mon-actions">
           <SystemLanguageSwitcher />
+          <button className="mon-btn" onClick={tour.start} data-testid="orchestrator-guide-button"><HelpCircle size={13} /> {t('Guide')}</button>
           <button className="mon-btn" onClick={onBack}><ArrowLeft size={13} /> {t('Main Dashboard')}</button>
           <button className="mon-btn" onClick={() => void refresh()}><RefreshCw size={13} /> {t('Refresh')}</button>
         </div>
       </div>
-      <div className="mon-tabs">
+      <div className="mon-tabs" data-tour="orch-tabs">
         {TABS.map(([id, label]) => (
           <button key={id} className={`mon-tab ${tab === id ? 'active' : ''}`} onClick={() => setTab(id)}>
             {t(label)}{id === 'reviews' && overview?.pending_reviews ? ` (${overview.pending_reviews})` : ''}
@@ -191,7 +196,7 @@ export default function OrchestratorWorkspace({ initialTab, onBack, onOpenAgent 
           <div className="mon-card"><small>{t('Tasks completed / failed')}</small><b>{overview ? `${overview.tasks_completed} / ${overview.tasks_failed}` : '—'}</b></div>
         </div>
         <NewInvestigation targets={targets} busy={busy} onStarted={async (task) => { setSelected(task); await refresh() }} onError={setError} />
-        <section className="panel module-panel mon-section">
+        <section className="panel module-panel mon-section" data-tour="orch-list">
           <div className="panel-head"><div><h3>{t('Investigations')}</h3><p>{t('Each task was planned from a natural-language goal and executed by the real Agent 1–6 functions. Click a task to inspect plan, trace and report.')}</p></div></div>
           {tasks.length === 0 ? <p className="muted">{t('No investigations yet. Submit a goal above.')}</p> : (
             <table className="mon-table">
@@ -262,6 +267,7 @@ export default function OrchestratorWorkspace({ initialTab, onBack, onOpenAgent 
           </table>
         )}
       </section>}
+      <GuidedTour tour={TOURS.orchestrator} controller={tour} />
     </div>
   )
 }
@@ -287,7 +293,7 @@ function NewInvestigation({ targets, busy, onStarted, onError }: { targets: Moni
   }
 
   return (
-    <section className="panel module-panel mon-section">
+    <section className="panel module-panel mon-section" data-tour="orch-new">
       <div className="panel-head"><div><h3>{t('New investigation')}</h3><p>{t('Submit a goal in natural language. The Orchestrator classifies the task type, builds a plan and schedules the agents.')}</p></div></div>
       <div className="mon-form orch-goal-form">
         <input className="orch-goal-input" placeholder={t("Investigation goal, e.g. 'Investigate the corporate risk of Acme Corp'")} value={goal} onChange={(e) => setGoal(e.target.value)} />

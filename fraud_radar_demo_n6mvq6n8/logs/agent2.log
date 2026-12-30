@@ -1,0 +1,27 @@
+INFO:     Started server process [32028]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8102 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55456 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55462 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55468 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64949 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54901 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61001 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61001 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49906 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63378 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52040 - "GET /api/v1/matches?limit=200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63378 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52040 - "GET /api/v1/matches?limit=200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64055 - "GET /api/v1/entities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64055 - "GET /api/v1/entities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60906 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60906 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55114 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60420 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60420 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49210 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55202 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54650 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64286 - "GET /health HTTP/1.1" 200 OK

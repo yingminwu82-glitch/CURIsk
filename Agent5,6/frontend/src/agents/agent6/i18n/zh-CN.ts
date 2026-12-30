@@ -353,6 +353,7 @@ export const zhCN: Record<string, string> = {
   "Investigation note recorded.": "调查笔记已记录。",
   "Investigation outcome recorded.": "调查结果已记录。",
   "Language": "语言",
+  "Guide": "引导",
   "MODULES · 7": "模块 · 7",
   "Last Rule Evaluation Result": "最近一次规则评估结果",
   "Latest impact level per entity: {n} entit(ies) with impact assessment · {m} assessment(s) recorded · {k} scenario(s).": "各企业最新影响等级：{n} 家企业已有影响评估 · 已记录 {m} 份评估 · {k} 个情境。",

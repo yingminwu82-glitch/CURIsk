@@ -1,0 +1,110 @@
+
+  [32m[1mVITE[22m v6.4.6[39m  [2mready in [0m[1m357[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[2m13:03:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:03:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:03:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:03:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:03:36[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/reviews?status=pending[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:03:36[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/health[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:03:36[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/reviews?status=pending[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:03:36[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/health[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:03:40[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:03:40[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:03:40[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:03:40[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:01[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:01[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:01[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:01[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:09[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:09[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:09[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:09[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:10[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/corporate/demo[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:10[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/corporate/demo[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:14[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/corporate/demo[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:15[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/corporate/demo[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:15[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/corporate/demo[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:04:30[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:06:00[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:06:00[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:06:00[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/orchestrator/overview[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:06:00[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/monitor/status[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:06:08[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/corporate/demo[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)
+[2m13:06:08[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/corporate/demo[39m
+Error: connect ECONNREFUSED ::1:8000
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1495:16)

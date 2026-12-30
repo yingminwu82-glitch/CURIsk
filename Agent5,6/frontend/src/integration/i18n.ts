@@ -5,6 +5,7 @@ const zh = {
   title: '统一集成工作台',
   subtitle: 'Enterprise Risk Intelligence · 采集 → 匹配 → 检测 → 验证 → 入库 → 风险评估 → 影响评估 → 预警',
   refresh: '刷新',
+  guide: '引导',
   orchestratorMode: 'C Orchestrator 模式',
   pipelineMode: 'Gateway 流水线模式',
 
@@ -226,6 +227,7 @@ const zhTW: Record<keyof typeof zh, unknown> = {
   title: '統一整合工作台',
   subtitle: 'Enterprise Risk Intelligence · 採集 → 匹配 → 偵測 → 驗證 → 入庫 → 風險評估 → 影響評估 → 預警',
   refresh: '重新整理',
+  guide: '導覽',
   orchestratorMode: 'C Orchestrator 模式',
   pipelineMode: 'Gateway 流水線模式',
 
@@ -447,6 +449,7 @@ const en: Record<keyof typeof zh, unknown> = {
   title: 'Integration Workspace',
   subtitle: 'Enterprise Risk Intelligence · Collect → Match → Detect → Verify → Ingest → Assess → Impact → Alert',
   refresh: 'Refresh',
+  guide: 'Guide',
   orchestratorMode: 'C Orchestrator mode',
   pipelineMode: 'Gateway pipeline',
 
@@ -669,6 +672,7 @@ export interface Dict {
   title: string
   subtitle: string
   refresh: string
+  guide: string
   orchestratorMode: string
   pipelineMode: string
   enterprise: string

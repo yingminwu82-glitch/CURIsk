@@ -11,6 +11,7 @@ import {
   Database,
   FileSearch,
   Gauge,
+  HelpCircle,
   History,
   Layers,
   Loader2,
@@ -30,6 +31,9 @@ import { integrationApi } from './api'
 import { dict, type Dict, type Lang } from './i18n'
 import { useSystemLanguage } from '../shared/i18n/systemLanguage'
 import SystemLanguageSwitcher from '../shared/i18n/SystemLanguageSwitcher'
+import GuidedTour from '../shared/onboarding/GuidedTour'
+import { TOURS } from '../shared/onboarding/tours'
+import { useGuidedTour } from '../shared/onboarding/useGuidedTour'
 import type {
   Assessment,
   DimensionScore,
@@ -301,6 +305,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
   const systemLanguage = useSystemLanguage()
   const lang: Lang = systemLanguage === 'en' ? 'en' : systemLanguage === 'zh-TW' ? 'zh-TW' : 'zh'
   const t = dict[lang]
+  const tour = useGuidedTour('integration')
 
   const [entities, setEntities] = useState<EntityEntry[]>([])
   const [entityId, setEntityId] = useState('')
@@ -498,7 +503,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
 
   return (
     <div className="iw-shell">
-      <header className="iw-header">
+      <header className="iw-header" data-tour="iw-header">
         <button className="iw-back" onClick={onBack} type="button">
           <ArrowLeft size={15} /> {t.back}
         </button>
@@ -519,6 +524,9 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
             {t.pipelineMode}: {gatewayMode || '—'}
           </span>
           <SystemLanguageSwitcher />
+          <button className="iw-icon-btn" type="button" onClick={tour.start} data-testid="integration-guide-button">
+            <HelpCircle size={15} /> {t.guide}
+          </button>
           <button className="iw-icon-btn" type="button" onClick={() => void loadInitial()} disabled={booting}>
             <RefreshCw size={15} className={booting ? 'iw-spin' : undefined} /> {t.refresh}
           </button>
@@ -549,7 +557,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
 
       <main className="iw-main">
         {/* ---------------- Control / Workspace entry ---------------- */}
-        <section className="iw-card iw-controls">
+        <section className="iw-card iw-controls" data-tour="iw-controls">
           <div className="iw-card-title">
             <Building2 size={15} /> {t.enterprise}
             <small>{t.clickToExpand}</small>
@@ -663,7 +671,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
         </section>
 
         {/* ---------------- Pipeline visualization ---------------- */}
-        <section className="iw-card" data-testid="iw-pipeline">
+        <section className="iw-card" data-testid="iw-pipeline" data-tour="iw-pipeline">
           <div className="iw-card-title">
             <Activity size={15} /> {t.pipelineVisualization}
             <small>{run ? `${run.run_id} · ${fmtTime(run.started_at)}` : t.clickToExpand}</small>
@@ -790,7 +798,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
         </section>
 
         {/* ---------------- Risk intelligence results ---------------- */}
-        <section className="iw-stack" data-testid="iw-results">
+        <section className="iw-stack" data-testid="iw-results" data-tour="iw-results">
           <div className="iw-card-title" style={{ marginBottom: 0 }}>
             <TrendingUp size={15} /> {t.resultsTitle}
             <small>{result ? `${result.task_id} · ${runStatusLabel(t, result.status)}` : ''}</small>
@@ -1662,6 +1670,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
           )}
         </section>
       </main>
+      <GuidedTour tour={TOURS.integration} controller={tour} />
     </div>
   )
 }

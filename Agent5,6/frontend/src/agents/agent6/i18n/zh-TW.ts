@@ -353,6 +353,7 @@ export const zhTW: Record<string, string> = {
   "Investigation note recorded.": "調查筆記已記錄。",
   "Investigation outcome recorded.": "調查結果已記錄。",
   "Language": "語言",
+  "Guide": "導覽",
   "MODULES · 7": "模組 · 7",
   "Last Rule Evaluation Result": "最近一次規則評估結果",
   "Latest impact level per entity: {n} entit(ies) with impact assessment · {m} assessment(s) recorded · {k} scenario(s).": "各企業最新影響等級：{n} 家企業已有影響評估 · 已記錄 {m} 份評估 · {k} 個情境。",

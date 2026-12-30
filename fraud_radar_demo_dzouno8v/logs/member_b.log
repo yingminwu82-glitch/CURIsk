@@ -1,0 +1,42 @@
+INFO:     Started server process [29796]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8130 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62741 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62746 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54152 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54158 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54081 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54089 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53823 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54997 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65302 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65308 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65314 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50073 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59532 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53323 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60878 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56373 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54556 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54563 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57554 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57561 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57569 - "POST /events/detect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57569 - "POST /evidence/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62472 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62478 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53443 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53446 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51189 - "GET /dashboard?view=agent3&lang=en&embedded=1 HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:51189 - "GET /dashboard/?view=agent3&lang=en&embedded=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51189 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51189 - "GET /mock/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51189 - "POST /events/detect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51189 - "POST /evidence/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51189 - "POST /evidence/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51189 - "POST /evidence/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51189 - "POST /evidence/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51189 - "POST /evidence/verify HTTP/1.1" 200 OK

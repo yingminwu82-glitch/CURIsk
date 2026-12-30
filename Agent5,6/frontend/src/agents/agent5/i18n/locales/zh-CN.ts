@@ -504,6 +504,7 @@ export const zhCN: Record<string, string> = {
  "LEGACY · historical context unavailable": "旧版 · 历史上下文不可用",
  "Label": "标签",
  "Language": "语言",
+ "Guide": "引导",
  "Largest weighted contributors — click to select and inspect": "最大的加权贡献项——点击选择并查看",
  "Last error": "最近错误",
  "Last fetched": "最近抓取",

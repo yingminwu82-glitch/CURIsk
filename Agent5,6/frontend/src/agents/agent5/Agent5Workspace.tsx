@@ -23,6 +23,9 @@ import { LIFECYCLE_PAGE_TABS, LIFECYCLE_TABS, LIFECYCLE_TAB_TO_SUBPAGE, findAgen
 import { DIMENSIONS } from './pages/shared'
 import { useTranslation } from './i18n/useTranslation'
 import { LanguageProvider } from './i18n/LanguageProvider'
+import GuidedTour from '../../shared/onboarding/GuidedTour'
+import { TOURS } from '../../shared/onboarding/tours'
+import { useGuidedTour } from '../../shared/onboarding/useGuidedTour'
 
 // Deep links: `?a5=<subpage id>` selects a subpage directly. Legacy lifecycle query parameters
 // (`lc_tab`, `lc_review`) still open the matching module 07 / 08 subpage (or tab of Claim Lifecycle).
@@ -48,6 +51,7 @@ export default function Agent5Workspace({ onBack }: { onBack: () => void }) {
 
 function Agent5WorkspaceInner({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation()
+  const tour = useGuidedTour('agent5')
   const [page, setPageState] = useState<string>(initialPageFromUrl)
   const [initialPage] = useState(page)
   const [initialLcTab] = useState(initialLifecycleTabFromUrl)
@@ -168,8 +172,8 @@ function Agent5WorkspaceInner({ onBack }: { onBack: () => void }) {
   return (
     <div className="app-shell">
       <Sidebar page={page} setPage={setPage} online={corp.online} onBack={onBack} />
-      <main className="main-area">
-        <Header title={pageLabel} subtitle={pageSubtitle} />
+      <main className="main-area" data-tour="agent5-content">
+        <Header title={pageLabel} subtitle={pageSubtitle} onGuide={tour.start} />
         <div className="page-content">
           {corp.error && <div className="error-box">{corp.error}</div>}
           {selectedName && (
@@ -186,6 +190,7 @@ function Agent5WorkspaceInner({ onBack }: { onBack: () => void }) {
         </div>
       </main>
       <DetailDrawer detail={detail} assessment={a} history={corp.history} onClose={closeDetail} />
+      <GuidedTour tour={TOURS.agent5} controller={tour} />
     </div>
   )
 }

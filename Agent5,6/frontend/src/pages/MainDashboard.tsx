@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Activity, Bell, CheckCircle2, ClipboardList, Clock3, FolderKanban, Gauge, Network, Radio, RefreshCw, ShieldCheck, UserCheck } from 'lucide-react'
+import { Activity, Bell, CheckCircle2, ClipboardList, Clock3, FolderKanban, Gauge, HelpCircle, Network, Radio, RefreshCw, ShieldCheck, UserCheck } from 'lucide-react'
 import { AGENTS } from '../data/agents'
 import { api } from '../shared/services/api'
 import type { MonitorStatus, OrchestratorOverview } from '../shared/types'
 import { memberAgentNumber } from '../agent-modules/agentNavigation'
 import SystemLanguageSwitcher from '../shared/i18n/SystemLanguageSwitcher'
+import GuidedTour from '../shared/onboarding/GuidedTour'
+import { TOURS } from '../shared/onboarding/tours'
+import { useGuidedTour } from '../shared/onboarding/useGuidedTour'
 import {
   formatSystemDateTime,
   systemActionLabel,
@@ -23,6 +26,7 @@ const ICONS: Record<number, typeof Radio> = {
 export default function MainDashboard({ onOpenView }: { onOpenView: (view: string) => void }) {
   const language = useSystemLanguage()
   const t = useSystemTranslate()
+  const tour = useGuidedTour('main')
   const [status, setStatus] = useState<MonitorStatus | null>(null)
   const [statusError, setStatusError] = useState(false)
   const [orch, setOrch] = useState<OrchestratorOverview | null>(null)
@@ -46,8 +50,13 @@ export default function MainDashboard({ onOpenView }: { onOpenView: (view: strin
 
   return (
     <div className="main-dashboard">
-      <div className="main-dashboard-language"><SystemLanguageSwitcher /></div>
-      <header className="main-hero">
+      <div className="main-dashboard-language" data-tour="main-language">
+        <SystemLanguageSwitcher />
+        <button type="button" className="mon-btn" onClick={tour.start} data-testid="main-guide-button">
+          <HelpCircle size={13} /> {t('Guide')}
+        </button>
+      </div>
+      <header className="main-hero" data-tour="main-hero">
         <div className="eyebrow">{t('CURISK · MULTI-AGENT CORPORATE RISK INTELLIGENCE')}</div>
         <h1>{t('Corporate Risk Intelligence Platform')}</h1>
         <p>{t('Six independent agents that monitor, resolve, detect, verify, score and alert on enterprise risk.')}</p>
@@ -63,7 +72,7 @@ export default function MainDashboard({ onOpenView }: { onOpenView: (view: strin
         )}
       </header>
 
-      <section className="agent-grid">
+      <section className="agent-grid" data-tour="main-agents">
         {AGENTS.map((agent) => {
           const Icon = ICONS[agent.number]
           const completed = agent.status === 'COMPLETED'
@@ -90,7 +99,7 @@ export default function MainDashboard({ onOpenView }: { onOpenView: (view: strin
         })}
       </section>
 
-      <section className="orch-main">
+      <section className="orch-main" data-tour="main-orchestrator">
         <div className="orch-main-head">
           <div>
             <div className="eyebrow">{t('AUTONOMOUS ORCHESTRATOR · HUMAN-IN-THE-LOOP')}</div>
@@ -169,6 +178,7 @@ export default function MainDashboard({ onOpenView }: { onOpenView: (view: strin
         </div>
       </section>
       <AgentMetaFooter />
+      <GuidedTour tour={TOURS.main} controller={tour} />
     </div>
   )
 }

@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, HelpCircle } from 'lucide-react'
 import SystemLanguageSwitcher from '../shared/i18n/SystemLanguageSwitcher'
+import GuidedTour from '../shared/onboarding/GuidedTour'
+import { TOURS, type TourId } from '../shared/onboarding/tours'
+import { useGuidedTour } from '../shared/onboarding/useGuidedTour'
 import {
   getSystemLanguage,
   useSystemLanguage,
@@ -44,6 +47,8 @@ function withEmbeddedLanguage(url: string, language: SystemLanguage): string {
 export default function AgentModuleWorkspace({ agentNumber, onBack }: { agentNumber: AgentNumber; onBack: () => void }) {
   const language = useSystemLanguage()
   const t = useSystemTranslate()
+  const tourId = `agent${agentNumber}` as TourId
+  const tour = useGuidedTour(tourId)
   const [initialLanguage] = useState<SystemLanguage>(() => getSystemLanguage())
   const iframeRef = useRef<HTMLIFrameElement | null>(null)
 
@@ -71,11 +76,14 @@ export default function AgentModuleWorkspace({ agentNumber, onBack }: { agentNum
 
   return (
     <div className="agent-module-host">
-      <header className="agent-module-hostbar">
+      <header className="agent-module-hostbar" data-tour="module-hostbar">
         <button type="button" className="mon-btn" onClick={onBack}>
           <ArrowLeft size={14} /> {t('Main Dashboard')}
         </button>
         <strong>{title}</strong>
+        <button type="button" className="mon-btn" onClick={tour.start} data-testid="module-guide-button">
+          <HelpCircle size={13} /> {t('Guide')}
+        </button>
         <SystemLanguageSwitcher />
       </header>
       <iframe
@@ -83,10 +91,12 @@ export default function AgentModuleWorkspace({ agentNumber, onBack }: { agentNum
         className="agent-module-frame"
         title={title}
         src={source}
+        data-tour="module-frame"
         onLoad={pushLanguage}
         style={{ display: 'block', width: '100%', height: 'calc(100vh - 58px)', border: 0, background: '#fff' }}
         allow="clipboard-read; clipboard-write"
       />
+      <GuidedTour tour={TOURS[tourId]} controller={tour} />
     </div>
   )
 }
