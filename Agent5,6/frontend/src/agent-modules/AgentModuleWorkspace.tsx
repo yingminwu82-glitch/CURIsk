@@ -1,5 +1,15 @@
-import { ArrowLeft } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowLeft, HelpCircle } from 'lucide-react'
 import SystemLanguageSwitcher from '../shared/i18n/SystemLanguageSwitcher'
+import GuidedTour from '../shared/onboarding/GuidedTour'
+import { TOURS, type TourId } from '../shared/onboarding/tours'
+import { useGuidedTour } from '../shared/onboarding/useGuidedTour'
+import {
+  getSystemLanguage,
+  useSystemLanguage,
+  useSystemTranslate,
+  type SystemLanguage,
+} from '../shared/i18n/systemLanguage'
 
 type AgentNumber = 1 | 2 | 3 | 4
 
@@ -27,29 +37,66 @@ function memberBDashboardUrl(agentNumber: 3 | 4) {
   return url.toString()
 }
 
+function withEmbeddedLanguage(url: string, language: SystemLanguage): string {
+  const parsed = new URL(url, window.location.origin)
+  parsed.searchParams.set('lang', language)
+  parsed.searchParams.set('embedded', '1')
+  return parsed.toString()
+}
+
 export default function AgentModuleWorkspace({ agentNumber, onBack }: { agentNumber: AgentNumber; onBack: () => void }) {
-  const source = agentNumber === 1
+  const language = useSystemLanguage()
+  const t = useSystemTranslate()
+  const tourId = `agent${agentNumber}` as TourId
+  const tour = useGuidedTour(tourId)
+  const [initialLanguage] = useState<SystemLanguage>(() => getSystemLanguage())
+  const iframeRef = useRef<HTMLIFrameElement | null>(null)
+
+  const baseSource = agentNumber === 1
     ? memberAViews[1]
     : agentNumber === 2
       ? memberAViews[2]
       : memberBDashboardUrl(agentNumber)
+  const source = withEmbeddedLanguage(baseSource, initialLanguage)
+  const targetOrigin = new URL(source, window.location.origin).origin
+
+  const pushLanguage = () => {
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: 'curisk:language', language },
+      targetOrigin,
+    )
+  }
+
+  useEffect(() => {
+    pushLanguage()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [language, targetOrigin])
+
+  const title = t(agentLabels[agentNumber])
 
   return (
     <div className="agent-module-host">
-      <header className="agent-module-hostbar">
+      <header className="agent-module-hostbar" data-tour="module-hostbar">
         <button type="button" className="mon-btn" onClick={onBack}>
-          <ArrowLeft size={14} /> Main Dashboard
+          <ArrowLeft size={14} /> {t('Main Dashboard')}
         </button>
-        <strong>{agentLabels[agentNumber]}</strong>
+        <strong>{title}</strong>
+        <button type="button" className="mon-btn" onClick={tour.start} data-testid="module-guide-button">
+          <HelpCircle size={13} /> {t('Guide')}
+        </button>
         <SystemLanguageSwitcher />
       </header>
       <iframe
+        ref={iframeRef}
         className="agent-module-frame"
-        title={agentLabels[agentNumber]}
+        title={title}
         src={source}
+        data-tour="module-frame"
+        onLoad={pushLanguage}
         style={{ display: 'block', width: '100%', height: 'calc(100vh - 58px)', border: 0, background: '#fff' }}
         allow="clipboard-read; clipboard-write"
       />
+      <GuidedTour tour={TOURS[tourId]} controller={tour} />
     </div>
   )
 }

@@ -4,14 +4,16 @@ import { MatchConfidencePage } from "./pages/MatchConfidencePage";
 import { RelationshipGraphPage } from "./pages/RelationshipGraphPage";
 import { SourceCoveragePage } from "./pages/SourceCoveragePage";
 import { TimelinePage } from "./pages/TimelinePage";
+import { useMemberALanguageBridge, useMemberATranslate } from "./i18n";
+import SystemLanguageSwitcher from "../../shared/i18n/SystemLanguageSwitcher";
 
 type TabId = "coverage" | "timeline" | "matching" | "graph";
 
 const tabs: Array<{ id: TabId; label: string; kicker: string }> = [
-  { id: "coverage", label: "Source Coverage", kicker: "来源覆盖" },
-  { id: "timeline", label: "Monitoring Timeline", kicker: "采集活动" },
-  { id: "matching", label: "Entity Confidence", kicker: "实体匹配" },
-  { id: "graph", label: "Relationship Graph", kicker: "企业关系" },
+  { id: "coverage", label: "Source Coverage", kicker: "Sources" },
+  { id: "timeline", label: "Monitoring Timeline", kicker: "Activity" },
+  { id: "matching", label: "Entity Confidence", kicker: "Matching" },
+  { id: "graph", label: "Relationship Graph", kicker: "Relationships" },
 ];
 
 function tabsForAgent(): typeof tabs {
@@ -27,6 +29,12 @@ function tabFromHash(visibleTabs: typeof tabs): TabId {
 }
 
 export default function App() {
+  const t = useMemberATranslate();
+  useMemberALanguageBridge();
+  const embedded = new URLSearchParams(window.location.search).get("embedded") === "1";
+  useEffect(() => {
+    document.title = `Fraud Radar 2.0 · ${t("Member A · Information Intelligence")}`;
+  }, [t]);
   const visibleTabs = tabsForAgent();
   const [activeTab, setActiveTab] = useState<TabId>(() => tabFromHash(visibleTabs));
   const [health, setHealth] = useState<{
@@ -66,10 +74,10 @@ export default function App() {
           <div className="brand-mark">FR</div>
           <div>
             <div className="brand-name">Fraud Radar 2.0</div>
-            <div className="brand-subtitle">Member A · Information Intelligence</div>
+            <div className="brand-subtitle">{t("Member A · Information Intelligence")}</div>
           </div>
         </div>
-        <nav className="tabs" aria-label="Dashboard views">
+        <nav className="tabs" aria-label={t("Dashboard views")}>
           {visibleTabs.map((tab) => (
             <button
               key={tab.id}
@@ -79,12 +87,13 @@ export default function App() {
                 window.history.replaceState(null, "", `#${tab.id}`);
               }}
             >
-              <span className="tab-kicker">{tab.kicker}</span>
-              <span className="tab-label">{tab.label}</span>
+              <span className="tab-kicker">{t(tab.kicker)}</span>
+              <span className="tab-label">{t(tab.label)}</span>
             </button>
           ))}
         </nav>
         <div className="service-status">
+          {!embedded ? <SystemLanguageSwitcher /> : null}
           <HealthChip label="Agent 1" online={health.agent1} />
           <HealthChip label="Agent 2" online={health.agent2} />
         </div>
@@ -99,7 +108,7 @@ export default function App() {
 
       <footer className="footer">
         <div>
-          独立演示面板 · Agent 1 API{" "}
+          {t("Independent demo dashboard")} · Agent 1 API{" "}
           <a href={`${AGENT1_BASE}/docs`} target="_blank" rel="noreferrer">
             {AGENT1_BASE}
           </a>{" "}
@@ -109,8 +118,7 @@ export default function App() {
           </a>
         </div>
         <div className="footer-note">
-          Source Coverage / Monitoring Timeline / Entity Matching Confidence /
-          Corporate Relationship Graph
+          {t("Source Coverage / Monitoring Timeline / Entity Matching Confidence / Corporate Relationship Graph")}
         </div>
       </footer>
     </div>
@@ -124,8 +132,9 @@ function HealthChip({
   label: string;
   online: boolean | null;
 }) {
+  const t = useMemberATranslate();
   const stateLabel =
-    online === null ? "检测中" : online ? "在线" : "离线";
+    online === null ? t("Checking") : online ? t("Online") : t("Offline");
   const className =
     online === null ? "unknown" : online ? "online" : "offline";
   return (

@@ -374,6 +374,7 @@ h2 {
 
 .two-column > .card {
   min-height: 100%;
+  padding: 18px;
 }
 
 .info-list {

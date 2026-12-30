@@ -1,12 +1,15 @@
+import { useMemberATranslate } from "../i18n";
+
 interface LoadingStateProps {
   label?: string;
 }
 
-export function LoadingState({ label = "正在加载…" }: LoadingStateProps) {
+export function LoadingState({ label }: LoadingStateProps) {
+  const t = useMemberATranslate();
   return (
     <div className="state-card">
       <div className="spinner" />
-      <span>{label}</span>
+      <span>{label ?? t("Loading…")}</span>
     </div>
   );
 }
@@ -17,15 +20,16 @@ interface ErrorStateProps {
 }
 
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
+  const t = useMemberATranslate();
   return (
     <div className="state-card state-error">
       <div>
-        <strong>加载失败</strong>
+        <strong>{t("Failed to load")}</strong>
         <p>{message}</p>
       </div>
       {onRetry ? (
         <button className="button button-secondary" onClick={onRetry}>
-          重试
+          {t("Retry")}
         </button>
       ) : null}
     </div>

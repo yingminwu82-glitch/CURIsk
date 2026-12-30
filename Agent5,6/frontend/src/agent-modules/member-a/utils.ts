@@ -1,8 +1,18 @@
+import {
+  getSystemLanguage,
+  systemLocale,
+  systemTranslate,
+} from "../../shared/i18n/systemLanguage";
+
+function label(key: string): string {
+  return systemTranslate(getSystemLanguage(), key);
+}
+
 export const decisionLabels: Record<string, string> = {
-  direct: "直接",
-  indirect: "间接",
-  ambiguous: "歧义",
-  unmatched: "未匹配",
+  get direct() { return label("Direct"); },
+  get indirect() { return label("Indirect"); },
+  get ambiguous() { return label("Ambiguous"); },
+  get unmatched() { return label("Unmatched"); },
 };
 
 export const decisionColors: Record<string, string> = {
@@ -13,24 +23,25 @@ export const decisionColors: Record<string, string> = {
 };
 
 export const relationshipLabels: Record<string, string> = {
-  shareholder_of: "持股",
-  subsidiary_of: "子公司",
-  director_of: "董事",
-  supplier_of: "供应商",
-  customer_of: "客户",
-  guarantees: "担保",
-  parent_of: "母公司",
+  get shareholder_of() { return label("Shareholder"); },
+  get subsidiary_of() { return label("Subsidiary"); },
+  get director_of() { return label("Director"); },
+  get supplier_of() { return label("Supplier"); },
+  get customer_of() { return label("Customer"); },
+  get guarantees() { return label("Guarantee"); },
+  get parent_of() { return label("Parent company"); },
 };
 
 export const kindLabels: Record<string, string> = {
-  company: "企业",
-  person: "人员",
-  fund: "基金",
-  other: "其他",
+  get company() { return label("Company"); },
+  get person() { return label("Person"); },
+  get fund() { return label("Fund"); },
+  get other() { return label("Other"); },
 };
 
 export function relationshipLabel(type: string): string {
-  return relationshipLabels[type] || type;
+  const labels = relationshipLabels as Record<string, string>;
+  return labels[type] || type;
 }
 
 export function formatDateTime(value?: string | null): string {
@@ -41,7 +52,7 @@ export function formatDateTime(value?: string | null): string {
   if (Number.isNaN(date.getTime())) {
     return value;
   }
-  return new Intl.DateTimeFormat("zh-CN", {
+  return new Intl.DateTimeFormat(systemLocale(getSystemLanguage()), {
     month: "2-digit",
     day: "2-digit",
     hour: "2-digit",
@@ -58,7 +69,7 @@ export function formatFullDateTime(value?: string | null): string {
   if (Number.isNaN(date.getTime())) {
     return value;
   }
-  return new Intl.DateTimeFormat("zh-CN", {
+  return new Intl.DateTimeFormat(systemLocale(getSystemLanguage()), {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",

@@ -7,11 +7,11 @@ export interface A6LanguageOption {
   label: string
 }
 
-/** Order shown in the Agent 6 language selector: English, 繁體中文, 简体中文. */
+/** Order shown in the Agent 6 language selector: English, 简体中文, 繁體中文. */
 export const A6_LANGUAGES: A6LanguageOption[] = [
   { id: 'en', label: 'English' },
-  { id: 'zh-TW', label: '繁體中文' },
   { id: 'zh-CN', label: '简体中文' },
+  { id: 'zh-TW', label: '繁體中文' },
 ]
 
 export type A6Vars = Record<string, string | number>

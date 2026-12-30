@@ -7,20 +7,21 @@ import { StatCard } from "../components/StatCard";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 import type { MonitoringRun, RunList } from "../types";
 import { formatDateTime } from "../utils";
+import { useMemberATranslate } from "../i18n";
 
 const runStatusMeta: Record<
   string,
-  { label: string; tone: "green" | "blue" | "amber" | "red" | "slate" }
+  { labelKey: string; tone: "green" | "blue" | "amber" | "red" | "slate" }
 > = {
-  queued: { label: "排队中", tone: "slate" },
-  running: { label: "运行中", tone: "blue" },
-  success: { label: "成功", tone: "green" },
-  partial: { label: "部分成功", tone: "amber" },
-  failed: { label: "失败", tone: "red" },
+  queued: { labelKey: "Queued", tone: "slate" },
+  running: { labelKey: "Running", tone: "blue" },
+  success: { labelKey: "Succeeded", tone: "green" },
+  partial: { labelKey: "Partially succeeded", tone: "amber" },
+  failed: { labelKey: "Failed", tone: "red" },
 };
 
 function runStatus(status: string) {
-  return runStatusMeta[status] || { label: status, tone: "slate" as const };
+  return runStatusMeta[status] || { labelKey: status, tone: "slate" as const };
 }
 
 function chartLabel(value: string): string {
@@ -37,6 +38,7 @@ function chartLabel(value: string): string {
 }
 
 export function TimelinePage() {
+  const t = useMemberATranslate();
   const [runs, setRuns] = useState<MonitoringRun[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -108,7 +110,7 @@ export function TimelinePage() {
       yAxis: [
         {
           type: "value",
-          name: "文档数",
+          name: t("Documents"),
           minInterval: 1,
           nameTextStyle: { color: "#64748b" },
           splitLine: { lineStyle: { color: "#eef2f7" } },
@@ -116,7 +118,7 @@ export function TimelinePage() {
         },
         {
           type: "value",
-          name: "失败来源",
+          name: t("Failed sources"),
           minInterval: 1,
           nameTextStyle: { color: "#64748b" },
           splitLine: { show: false },
@@ -125,7 +127,7 @@ export function TimelinePage() {
       ],
       series: [
         {
-          name: "新增文档",
+          name: t("New documents"),
           type: "bar",
           stack: "documents",
           barMaxWidth: 34,
@@ -133,7 +135,7 @@ export function TimelinePage() {
           data: ordered.map((run) => run.counts.new_documents),
         },
         {
-          name: "更新文档",
+          name: t("Updated documents"),
           type: "bar",
           stack: "documents",
           barMaxWidth: 34,
@@ -141,7 +143,7 @@ export function TimelinePage() {
           data: ordered.map((run) => run.counts.updated_documents),
         },
         {
-          name: "未变化",
+          name: t("Unchanged"),
           type: "bar",
           stack: "documents",
           barMaxWidth: 34,
@@ -149,7 +151,7 @@ export function TimelinePage() {
           data: ordered.map((run) => run.counts.unchanged_documents),
         },
         {
-          name: "失败来源",
+          name: t("Failed sources"),
           type: "line",
           yAxisIndex: 1,
           smooth: true,
@@ -160,7 +162,7 @@ export function TimelinePage() {
         },
       ],
     };
-  }, [ordered]);
+  }, [ordered, t]);
 
   const latest = runs[0];
   const totalNew = runs.reduce((sum, run) => sum + run.counts.new_documents, 0);
@@ -170,10 +172,10 @@ export function TimelinePage() {
     <section className="page-shell">
       <header className="page-header">
         <div>
-          <p className="eyebrow">Agent 1 · Monitoring Runs</p>
-          <h1>Monitoring Activity Timeline</h1>
+          <p className="eyebrow">{t("Agent 1 · Monitoring Runs")}</p>
+          <h1>{t("Monitoring Activity Timeline")}</h1>
           <p className="page-subtitle">
-            每次采集运行的状态、新增/更新/未变化数量与失败来源。
+            {t("Status, new/updated/unchanged counts and failed sources for each collection run.")}
           </p>
         </div>
         <button
@@ -181,31 +183,31 @@ export function TimelinePage() {
           onClick={() => setReloadKey((value) => value + 1)}
           disabled={loading}
         >
-          刷新数据
+          {t("Refresh data")}
         </button>
       </header>
 
       {loading && !runs.length ? (
-        <LoadingState label="正在读取采集运行历史…" />
+        <LoadingState label={t("Loading collection run history…")} />
       ) : error && !runs.length ? (
         <ErrorState message={error} onRetry={() => setReloadKey((value) => value + 1)} />
       ) : !runs.length ? (
         <EmptyState
-          title="还没有采集运行记录"
-          description="启动 Agent 1 后触发一次 /api/v1/monitoring/runs，或运行 scripts/prepare_dashboard_demo.py。"
+          title={t("No collection runs yet")}
+          description={t("Start Agent 1 and trigger /api/v1/monitoring/runs, or run scripts/prepare_dashboard_demo.py.")}
         />
       ) : (
         <>
           <div className="stat-grid five">
             <StatCard
-              label="运行记录"
+              label={t("Runs")}
               value={total}
-              hint={`当前展示最近 ${runs.length} 次`}
+              hint={t("Showing the latest {n} runs.", { n: runs.length })}
               accent="blue"
             />
             <StatCard
-              label="最近一次状态"
-              value={latest ? runStatus(latest.status).label : "—"}
+              label={t("Latest status")}
+              value={latest ? t(runStatus(latest.status).labelKey) : "—"}
               hint={latest ? formatDateTime(latest.created_at) : "—"}
               accent={
                 latest?.status === "success"
@@ -216,25 +218,25 @@ export function TimelinePage() {
               }
             />
             <StatCard
-              label="展示范围内新增"
+              label={t("New in displayed range")}
               value={totalNew}
-              hint="最近运行的文档新增总数"
+              hint={t("Total new documents in recent runs")}
               accent="green"
             />
             <StatCard
-              label="失败来源总数"
+              label={t("Failed source total")}
               value={totalFailed}
-              hint="最近运行中的失败来源计数"
+              hint={t("Failed source count in recent runs")}
               accent="red"
             />
             <StatCard
-              label="最近新增 / 更新"
+              label={t("Latest new / updated")}
               value={
                 latest
                   ? `${latest.counts.new_documents} / ${latest.counts.updated_documents}`
                   : "—"
               }
-              hint="最新一次运行"
+              hint={t("Latest run")}
               accent="amber"
             />
           </div>
@@ -242,8 +244,8 @@ export function TimelinePage() {
           <div className="card chart-card">
             <div className="card-heading">
               <div>
-                <h2>采集活动时间线</h2>
-                <p>柱状图表示文档数量，折线表示失败来源数量。</p>
+                <h2>{t("Monitoring activity timeline")}</h2>
+                <p>{t("Bars show document counts; the line shows failed source counts.")}</p>
               </div>
             </div>
             <EChart option={chartOption} height={350} />
@@ -252,23 +254,23 @@ export function TimelinePage() {
           <div className="card table-card">
             <div className="card-heading">
               <div>
-                <h2>运行明细</h2>
-                <p>按运行时间倒序展示。</p>
+                <h2>{t("Run details")}</h2>
+                <p>{t("Ordered by run time descending.")}</p>
               </div>
             </div>
             <div className="table-scroll">
               <table>
                 <thead>
                   <tr>
-                    <th>时间</th>
-                    <th>状态</th>
-                    <th>模式</th>
-                    <th>目标</th>
-                    <th>来源数</th>
-                    <th>新增</th>
-                    <th>更新</th>
-                    <th>未变化</th>
-                    <th>失败来源</th>
+                    <th>{t("Time")}</th>
+                    <th>{t("Status")}</th>
+                    <th>{t("Mode")}</th>
+                    <th>{t("Target")}</th>
+                    <th>{t("Sources count")}</th>
+                    <th>{t("New")}</th>
+                    <th>{t("Updated")}</th>
+                    <th>{t("Unchanged")}</th>
+                    <th>{t("Failed sources")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -278,10 +280,10 @@ export function TimelinePage() {
                       <tr key={run.run_id}>
                         <td>{formatDateTime(run.created_at)}</td>
                         <td>
-                          <Badge tone={status.tone}>{status.label}</Badge>
+                          <Badge tone={status.tone}>{t(status.labelKey)}</Badge>
                         </td>
-                        <td>{run.mode}</td>
-                        <td>{run.target_ids.length || "全部"}</td>
+                        <td>{run.mode === "incremental" ? t("Incremental") : run.mode === "backfill" ? t("Backfill") : run.mode}</td>
+                        <td>{run.target_ids.length || t("All")}</td>
                         <td>{run.source_ids.length}</td>
                         <td>{run.counts.new_documents}</td>
                         <td>{run.counts.updated_documents}</td>

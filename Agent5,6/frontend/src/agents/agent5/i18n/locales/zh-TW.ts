@@ -504,6 +504,7 @@ export const zhTW: Record<string, string> = {
  "LEGACY · historical context unavailable": "舊版 · 歷史上下文不可用",
  "Label": "標簽",
  "Language": "語言",
+ "Guide": "導覽",
  "Largest weighted contributors — click to select and inspect": "最大的加權貢獻項——點擊選擇並查看",
  "Last error": "最近錯誤",
  "Last fetched": "最近抓取",
