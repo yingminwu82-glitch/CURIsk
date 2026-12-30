@@ -1,5 +1,9 @@
 # CURisk on Vercel
 
+> Current tutorial demo case: **ABC Trading Limited**. The A/B/C seed snapshots and the Vercel
+> entrypoints are aligned to the six-agent ABC dataset. The previous 星河 seeds are kept in
+> `seed_backup_xinghe/`. Redeploying this tree updates the public demo to ABC.
+
 CURisk is deployed as **one Vercel project** with **four Vercel Services**. Users open a single public URL — the Orchestra / system dashboard — and every Agent page and API is reached from there on the same origin.
 
 - **Public entry (production):** `https://curisk.vercel.app`

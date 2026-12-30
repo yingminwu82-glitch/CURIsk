@@ -1,0 +1,100 @@
+{
+  "documents": [
+    {
+      "source_item_id": "DOC-001",
+      "url": "https://www.reuters.com/business/abc-trading-default-2026-12-18/",
+      "title": "ABC Trading defaulted on HK$5 million loan, sources say",
+      "content": "ABC Trading Limited has defaulted on a HK$5 million loan after missing an interest payment, two people familiar with the matter said on Friday. The company has not publicly commented. The loan was provided by a syndicate of lenders.",
+      "published_at": "2026-12-18T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "DOC-007",
+      "url": "https://www.reuters.com/business/abc-trading-director-2026-12-22/",
+      "title": "ABC Trading finance director resigns",
+      "content": "ABC Trading Limited's finance director, Lisa Chan, has resigned, the company said on Tuesday. The departure comes as the company discusses liquidity pressure with lenders.",
+      "published_at": "2026-12-22T11:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "DOC-009",
+      "url": "https://www.reuters.com/business/abc-trading-sfc-fine-2026-12-16/",
+      "title": "SFC fines ABC Trading HK$2 million for disclosure breach",
+      "content": "Hong Kong's Securities and Futures Commission has fined ABC Trading Limited HK$2 million for a disclosure breach, the regulator said. ABC Trading said it would improve its compliance procedures.",
+      "published_at": "2026-12-16T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "DOC-017",
+      "url": "https://www.reuters.com/business/abc-trading-results-2026-12-18/",
+      "title": "ABC Trading reports flat revenue for the quarter",
+      "content": "ABC Trading Limited reported flat revenue for the quarter ended 30 November, as higher costs offset a modest increase in sales. The company said it remains focused on cost control.",
+      "published_at": "2026-12-18T15:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "DOC-018",
+      "url": "https://www.reuters.com/business/abc-trading-standstill-2026-12-23/",
+      "title": "ABC Trading default: lenders agree standstill",
+      "content": "Lenders to ABC Trading Limited have agreed a standstill on the HK$5 million loan after the company defaulted, according to two people familiar with the discussions. The standstill gives the company time to negotiate a restructuring.",
+      "published_at": "2026-12-23T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-LIQ-01",
+      "url": "https://www.reuters.com/business/abc-trading-liquidity-crisis-2026-11-15/",
+      "title": "ABC Trading warns of liquidity crisis as lenders pull credit lines",
+      "content": "ABC Trading Limited warned that it faces a liquidity crisis after several lenders pulled credit lines. The company said it is in talks with advisers about a restructuring of its working capital facilities.",
+      "published_at": "2026-11-15T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-INV-02",
+      "url": "https://www.reuters.com/business/abc-trading-sfc-investigation-2026-09-06/",
+      "title": "SFC opens investigation into ABC Trading disclosure",
+      "content": "Hong Kong's securities regulator opened an investigation into ABC Trading Limited's disclosure practices, according to a filing. The company said it is cooperating.",
+      "published_at": "2026-09-06T10:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-SHUT-01",
+      "url": "https://www.reuters.com/business/abc-trading-factory-shutdown-2026-08-20/",
+      "title": "ABC Trading factory shutdown after fraud at contractor",
+      "content": "ABC Trading Limited said a factory shutdown was forced by a fire and fraud at a contractor. Production has stopped while the company investigates.",
+      "published_at": "2026-08-20T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-RANS-01",
+      "url": "https://www.reuters.com/business/abc-trading-ransomware-2026-11-20/",
+      "title": "ABC Trading hit by ransomware attack",
+      "content": "ABC Trading Limited said a ransomware attack disrupted its systems and may have exposed customer data. The company is investigating the incident.",
+      "published_at": "2026-11-20T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-NEG-01",
+      "url": "https://www.reuters.com/business/abc-trading-boycott-fraud-2026-09-20/",
+      "title": "ABC Trading faces boycott after fraud allegations",
+      "content": "Consumer groups called for a boycott of ABC Trading Limited after fraud allegations. The company denied wrongdoing.",
+      "published_at": "2026-09-20T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-REC-01",
+      "url": "https://www.reuters.com/business/abc-trading-product-recall-2026-07-20/",
+      "title": "ABC Trading faces boycott after product recall and fraud",
+      "content": "ABC Trading Limited faced a boycott after recalling products linked to a fraud review. The company said the recall affects two product lines.",
+      "published_at": "2026-07-20T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-MONEY-02",
+      "url": "https://www.reuters.com/business/abc-trading-money-laundering-2026-05-06/",
+      "title": "ABC Trading flagged for suspicious money laundering transactions and fraud",
+      "content": "A compliance review flagged ABC Trading Limited for suspicious money laundering transactions and fraud, a source said. The company did not immediately comment.",
+      "published_at": "2026-05-06T09:00:00+08:00",
+      "language": "en"
+    }
+  ]
+}

@@ -8,6 +8,10 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from member_b.agents.event_detection.rules import (
+    detect_event_type,
+    subtype_for_title,
+)
 from member_b.agents.event_detection.service import EventDetectionService
 from member_b.llm import MockLLMClient
 from member_b.tests.fixtures import load_documents
@@ -72,6 +76,35 @@ class EventDetectionTests(unittest.TestCase):
             )
             self.assertEqual(event.event_subtype.value, subtype)
             self.assertEqual(event.dimension_id.value, dimension)
+
+    def test_content_only_risk_signal(self) -> None:
+        source = next(
+            document for document in self.documents if document.document_id == "DOC-001"
+        )
+        document = source.model_copy(
+            update={
+                "title": "ABC Trading publishes a routine monthly update",
+                "content": "ABC Trading Limited said it has defaulted on a HK$5 million loan after missing an interest payment.",
+            }
+        )
+        response = self.service.detect([document])
+        self.assertEqual(len(response.events), 1)
+        self.assertEqual(response.events[0].event_type.value, "financial")
+        self.assertEqual(response.events[0].event_subtype.value, "financial_distress")
+
+    def test_common_real_data_headline_forms(self) -> None:
+        cases = {
+            "ABC Trading downgraded on debt concerns": ("financial", "credit_downgrade"),
+            "ABC Trading faces boycott after fraud allegations": ("reputational", "negative_media"),
+            "ABC Trading accused of fraud in a transaction": ("transaction", "fraudulent_transaction"),
+            "ABC Trading faces recall after fraud": ("reputational", "product_recall"),
+            "ABC Trading factory shutdown after fraud": ("operational", "operational_disruption"),
+            "ABC Trading supply chain disruption after fraud": ("operational", "supply_chain_failure"),
+        }
+        for title, (event_type, subtype) in cases.items():
+            with self.subTest(title=title):
+                self.assertEqual(detect_event_type(title).value, event_type)
+                self.assertEqual(subtype_for_title(title).value, subtype)
 
     def test_a_review_flag_routes_to_human_review(self) -> None:
         source = next(

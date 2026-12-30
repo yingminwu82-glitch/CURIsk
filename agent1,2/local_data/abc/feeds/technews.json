@@ -1,0 +1,12 @@
+{
+  "documents": [
+    {
+      "source_item_id": "DOC-010",
+      "url": "https://technews.example/cyber/abc-trading-data-breach",
+      "title": "ABC Trading hit by data breach affecting customer records",
+      "content": "ABC Trading Limited has been hit by a data breach that may have exposed customer records, according to a person familiar with the investigation. The company did not immediately respond to a request for comment. No official confirmation was available.",
+      "published_at": "2026-12-21T07:30:00+08:00",
+      "language": "en"
+    }
+  ]
+}

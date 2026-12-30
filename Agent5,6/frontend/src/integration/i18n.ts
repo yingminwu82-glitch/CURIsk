@@ -1,7 +1,7 @@
 export type Lang = 'zh' | 'en'
 
 const zh = {
-  back: '返回主驾驶舱',
+  back: '返回主页面',
   title: '统一集成工作台',
   subtitle: 'Enterprise Risk Intelligence · 采集 → 匹配 → 检测 → 验证 → 入库 → 风险评估 → 影响评估 → 预警',
   refresh: '刷新',
@@ -220,7 +220,7 @@ const zh = {
 }
 
 const en: Record<keyof typeof zh, unknown> = {
-  back: 'Back to Main Dashboard',
+  back: 'Back to Main Page',
   title: 'Integration Workspace',
   subtitle: 'Enterprise Risk Intelligence · Collect → Match → Detect → Verify → Ingest → Assess → Impact → Alert',
   refresh: 'Refresh',

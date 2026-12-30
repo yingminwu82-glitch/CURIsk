@@ -1,0 +1,53 @@
+[
+  {
+    "target_id": "target_abc",
+    "label": "ABC Trading 风险监测目标",
+    "company_names": [
+      "ABC Trading Limited",
+      "ABC Trading Ltd.",
+      "ABC Trading"
+    ],
+    "stock_codes": [
+      "ABC.HK"
+    ],
+    "industry": "Trading and logistics",
+    "keywords_include": [
+      "default",
+      "liquidity",
+      "downgrade",
+      "lawsuit",
+      "SFC",
+      "investigation",
+      "data breach",
+      "ransomware",
+      "hacker",
+      "director",
+      "resign",
+      "shutdown",
+      "supply chain",
+      "recall",
+      "boycott",
+      "misconduct",
+      "fraud",
+      "money laundering"
+    ],
+    "keywords_exclude": [
+      "annual general meeting",
+      "new office"
+    ],
+    "source_ids": [
+      "reuters",
+      "scmp",
+      "financeasia",
+      "hkex",
+      "rumor_blog",
+      "sfc",
+      "technews",
+      "abc_official",
+      "standard",
+      "hkbd"
+    ],
+    "schedule_seconds": 3600,
+    "active": true
+  }
+]

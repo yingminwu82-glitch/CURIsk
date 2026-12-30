@@ -1,0 +1,42 @@
+[
+  {
+    "relationship_id": "rel_abc_supplier_001",
+    "source_entity_id": "ENT-XYZ",
+    "target_entity_id": "ENT-ABC",
+    "relationship_type": "supplier_of",
+    "ownership_pct": null,
+    "valid_from": "2024-01-01T00:00:00+00:00",
+    "valid_to": null,
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "document_id": null,
+        "revision_id": null,
+        "source_url": "https://example.invalid/relationships/abc-supplier",
+        "quote": "XYZ Logistics Limited supplies ABC Trading Limited."
+      }
+    ],
+    "extraction_method": "manual_seed",
+    "review_status": "accepted"
+  },
+  {
+    "relationship_id": "rel_abc_director_001",
+    "source_entity_id": "ENT-LISA",
+    "target_entity_id": "ENT-ABC",
+    "relationship_type": "director_of",
+    "ownership_pct": null,
+    "valid_from": "2023-01-01T00:00:00+00:00",
+    "valid_to": null,
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "document_id": null,
+        "revision_id": null,
+        "source_url": "https://example.invalid/relationships/abc-director",
+        "quote": "Lisa Chan is finance director of ABC Trading Limited."
+      }
+    ],
+    "extraction_method": "manual_seed",
+    "review_status": "accepted"
+  }
+]

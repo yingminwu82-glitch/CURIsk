@@ -258,8 +258,12 @@ class MonitoringService:
             "targets": self.db.query(MonitorTarget).count(),
             "documents": self.db.query(MonitorDocument).count(),
             "documents_matched": self.db.query(MonitorDocument).filter(MonitorDocument.match_status.in_(["matched", "needs_review"])).count(),
-            "events": self.db.query(CorporateRiskEvent).filter(CorporateRiskEvent.event_id.like("mon-evt-%")).count(),
-            "evidence": self.db.query(Evidence).filter(Evidence.event_id.like("mon-evt-%")).count(),
+            # All corporate events/evidence live in the same C tables.  The
+            # external A->B->C gateway writes B event IDs (not mon-evt-*), so
+            # restricting these counters to monitoring-generated IDs made the
+            # main dashboard show zero while Agents 5/6 used the real data.
+            "events": self.db.query(CorporateRiskEvent).count(),
+            "evidence": self.db.query(Evidence).count(),
             "alerts_unread": unread,
             "feeds": [feed_dict(f) for f in feeds],
             "last_run": ({"run_id": last.run_id, "entity_id": last.entity_id, "status": last.status, "finished_at": last.finished_at} if last else None),

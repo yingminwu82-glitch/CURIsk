@@ -1,0 +1,92 @@
+{
+  "target": {
+    "company_name": "ABC Trading Limited",
+    "entity_id": "ENT-ABC",
+    "aliases": [
+      "ABC Trading",
+      "ABC Trading Ltd."
+    ],
+    "keywords": [
+      "default",
+      "liquidity",
+      "lawsuit",
+      "SFC",
+      "data breach",
+      "fraud"
+    ],
+    "industry": "Trading and logistics"
+  },
+  "relationship": {
+    "relationship_manager": "Grace Wong",
+    "segment": "Corporate Banking",
+    "industry": "Trading and Logistics",
+    "monitoring_objective": "Post-loan monitoring for working capital and trade finance facilities",
+    "business_context": "ABC Trading Limited is a mid-sized Hong Kong trading company with a USD 9.5m credit relationship. Monitoring focuses on liquidity, litigation, regulatory and cyber events.",
+    "relationship_since": "2022-03-01",
+    "related_parties": [
+      "XYZ Logistics Limited",
+      "Lisa Chan"
+    ],
+    "notes": "Synthetic demonstration relationship; not a real bank customer."
+  },
+  "facilities": [
+    {
+      "facility_type": "TERM_LOAN",
+      "limit_amount": 10000000,
+      "outstanding_amount": 8000000,
+      "currency": "USD",
+      "maturity_date": "2027-02-28",
+      "next_payment_date": "2027-01-15",
+      "next_payment_amount": 1000000,
+      "repayment_frequency": "QUARTERLY",
+      "collateral_value": 2000000,
+      "collateral_description": "Receivables and inventory",
+      "guarantee_value": 500000,
+      "guarantor": "Lisa Chan",
+      "status": "ACTIVE",
+      "notes": "Synthetic demo facility."
+    },
+    {
+      "facility_type": "REVOLVING_CREDIT",
+      "limit_amount": 3000000,
+      "outstanding_amount": 1500000,
+      "currency": "USD",
+      "maturity_date": "2027-06-30",
+      "next_payment_date": "2027-02-01",
+      "next_payment_amount": 300000,
+      "repayment_frequency": "MONTHLY",
+      "collateral_value": 0,
+      "collateral_description": "",
+      "guarantee_value": 0,
+      "guarantor": "",
+      "status": "ACTIVE",
+      "notes": "Synthetic demo facility."
+    }
+  ],
+  "transactions": [
+    {
+      "relationship_type": "PAYMENTS_AND_SETTLEMENTS",
+      "description": "Primary payments and settlement account",
+      "criticality": "HIGH",
+      "monthly_volume": 3500000,
+      "currency": "USD",
+      "notes": "Synthetic demo relationship."
+    },
+    {
+      "relationship_type": "TRADE_FINANCE",
+      "description": "Letters of credit and trade finance",
+      "criticality": "MEDIUM",
+      "monthly_volume": 2000000,
+      "currency": "USD",
+      "notes": "Synthetic demo relationship."
+    },
+    {
+      "relationship_type": "CASH_MANAGEMENT",
+      "description": "Corporate cash management",
+      "criticality": "LOW",
+      "monthly_volume": 800000,
+      "currency": "USD",
+      "notes": "Synthetic demo relationship."
+    }
+  ]
+}

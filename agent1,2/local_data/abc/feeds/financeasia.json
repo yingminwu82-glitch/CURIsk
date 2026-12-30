@@ -1,0 +1,52 @@
+{
+  "documents": [
+    {
+      "source_item_id": "DOC-003",
+      "url": "https://www.financeasia.example/reprints/abc-trading-default",
+      "title": "ABC Trading defaulted on HK$5 million loan, sources say",
+      "content": "This article was originally published by the South China Morning Post. ABC Trading Limited has defaulted on a HK$5 million loan, according to a person with knowledge of the matter. The company missed an interest payment earlier this week.",
+      "published_at": "2026-12-19T12:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-DOWN-01",
+      "url": "https://financeasia.example/abc-trading-downgrade-2026-10-10",
+      "title": "Moody's downgraded ABC Trading on debt concerns",
+      "content": "Moody's downgraded ABC Trading Limited to B2 from B1, citing debt and liquidity concerns. The agency said the outlook is negative.",
+      "published_at": "2026-10-10T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-SUPP-01",
+      "url": "https://financeasia.example/abc-trading-supply-chain-disruption-2026-07-10",
+      "title": "ABC Trading supply chain disruption after fraud at supplier",
+      "content": "ABC Trading Limited reported a supply chain disruption after a fraud at a supplier. Deliveries of key components were delayed.",
+      "published_at": "2026-07-10T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-NET-01",
+      "url": "https://financeasia.example/abc-trading-network-intrusion-2026-10-05",
+      "title": "ABC Trading hacked in network intrusion",
+      "content": "ABC Trading Limited reported that hackers accessed internal systems in a network intrusion. The company said customer data may have been compromised.",
+      "published_at": "2026-10-05T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-MIS-02",
+      "url": "https://financeasia.example/abc-trading-executive-misconduct-2026-08-16",
+      "title": "ABC Trading faces boycott over executive misconduct and fraud",
+      "content": "A boycott of ABC Trading Limited followed claims of executive misconduct and fraud, according to consumer groups. The company said it is cooperating with a review.",
+      "published_at": "2026-08-16T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-MONEY-01",
+      "url": "https://financeasia.example/abc-trading-money-laundering-2026-05-05",
+      "title": "ABC Trading flagged for suspicious money laundering transactions and fraud",
+      "content": "ABC Trading Limited was flagged for suspicious money laundering transactions and fraud, according to a compliance filing. The company said the review is ongoing.",
+      "published_at": "2026-05-05T09:00:00+08:00",
+      "language": "en"
+    }
+  ]
+}

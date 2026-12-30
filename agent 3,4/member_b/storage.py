@@ -54,6 +54,31 @@ class EventRepository:
                 )
                 """
             )
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS verification_history (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    event_id TEXT NOT NULL,
+                    payload TEXT NOT NULL,
+                    saved_at TEXT NOT NULL
+                )
+                """
+            )
+            history_count = connection.execute(
+                "SELECT COUNT(*) FROM verification_history"
+            ).fetchone()[0]
+            if history_count == 0:
+                # Upgrade existing seed databases: the latest snapshot becomes
+                # the first audit-trail entry for every already-verified event.
+                rows = connection.execute(
+                    "SELECT event_id, payload, created_at FROM verifications"
+                ).fetchall()
+                for row in rows:
+                    connection.execute(
+                        "INSERT INTO verification_history (event_id, payload, saved_at) "
+                        "VALUES (?, ?, ?)",
+                        (row["event_id"], row["payload"], row["created_at"]),
+                    )
 
     def upsert_event(self, event: Event) -> None:
         now = _now()
@@ -124,6 +149,11 @@ class EventRepository:
                     now,
                 ),
             )
+            connection.execute(
+                "INSERT INTO verification_history (event_id, payload, saved_at) "
+                "VALUES (?, ?, ?)",
+                (result.event_id, result.model_dump_json(), now),
+            )
 
     def get_verification(self, event_id: str) -> VerificationResult | None:
         with self._connect() as connection:
@@ -133,6 +163,23 @@ class EventRepository:
         if row is None:
             return None
         return VerificationResult.model_validate_json(row["payload"])
+
+    def get_verification_history(
+        self, event_id: str, limit: int = 20
+    ) -> list[dict[str, object]]:
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT payload, saved_at FROM verification_history "
+                "WHERE event_id = ? ORDER BY id DESC LIMIT ?",
+                (event_id, limit),
+            ).fetchall()
+        return [
+            {
+                "saved_at": row["saved_at"],
+                "verification": VerificationResult.model_validate_json(row["payload"]),
+            }
+            for row in rows
+        ]
 
     def stats(self) -> dict[str, int]:
         with self._connect() as connection:

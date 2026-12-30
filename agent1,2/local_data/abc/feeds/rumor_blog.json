@@ -1,0 +1,12 @@
+{
+  "documents": [
+    {
+      "source_item_id": "DOC-005",
+      "url": "https://blog.example/markets/abc-trading-rumour",
+      "title": "ABC Trading denies default, says rumours exaggerated",
+      "content": "There is no default at ABC Trading. The liquidity rumours are exaggerated, according to a person who asked not to be named. Investors should not panic.",
+      "published_at": "2026-12-20T13:00:00+08:00",
+      "language": "en"
+    }
+  ]
+}

@@ -53,7 +53,7 @@ _STOPWORDS = {
     "has", "have", "had", "in", "into", "is", "it", "its", "of", "on",
     "or", "said", "say", "says", "that", "the", "their", "this", "to",
     "was", "were", "will", "with", "after", "before", "over", "about",
-    "company", "limited", "ltd", "abc", "trading",
+    "company", "limited", "ltd",
 }
 
 

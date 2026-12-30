@@ -35,6 +35,23 @@ def _prepare_seeded_database(env_name: str, seed_name: str) -> None:
 if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"):
     _prepare_seeded_database("AGENT1_DATABASE_URL", "agent1_seed.db.gz")
     _prepare_seeded_database("AGENT2_DATABASE_URL", "agent2_seed.db.gz")
+    # The deployed demo data is the six-agent ABC case.  Keep the fixture
+    # paths explicit so the Vercel service does not fall back to the older
+    # 星河 sources/entities when it runs Agent 1 and Agent 2.
+    os.environ.setdefault(
+        "AGENT1_SOURCES_FILE", str(_SERVICE_ROOT / "local_data" / "abc" / "sources.json")
+    )
+    os.environ.setdefault(
+        "AGENT1_WATCH_PROFILES_FILE",
+        str(_SERVICE_ROOT / "local_data" / "abc" / "watch_profiles.json"),
+    )
+    os.environ.setdefault(
+        "AGENT2_ENTITIES_FILE", str(_SERVICE_ROOT / "local_data" / "abc" / "entities.json")
+    )
+    os.environ.setdefault(
+        "AGENT2_RELATIONSHIPS_FILE",
+        str(_SERVICE_ROOT / "local_data" / "abc" / "relationships.json"),
+    )
 
 from member_a.api.agent1 import app as agent1_app  # noqa: E402
 from member_a.api.agent2 import app as agent2_app  # noqa: E402

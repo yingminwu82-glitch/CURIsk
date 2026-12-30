@@ -38,8 +38,21 @@ RISK_PATTERNS = [
     r"\bchange of director\b",
     r"\bdirector change\b",
     r"\bfraud\b",
+    r"\bfraudulent\b",
+    r"\bdowngrades?\b",
     r"\bbankrupt(?:cy)?\b",
     r"\brestructur(?:e|ing)\b",
+    r"\bboycott\b",
+    r"\bmisconduct\b",
+    r"\bcontroversy\b",
+    r"\bscandal\b",
+    r"\bcomplaint\b",
+    r"\brecall(?:s|ed)?\b",
+    r"\bsupply chain\b",
+    r"\bshutdown\b",
+    r"\bdisruption\b",
+    r"\bsuspicious\b",
+    r"\baccident\b",
 ]
 
 RISK_ZH = [
@@ -70,6 +83,26 @@ RISK_ZH = [
     "破產",
     "负面",
     "負面",
+    "欺诈",
+    "欺詐",
+    "造假",
+    "舞弊",
+    "召回",
+    "停产",
+    "停產",
+    "供应链中断",
+    "供應鏈中斷",
+    "评级下调",
+    "評級下調",
+    "降级",
+    "降級",
+    "洗钱",
+    "洗錢",
+    "可疑交易",
+    "争议",
+    "爭議",
+    "丑闻",
+    "醜聞",
 ]
 
 STOPWORDS = {
@@ -77,7 +110,7 @@ STOPWORDS = {
     "has", "have", "had", "in", "into", "is", "it", "its", "of", "on",
     "or", "said", "say", "says", "that", "the", "their", "this", "to",
     "was", "were", "will", "with", "after", "before", "over", "about",
-    "company", "limited", "ltd", "abc", "trading", "logistics",
+    "company", "limited", "ltd",
 }
 
 
@@ -89,12 +122,25 @@ def has_any_pattern(text: str, patterns: list[str]) -> bool:
 def looks_like_risk(title: str) -> bool:
     """Return whether a headline looks like a risk event.
 
-    The offline mock uses the title only.  The real LLM path is asked to make
-    the same decision from the full document.
+    The real LLM path is asked to make the same decision from the full
+    document.  The offline fallback also has a content-aware companion below.
     """
 
     lowered = title.lower()
     return has_any_pattern(lowered, RISK_PATTERNS) or any(word in title for word in RISK_ZH)
+
+
+def looks_like_risk_text(text: str) -> bool:
+    """Return whether full document text contains a risk signal.
+
+    Used only when the headline has no signal, so the existing title-based
+    behavior stays stable.  This is still deterministic and auditable.
+    """
+
+    value = text or ""
+    return has_any_pattern(value.lower(), RISK_PATTERNS) or any(
+        word in value for word in RISK_ZH
+    )
 
 
 def detect_event_type(title: str) -> EventType:
@@ -136,7 +182,7 @@ def detect_event_type(title: str) -> EventType:
         re.search(
             r"\bdefault(?:ed|s)?\b|\bdebt\b|\bliquidity\b|\bmissed payment\b|"
             r"\binsolven(?:cy|t)\b|\bwinding-up\b|\bbankrupt(?:cy)?\b|"
-            r"\brestructur(?:e|ing)\b",
+            r"\brestructur(?:e|ing)\b|\bdowngrad(?:e|es|ed|ing)\b",
             text,
         )
         or "违约" in title
@@ -147,23 +193,60 @@ def detect_event_type(title: str) -> EventType:
         or "流動性" in title
         or "破产" in title
         or "破產" in title
+        or "评级下调" in title
+        or "評級下調" in title
+        or "降级" in title
+        or "降級" in title
     ):
         return EventType.FINANCIAL
 
     if (
-        re.search(r"\bdirector\b|\bresign(?:ed|s|ation)?\b|\bstepped down\b|\bfactory\b|\bshutdown\b|\baccident\b", text)
+        re.search(
+            r"\bdirector\b|\bresign(?:ed|s|ation)?\b|\bstepped down\b|\bfactory\b|"
+            r"\bshutdown\b|\baccident\b|\bsupply chain\b|\bdisruption\b|\boutage\b",
+            text,
+        )
         or "董事" in title
         or "辞任" in title
         or "辭任" in title
         or "停产" in title
         or "停產" in title
+        or "供应链中断" in title
+        or "供應鏈中斷" in title
     ):
         return EventType.OPERATIONAL
 
-    if re.search(r"\breputation\b|\breputational\b|\bboycott\b|\bcomplaint\b", text) or "负面" in title or "負面" in title:
+    if (
+        re.search(
+            r"\breputation\b|\breputational\b|\bboycott\b|\bcomplaint\b|"
+            r"\bmisconduct\b|\bcontroversy\b|\bscandal\b|\brecall(?:s|ed)?\b",
+            text,
+        )
+        or "负面" in title
+        or "負面" in title
+        or "声誉" in title
+        or "聲譽" in title
+        or "争议" in title
+        or "爭議" in title
+        or "丑闻" in title
+        or "醜聞" in title
+        or "召回" in title
+    ):
         return EventType.REPUTATIONAL
 
-    if re.search(r"\bsuspicious\b|\btransaction\b|\bpayment\b|\binvoice\b|\brelated party\b", text) or "可疑" in title or "交易" in title:
+    if (
+        re.search(
+            r"\bsuspicious\b|\btransaction\b|\bpayment\b|\binvoice\b|"
+            r"\brelated party\b|\bmoney laundering\b|\bfraudulent\b",
+            text,
+        )
+        or "可疑" in title
+        or "交易" in title
+        or "欺诈" in title
+        or "欺詐" in title
+        or "洗钱" in title
+        or "洗錢" in title
+    ):
         return EventType.TRANSACTION
 
     return EventType.OPERATIONAL
@@ -218,7 +301,13 @@ def subtype_for_title(title: str) -> EventSubtype:
     # Financial
     if re.search(r"\bliquidity\b", text) or "流动性" in title or "流動性" in title:
         return EventSubtype.LIQUIDITY_CRISIS
-    if re.search(r"\bcredit downgrade\b|\bdowngrad(?:e|ed|ing)\b", text):
+    if (
+        re.search(r"\bcredit downgrade\b|\bdowngrad(?:e|es|ed|ing)\b", text)
+        or "评级下调" in title
+        or "評級下調" in title
+        or "降级" in title
+        or "降級" in title
+    ):
         return EventSubtype.CREDIT_DOWNGRADE
     if re.search(r"\bdefault notice\b|\bnotice of default\b", text):
         return EventSubtype.DEFAULT_NOTICE
@@ -237,29 +326,58 @@ def subtype_for_title(title: str) -> EventSubtype:
         or "辭任" in title
     ):
         return EventSubtype.KEY_PERSON_DEPARTURE
-    if re.search(r"\bsupply chain\b|\bsupply disruption\b", text):
+    if (
+        re.search(r"\bsupply chain\b|\bsupply disruption\b", text)
+        or "供应链中断" in title
+        or "供應鏈中斷" in title
+    ):
         return EventSubtype.SUPPLY_CHAIN_FAILURE
-    if re.search(r"\bshutdown\b|\boutage\b|\bdisruption\b|\baccident\b", text):
+    if (
+        re.search(r"\bshutdown\b|\boutage\b|\bdisruption\b|\baccident\b", text)
+        or "停产" in title
+        or "停產" in title
+    ):
         return EventSubtype.OPERATIONAL_DISRUPTION
 
     # Reputation
-    if re.search(r"\brecall\b", text):
+    if (
+        re.search(r"\brecall(?:s|ed)?\b", text)
+        or "召回" in title
+    ):
         return EventSubtype.PRODUCT_RECALL
-    if re.search(r"\bmisconduct\b", text):
+    if (
+        re.search(r"\bmisconduct\b", text)
+        or "舞弊" in title
+        or "不当行为" in title
+        or "不當行為" in title
+    ):
         return EventSubtype.EXECUTIVE_MISCONDUCT
     if (
         re.search(r"\bnegative\b|\bboycott\b|\bcontroversy\b|\bscandal\b|\bcomplaint\b", text)
         or "负面" in title
         or "負面" in title
+        or "争议" in title
+        or "爭議" in title
+        or "丑闻" in title
+        or "醜聞" in title
     ):
         return EventSubtype.NEGATIVE_MEDIA
 
     # Transaction
-    if re.search(r"\bmoney laundering\b", text):
+    if (
+        re.search(r"\bmoney laundering\b", text)
+        or "洗钱" in title
+        or "洗錢" in title
+    ):
         return EventSubtype.MONEY_LAUNDERING_FLAG
     if re.search(r"\bcounterparty default\b", text):
         return EventSubtype.COUNTERPARTY_DEFAULT
-    if re.search(r"\bfraud\b", text):
+    if (
+        re.search(r"\bfraud\b|\bfraudulent\b", text)
+        or "欺诈" in title
+        or "欺詐" in title
+        or "造假" in title
+    ):
         return EventSubtype.FRAUDULENT_TRANSACTION
 
     return default_subtype_for_event_type(detect_event_type(title))
@@ -311,6 +429,37 @@ def topic_key(title: str) -> str | None:
         return "director_change"
     if re.search(r"\bdata breach\b|\bcyber\b|\bransomware\b|\bhack(?:ed|s)?\b", text) or "数据泄露" in title or "資料外洩" in title:
         return "data_breach"
+    if (
+        re.search(
+            r"\bboycott\b|\bmisconduct\b|\brecall(?:s|ed)?\b|\bnegative\b|"
+            r"\bcontroversy\b|\bscandal\b|\bcomplaint\b",
+            text,
+        )
+        or "负面" in title
+        or "負面" in title
+        or "争议" in title
+        or "爭議" in title
+        or "丑闻" in title
+        or "醜聞" in title
+        or "召回" in title
+    ):
+        return "reputation"
+    if (
+        re.search(r"\bfraud\b|\bfraudulent\b|\bmoney laundering\b|\bsuspicious\b", text)
+        or "欺诈" in title
+        or "欺詐" in title
+        or "洗钱" in title
+        or "洗錢" in title
+    ):
+        return "transaction_fraud"
+    if (
+        re.search(r"\bsupply chain\b|\bshutdown\b|\bdisruption\b|\boutage\b|\baccident\b", text)
+        or "供应链中断" in title
+        or "供應鏈中斷" in title
+        or "停产" in title
+        or "停產" in title
+    ):
+        return "operational"
     return None
 
 

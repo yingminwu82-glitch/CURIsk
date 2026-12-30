@@ -1,0 +1,20 @@
+{
+  "documents": [
+    {
+      "source_item_id": "DOC-004",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/2026/1220/abc-announcement.pdf",
+      "title": "ABC Trading says it has not defaulted; liquidity pressure",
+      "content": "ABC Trading Limited refers to recent media reports. The Company confirms that it has not defaulted on any loan. The Company is experiencing liquidity pressure and is in discussions with its lenders. It will make further announcements as appropriate.",
+      "published_at": "2026-12-20T08:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "DOC-006",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/2026/1222/abc-director-change.pdf",
+      "title": "ABC Trading announces change of director",
+      "content": "ABC Trading Limited announces that Ms. Lisa Chan has resigned as an executive director with effect from 22 December 2026. The board thanks Ms. Chan for her service. The company is in the process of identifying a replacement.",
+      "published_at": "2026-12-22T08:00:00+08:00",
+      "language": "en"
+    }
+  ]
+}
