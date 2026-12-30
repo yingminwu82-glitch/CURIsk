@@ -1059,6 +1059,7 @@ h1, h2, h3, h4, h5, .metric-number, .corp-score, .result-score, .a6-metric-value
   color: #d5dfeb;
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
   flex: none;
 }
 .sidebar .back-link:hover { background: #223650; color: #fff; border-color: #3b506a; }
