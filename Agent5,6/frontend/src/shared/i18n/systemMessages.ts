@@ -258,6 +258,9 @@ export const systemMessages: Record<Exclude<Language, 'en'>, Record<string, stri
     // Onboarding
     Guide: '引导',
     'Close guide': '关闭引导',
+    'Interface overview': '界面板块总览',
+    'Start guide': '开始引导',
+    '{n} sections': '共 {n} 个板块',
     'Step {n} of {total}': '第 {n} 步，共 {total} 步',
     Back: '上一步',
     Skip: '跳过',
@@ -565,6 +568,9 @@ export const systemMessages: Record<Exclude<Language, 'en'>, Record<string, stri
     // Onboarding
     Guide: '導覽',
     'Close guide': '關閉導覽',
+    'Interface overview': '介面板塊總覽',
+    'Start guide': '開始導覽',
+    '{n} sections': '共 {n} 個板塊',
     'Step {n} of {total}': '第 {n} 步，共 {total} 步',
     Back: '上一步',
     Skip: '跳過',

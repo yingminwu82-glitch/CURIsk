@@ -45,6 +45,61 @@
   pointer-events: auto;
 }
 
+.guide-card-overview {
+  padding: 28px 26px 20px;
+}
+
+.guide-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.guide-section {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.guide-section-num {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #e8f1ff;
+  color: #2563eb;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.guide-section h3 {
+  margin: 1px 0 0;
+  color: #0f172a;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.guide-section p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.guide-section-count {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .guide-close {
   position: absolute;
   top: 12px;
@@ -179,6 +234,16 @@
 
   .guide-title {
     font-size: 18px;
+  }
+
+  .guide-card-overview {
+    padding: 22px 16px 14px;
+  }
+
+  .guide-sections {
+    grid-template-columns: 1fr;
+    max-height: 48vh;
+    overflow: auto;
   }
 
   .guide-footer {

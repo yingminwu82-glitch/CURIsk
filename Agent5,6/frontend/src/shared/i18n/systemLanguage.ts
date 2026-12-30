@@ -1,6 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react'
 import { isLanguage, translate, type Language, type TranslationVars } from '../../agents/agent5/i18n'
 import { systemMessages } from './systemMessages'
+import { overviewMessages } from './overviewMessages'
 import { memberAMessages } from '../../agent-modules/member-a/messages'
 
 export type SystemLanguage = Language
@@ -79,6 +80,8 @@ export function systemTranslate(
   if (language !== 'en') {
     const own = systemMessages[language][key]
     if (own !== undefined) return interpolate(own, vars)
+    const overview = overviewMessages[language][key]
+    if (overview !== undefined) return interpolate(overview, vars)
     const memberA = memberAMessages[language][key]
     if (memberA !== undefined) return interpolate(memberA, vars)
   }

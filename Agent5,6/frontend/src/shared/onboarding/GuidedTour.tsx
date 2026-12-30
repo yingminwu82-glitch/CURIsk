@@ -73,7 +73,7 @@ export default function GuidedTour({
   const step = tour.steps[controller.stepIndex]
 
   useEffect(() => {
-    if (!controller.active || !step) return
+    if (!controller.active || controller.showOverview || !step) return
     const update = () => {
       const target = step.target
         ? document.querySelector<HTMLElement>(`[data-tour="${step.target}"]`)
@@ -107,18 +107,20 @@ export default function GuidedTour({
       window.removeEventListener('resize', update)
       window.removeEventListener('scroll', update, true)
     }
-  }, [controller.active, controller.stepIndex, language, step])
+  }, [controller.active, controller.showOverview, controller.stepIndex, language, step])
 
   useEffect(() => {
     if (!controller.active) return
     primaryRef.current?.focus()
-  }, [controller.active, controller.stepIndex])
+  }, [controller.active, controller.showOverview, controller.stepIndex])
 
   useEffect(() => {
     if (!controller.active) return
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         controller.skip()
+      } else if (controller.showOverview) {
+        if (event.key === 'ArrowRight') controller.begin()
       } else if (event.key === 'ArrowRight') {
         controller.next()
       } else if (event.key === 'ArrowLeft') {
@@ -134,7 +136,74 @@ export default function GuidedTour({
     [rect, step?.placement, viewport],
   )
 
-  if (!controller.active || !step) return null
+  if (!controller.active) return null
+
+  if (controller.showOverview) {
+    const overviewWidth = Math.min(760, Math.max(300, viewport.width - 24))
+    return createPortal(
+      <div className="guide-layer" data-testid="guided-tour-overview" data-tour-id={tour.id}>
+        <div className="guide-panel guide-panel-full" style={{ inset: 0 }} />
+        <section
+          className="guide-card guide-card-overview"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="guided-overview-title"
+          aria-describedby="guided-overview-description"
+          style={{
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: overviewWidth,
+          }}
+        >
+          <button
+            type="button"
+            className="guide-close"
+            onClick={controller.skip}
+            aria-label={t('Close guide')}
+          >
+            <X size={16} />
+          </button>
+          <div className="guide-kicker">{t('Interface overview')}</div>
+          <h2 id="guided-overview-title" className="guide-title">{t(tour.overview.title)}</h2>
+          <p id="guided-overview-description" className="guide-body">{t(tour.overview.description)}</p>
+          <div className="guide-sections">
+            {tour.overview.sections.map((section, index) => (
+              <article className="guide-section" key={section.title}>
+                <span className="guide-section-num">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{t(section.title)}</h3>
+                  <p>{t(section.body)}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="guide-footer">
+            <div className="guide-section-count">
+              {t('{n} sections', { n: tour.overview.sections.length })}
+            </div>
+            <div className="guide-actions">
+              <button type="button" className="guide-btn guide-btn-ghost" onClick={controller.skip}>
+                {t('Skip')}
+              </button>
+              <button
+                ref={primaryRef}
+                type="button"
+                className="guide-btn guide-btn-primary"
+                onClick={controller.begin}
+                data-testid="guide-start"
+              >
+                {t('Start guide')} <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>,
+      document.body,
+    )
+  }
+
+  if (!step) return null
 
   const isLast = controller.stepIndex >= controller.totalSteps - 1
   const width = Math.min(TOOLTIP_WIDTH, Math.max(280, viewport.width - 24))
