@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, HelpCircle } from 'lucide-react'
+import { Activity, ArrowLeft, HelpCircle, Network, Radio, ShieldCheck } from 'lucide-react'
 import SystemLanguageSwitcher from '../shared/i18n/SystemLanguageSwitcher'
 import GuidedTour from '../shared/onboarding/GuidedTour'
 import { TOURS, type TourId } from '../shared/onboarding/tours'
@@ -19,6 +19,13 @@ const agentLabels: Record<AgentNumber, string> = {
   3: 'Agent 3 · Event Detection',
   4: 'Agent 4 · Evidence Verification',
 }
+
+const AGENT_ICONS = {
+  1: Radio,
+  2: Network,
+  3: Activity,
+  4: ShieldCheck,
+} as const
 
 const memberAViews: Record<1 | 2, string> = {
   1: '/agent12.html?agent=1#timeline',
@@ -73,6 +80,7 @@ export default function AgentModuleWorkspace({ agentNumber, onBack }: { agentNum
   }, [language, targetOrigin])
 
   const title = t(agentLabels[agentNumber])
+  const Icon = AGENT_ICONS[agentNumber]
 
   return (
     <div className="agent-module-host">
@@ -80,6 +88,7 @@ export default function AgentModuleWorkspace({ agentNumber, onBack }: { agentNum
         <button type="button" className="mon-btn" onClick={onBack}>
           <ArrowLeft size={14} /> {t('Main Dashboard')}
         </button>
+        <span className="agent-host-icon" aria-hidden="true"><Icon size={16} /></span>
         <strong>{title}</strong>
         <button type="button" className="mon-btn" onClick={tour.start} data-testid="module-guide-button">
           <HelpCircle size={13} /> {t('Guide')}

@@ -19,6 +19,37 @@ function tabFromHash(): TabId {
   return tabs.some((tab) => tab.id === raw) ? raw : "coverage";
 }
 
+function AgentMark() {
+  const agent = new URLSearchParams(window.location.search).get("agent") === "2" ? 2 : 1;
+  const common = {
+    width: 18,
+    height: 18,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+  return agent === 2 ? (
+    <svg {...common} aria-hidden="true">
+      <rect x="9" y="2" width="6" height="6" rx="1" />
+      <rect x="2" y="16" width="6" height="6" rx="1" />
+      <rect x="16" y="16" width="6" height="6" rx="1" />
+      <path d="M5 16v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" />
+      <path d="M12 8v3" />
+    </svg>
+  ) : (
+    <svg {...common} aria-hidden="true">
+      <circle cx="12" cy="12" r="2" />
+      <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+      <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+      <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+      <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19.1" />
+    </svg>
+  );
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>(tabFromHash);
   const [health, setHealth] = useState<{
@@ -55,10 +86,9 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand-block">
-          <div className="brand-mark">FR</div>
+          <div className="brand-mark"><AgentMark /></div>
           <div>
             <div className="brand-name">Fraud Radar 2.0</div>
-            <div className="brand-subtitle">Member A · Information Intelligence</div>
           </div>
         </div>
         <nav className="tabs" aria-label="Dashboard views">

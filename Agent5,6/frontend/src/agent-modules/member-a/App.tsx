@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Network, Radio } from "lucide-react";
 import { AGENT1_BASE, AGENT2_BASE, checkAgentHealth } from "./api";
 import { MatchConfidencePage } from "./pages/MatchConfidencePage";
 import { RelationshipGraphPage } from "./pages/RelationshipGraphPage";
@@ -32,9 +33,10 @@ export default function App() {
   const t = useMemberATranslate();
   useMemberALanguageBridge();
   const embedded = new URLSearchParams(window.location.search).get("embedded") === "1";
+  const agentParam = new URLSearchParams(window.location.search).get("agent");
   useEffect(() => {
-    document.title = `Fraud Radar 2.0 · ${t("Member A · Information Intelligence")}`;
-  }, [t]);
+    document.title = `Fraud Radar 2.0 · ${agentParam === "2" ? "Entity Intelligence" : "Information Intelligence"}`;
+  }, [agentParam]);
   const visibleTabs = tabsForAgent();
   const [activeTab, setActiveTab] = useState<TabId>(() => tabFromHash(visibleTabs));
   const [health, setHealth] = useState<{
@@ -71,10 +73,9 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand-block">
-          <div className="brand-mark">FR</div>
+          <div className="brand-mark">{agentParam === "2" ? <Network size={18} /> : <Radio size={18} />}</div>
           <div>
             <div className="brand-name">Fraud Radar 2.0</div>
-            <div className="brand-subtitle">{t("Member A · Information Intelligence")}</div>
           </div>
         </div>
         <nav className="tabs" aria-label={t("Dashboard views")}>

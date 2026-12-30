@@ -98,9 +98,9 @@ const STEP_AGENT: Record<StepName, Record<Lang, string>> = {
     en: 'Agent 4 · Evidence Verification',
   },
   ingest: {
-    zh: 'Member C · 数据入库',
-    'zh-TW': 'Member C · 資料入庫',
-    en: 'Member C · Persistence',
+    zh: '数据入库',
+    'zh-TW': '資料入庫',
+    en: 'Persistence',
   },
   assess: {
     zh: 'Agent 5 · 风险评估',

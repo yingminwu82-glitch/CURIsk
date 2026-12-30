@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fraud Radar 2.0 · Member B Evidence Console</title>
+  <title>Fraud Radar 2.0 · Evidence Console</title>
   <style>
     :root {
       --navy: #f5f7fa;
@@ -288,7 +288,7 @@
     }
 
     /* Focused entry points used by the main dashboard. Standalone /dashboard
-       keeps the original combined Member B console unchanged. */
+       keeps the original combined evidence console unchanged. */
     body[data-agent-view="agent3"] #summary .stat-card:not(:first-child),
     body[data-agent-view="agent3"] .event-card .event-stats,
     body[data-agent-view="agent3"] .event-card .timeline,
@@ -323,8 +323,8 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark"><span class="radar-mark"><i></i><i></i><span></span></span></span>
-      <span class="brand-text"><b>Fraud Radar 2.0</b><small data-i18n="MEMBER B · RISK INTELLIGENCE">MEMBER B · RISK INTELLIGENCE</small></span>
+      <span class="brand-mark" id="brandMark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+      <span class="brand-text"><b>Fraud Radar 2.0</b></span>
     </div>
     <div class="top-actions">
       <select id="langSelect" class="mode-badge" aria-label="Language">
@@ -366,10 +366,13 @@
     const embedded = params.get('embedded') === '1';
     const SUPPORTED_LANGUAGES = ['en', 'zh-CN', 'zh-TW'];
     const LANGUAGE_STORAGE_KEY = 'curisk.agent34.language';
+    const BRAND_ICONS = {
+      agent3: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+      agent4: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>'
+    };
 
     const B_I18N = {
       'zh-CN': {
-        'MEMBER B · RISK INTELLIGENCE': '成员 B · 风险情报',
         'connecting…': '连接中…',
         'Mock LLM': 'Mock 模型',
         'DeepSeek': 'DeepSeek',
@@ -446,10 +449,9 @@
         'Ambiguous entity match': '实体匹配存在歧义',
         'Unmatched entity': '实体未匹配',
         'Event extraction failed': '事件提取失败',
-        'Fraud Radar 2.0 · Member B Evidence Console': 'Fraud Radar 2.0 · 成员 B 证据控制台',
+        'Fraud Radar 2.0 · Evidence Console': 'Fraud Radar 2.0 · 证据控制台',
       },
       'zh-TW': {
-        'MEMBER B · RISK INTELLIGENCE': '成員 B · 風險情報',
         'connecting…': '連線中…',
         'Mock LLM': 'Mock 模型',
         'DeepSeek': 'DeepSeek',
@@ -526,7 +528,7 @@
         'Ambiguous entity match': '實體匹配存在歧義',
         'Unmatched entity': '實體未匹配',
         'Event extraction failed': '事件擷取失敗',
-        'Fraud Radar 2.0 · Member B Evidence Console': 'Fraud Radar 2.0 · 成員 B 證據控制台',
+        'Fraud Radar 2.0 · Evidence Console': 'Fraud Radar 2.0 · 證據控制台',
       }
     };
 
@@ -555,6 +557,8 @@
     function applyViewLabels() {
       if (agentView !== 'agent3' && agentView !== 'agent4') return;
       document.body.dataset.agentView = agentView;
+      const brandMark = document.getElementById('brandMark');
+      if (brandMark) brandMark.innerHTML = BRAND_ICONS[agentView];
       document.querySelector('.page-head .eyebrow').textContent = t(
         agentView === 'agent3' ? 'AGENT 3 · EVENT DETECTION' : 'AGENT 4 · EVIDENCE VERIFICATION'
       );
@@ -580,7 +584,7 @@
 
     function applyLanguage() {
       document.documentElement.lang = currentLanguage;
-      document.title = t('Fraud Radar 2.0 · Member B Evidence Console');
+      document.title = t('Fraud Radar 2.0 · Evidence Console');
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         el.textContent = t(el.dataset.i18n);
       });

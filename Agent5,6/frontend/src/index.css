@@ -969,3 +969,78 @@ td, .mon-table td, .sim-table td { color: #42546b; border-color: var(--ui-border
   .main-dashboard { padding: 24px 16px 40px; }
   .agent-module-hostbar { gap: 8px; padding-inline: 10px; }
 }
+
+/* CURisk unified design system: shared spacing, radii, typography and controls. */
+:root {
+  --ui-radius-xs: 6px;
+  --ui-radius-sm: 8px;
+  --ui-radius-md: 10px;
+  --ui-radius-lg: 12px;
+  --ui-radius-pill: 999px;
+  --ui-font-ui: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ui-font-display: 'Manrope', 'DM Sans', system-ui, sans-serif;
+  --ui-control-h: 34px;
+  --ui-shadow-card: 0 8px 28px rgba(23, 38, 60, .06);
+  --ui-shadow-popover: 0 14px 36px rgba(23, 38, 60, .16);
+}
+html, body, button, input, select, textarea { font-family: var(--ui-font-ui); }
+body { font-size: 13px; line-height: 1.5; }
+h1, h2, h3, h4, h5, .metric-number, .corp-score, .result-score, .a6-metric-value, .a6-topbar-num {
+  font-family: var(--ui-font-display);
+}
+.main-hero h1, .topbar h1, .a6-topbar-title h1, .mon-top h1, .orch-main-head h2 {
+  font-family: var(--ui-font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.5px;
+}
+.panel, .agent-bubble, .mon-card, .mon-alert, .rc-kpi, .rc-decomp-card, .rc-info-card,
+.rc-limitations, .form-panel, .factor-panel, .result-overview, .explanation-panel, .profile-picker,
+.preference-editor, .placeholder-hero, .placeholder-list, .ai-report-panel, .fraud-chat-panel,
+.agent-module-hostbar, .panel-drawer, .drawer, .a6-drawer {
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-card);
+}
+.primary-button, .rc-btn, .mon-btn, .date-button, .select-button, .lang-btn, .a6-lang-btn,
+.a6-topbar .rc-btn, .a6-topbar .a6-lang-btn, .agent-module-hostbar .mon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--ui-control-h);
+  padding: 0 12px;
+  border-radius: var(--ui-radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+.primary-button > svg, .rc-btn > svg, .mon-btn > svg, .date-button > svg, .select-button > svg,
+.lang-btn > svg, .a6-lang-btn > svg, .a6-topbar .rc-btn > svg { flex: none; }
+.icon-button {
+  width: var(--ui-control-h);
+  height: var(--ui-control-h);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--ui-radius-sm);
+}
+.a6-topbar-actions, .agent-module-hostbar { flex-wrap: wrap; row-gap: 8px; }
+.a6-topbar-actions { justify-content: flex-end; }
+.a6-nav-module-head, .a6-subnav-item, .nav-module-head, .nav-link, .agent-module-hostbar strong {
+  font-family: var(--ui-font-ui);
+}
+.a6-subnav-item, .a6-nav-module-head { white-space: nowrap; }
+.agent-module-hostbar .mon-btn { border-radius: var(--ui-radius-sm); }
+.agent-module-hostbar .agent-host-icon {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--ui-radius-sm);
+  background: #edf4fc;
+  border: 1px solid #c9d9ee;
+  color: var(--ui-blue);
+}
+

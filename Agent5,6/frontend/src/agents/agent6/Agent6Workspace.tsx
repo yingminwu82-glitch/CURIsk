@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ChevronDown, Database, HelpCircle, Layers, RefreshCw, Sparkles } from 'lucide-react'
+import { ArrowLeft, Bell, ChevronDown, Database, HelpCircle, RefreshCw, Sparkles } from 'lucide-react'
 import { agent6Api } from './services/agent6Api'
 import type { A6EntityOverview } from './types/agent6'
 import ActionsPage from './ActionsPage'
@@ -17,6 +17,7 @@ import { useGuidedTour } from '../../shared/onboarding/useGuidedTour'
 import { DataNatureChip, ErrorBox, LevelChip, Notice, fmtMoney } from './shared'
 import './agent6-i18n.css'
 import './agent6-modules.css'
+import './agent6-light.css'
 
 const STORAGE_ENTITY = 'curisk.agent6.entity'
 const DEMO_ENTITY = 'HYPOTHETICAL-IMPACT-DEMO'
@@ -192,7 +193,7 @@ function Agent6WorkspaceInner({ onBack }: { onBack: () => void }) {
       <aside className="a6-sidebar" data-testid="a6-sidebar" data-tour="a6-sidebar">
         <button type="button" className="rc-btn a6-dashboard-back" data-testid="a6-back" onClick={onBack}><ArrowLeft size={13} /> {t('Dashboard')}</button>
         <div className="a6-brand">
-          <span className="a6-brand-mark"><Layers size={16} /></span>
+          <span className="a6-brand-mark"><Bell size={16} /></span>
           <div><b>CURisk · Agent 6</b><small>{t('IMPACT & ALERT')}</small></div>
         </div>
         <div className="a6-sidebar-section-label">{t('MODULES · 7')}</div>

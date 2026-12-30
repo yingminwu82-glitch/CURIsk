@@ -543,7 +543,7 @@ const en: Record<keyof typeof zh, unknown> = {
   sectionManualReview: 'Manual Review',
 
   entityId: 'Company ID',
-  aEntityId: 'Member A entity ID',
+  aEntityId: 'A entity ID',
   companyName: 'Company name',
   aliases: 'Aliases',
   documentId: 'Document ID',
