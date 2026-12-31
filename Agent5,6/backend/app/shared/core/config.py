@@ -31,7 +31,7 @@ def default_orchestrator_agent_mode() -> str:
 
 
 class Settings(BaseSettings):
-    app_name: str = "Fraud Radar API"
+    app_name: str = "CURisk API"
     database_url: str = default_database_url()
     use_mock_apis: bool = True
     frontend_origin: str = "http://localhost:5173"
