@@ -1,0 +1,82 @@
+[
+  {
+    "entity_id": "ENT-ABC",
+    "entity_kind": "company",
+    "company_name": "ABC Trading Limited",
+    "aliases": [
+      {
+        "name": "ABC Trading",
+        "alias_type": "short_name",
+        "is_confirmed": true,
+        "source": "mock"
+      },
+      {
+        "name": "ABC Trading Ltd.",
+        "alias_type": "short_name",
+        "is_confirmed": true,
+        "source": "mock"
+      }
+    ],
+    "identifiers": [
+      {
+        "identifier_type": "stock_code",
+        "value": "ABC.HK",
+        "exchange": "HKEX",
+        "is_primary": true
+      },
+      {
+        "identifier_type": "uscc",
+        "value": "MOCKABC000000001",
+        "is_primary": true
+      }
+    ],
+    "registration": {
+      "address": "Unit 2801, Harbour Centre, 25 Harbour Road, Wan Chai, Hong Kong",
+      "industry": "Trading and logistics",
+      "province": "Hong Kong"
+    },
+    "status": "active"
+  },
+  {
+    "entity_id": "ENT-ABC-CAYMAN",
+    "entity_kind": "company",
+    "company_name": "ABC Trading (Cayman) Limited",
+    "aliases": [],
+    "identifiers": [],
+    "registration": {
+      "industry": "Holding company",
+      "province": "Cayman Islands"
+    },
+    "status": "active"
+  },
+  {
+    "entity_id": "ENT-XYZ",
+    "entity_kind": "company",
+    "company_name": "XYZ Logistics Limited",
+    "aliases": [
+      {
+        "name": "XYZ Logistics",
+        "alias_type": "short_name",
+        "is_confirmed": true,
+        "source": "mock"
+      }
+    ],
+    "identifiers": [],
+    "registration": {
+      "industry": "Logistics",
+      "province": "Hong Kong"
+    },
+    "status": "active"
+  },
+  {
+    "entity_id": "ENT-LISA",
+    "entity_kind": "person",
+    "company_name": "Lisa Chan",
+    "aliases": [],
+    "identifiers": [],
+    "registration": {
+      "role": "Finance director"
+    },
+    "status": "active"
+  }
+]

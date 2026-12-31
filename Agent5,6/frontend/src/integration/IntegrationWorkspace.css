@@ -292,6 +292,29 @@
 .iw-banner.info { background: #edf4fc; border-color: #cfdef0; color: #365b86; }
 .iw-banner.error { background: #fcebea; border-color: #efc5c2; color: #b42318; }
 .iw-table-wrap { border-color: #e2e8f0; background: #fff; }
+
+/* Keep the integration header on the same control scale as the agent pages. */
+.iw-mark { border-radius: 8px; }
+.iw-title b { font-size: 14px; font-weight: 700; }
+.iw-back, .iw-icon-btn, .iw-btn-ghost, .iw-btn {
+  min-height: 34px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+.iw-btn-primary {
+  border-color: #356fc0;
+  background: #356fc0;
+  color: #fff;
+  box-shadow: none;
+}
+.iw-btn-primary:hover:not(:disabled) { background: #285d9f; filter: none; }
+.iw-btn-sm { min-height: 34px; height: 34px; padding: 0 12px; border-radius: 8px; font-size: 11px; }
 .iw-table th { background: #f1f5f9; border-color: #e2e8f0; color: #52647b; }
 .iw-table td { background: #fff; border-color: #e2e8f0; color: #42546b; }
 .iw-table td.mono { color: #52647b; }

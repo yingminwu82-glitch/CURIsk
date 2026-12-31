@@ -2,6 +2,19 @@ import json
 
 from app.shared.llm.base import LLMProvider
 
+_CATEGORY_LABELS = {
+    "ip_reputation": "IP Reputation",
+    "network_anonymity": "Network Anonymity",
+    "malicious_infrastructure": "Malicious Infrastructure",
+    "geographic_risk": "Geographic Risk",
+    "transaction_behavior": "Transaction Behaviour",
+    "account_characteristics": "Account Characteristics",
+}
+
+
+def _category_label(category: str) -> str:
+    return _CATEGORY_LABELS.get(category, category.replace("_", " ").title())
+
 
 class MockLLMProvider(LLMProvider):
     """Deterministic local interpretation for demos and frontend development."""
@@ -11,7 +24,7 @@ class MockLLMProvider(LLMProvider):
         assessment=context["risk_assessment"]
         categories=context.get("categories",[])
         ranked=sorted((c for c in categories if c.get("score") is not None),key=lambda c:c.get("contribution") or 0,reverse=True)
-        drivers=[f"{c['category'].replace('_',' ').title()} ({c['contribution']:.1f} points)" for c in ranked[:3]]
+        drivers=[f"{_category_label(c['category'])} ({c['contribution']:.1f} points)" for c in ranked[:3]]
         agreement=context.get("provider_agreement",[])
         missing=context.get("limitations",[])
         level=assessment["risk_level"]
@@ -73,7 +86,7 @@ class MockLLMProvider(LLMProvider):
         cats=sorted((c for c in context.get("categories",[]) if c.get("contribution") is not None),key=lambda c:c["contribution"],reverse=True)
         if not cats: return "There is insufficient category evidence in the current analysis to identify a leading contributor."
         biggest=cats[0]
-        return f"The Risk Engine assigned {score:.1f}/100 ({level}). {biggest['category'].replace('_',' ').title()} is the largest supplied contributor at {biggest['contribution']:.1f} points. This is an interpretation of the current analysis, not a new score."
+        return f"The Risk Engine assigned {score:.1f}/100 ({level}). {_category_label(biggest['category'])} is the largest supplied contributor at {biggest['contribution']:.1f} points. This is an interpretation of the current analysis, not a new score."
 
     @staticmethod
     def _actions(level: str) -> list[str]:

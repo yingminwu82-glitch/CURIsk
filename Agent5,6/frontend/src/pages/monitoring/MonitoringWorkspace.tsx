@@ -1,9 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ArrowLeft, RefreshCw } from 'lucide-react'
+import { ArrowLeft, HelpCircle, RefreshCw } from 'lucide-react'
 import { api } from '../../shared/services/api'
 import type { MonitorAlert, MonitorDocument, MonitorEvent, MonitorEvidence, MonitorFeed, MonitorRule, MonitorRunSummary, MonitorStatus, MonitorTarget } from '../../shared/types'
 import { useTranslation } from '../../agents/agent5/i18n/useTranslation'
 import { tStatic } from '../../agents/agent5/i18n/runtime'
+import SystemLanguageSwitcher from '../../shared/i18n/SystemLanguageSwitcher'
+import { useSystemLanguage, systemPriorityLabel, systemStatusLabel } from '../../shared/i18n/systemLanguage'
+import GuidedTour from '../../shared/onboarding/GuidedTour'
+import { TOURS } from '../../shared/onboarding/tours'
+import { useGuidedTour } from '../../shared/onboarding/useGuidedTour'
 
 const TABS: [string, string][] = [
   ['monitoring', 'Monitoring Center'],
@@ -18,11 +23,14 @@ const DIM_LABEL: Record<string, string> = {
 }
 
 function Badge({ v }: { v: string }) {
-  return <span className={`mon-badge ${v.toLowerCase()}`}>{v}</span>
+  const language = useSystemLanguage()
+  return <span className={`mon-badge ${v.toLowerCase()}`}>{systemStatusLabel(language, v)}</span>
 }
 
 export default function MonitoringWorkspace({ initialTab, onBack }: { initialTab: string; onBack: () => void }) {
   const { t } = useTranslation()
+  const language = useSystemLanguage()
+  const tour = useGuidedTour('monitoring')
   const [tab, setTab] = useState(TABS.some((t) => t[0] === initialTab) ? initialTab : 'monitoring')
   const [status, setStatus] = useState<MonitorStatus | null>(null)
   const [targets, setTargets] = useState<MonitorTarget[]>([])
@@ -97,14 +105,16 @@ export default function MonitoringWorkspace({ initialTab, onBack }: { initialTab
 
   return (
     <div className="mon-workspace">
-      <div className="mon-top">
+      <div className="mon-top" data-tour="mon-top">
         <div><div className="eyebrow">{t("CURISK · AUTONOMOUS MONITORING")}</div><h1>{t("Agent 1–4 & 6 · Monitoring & Alerting")}</h1></div>
         <div className="mon-actions">
+          <SystemLanguageSwitcher />
+          <button className="mon-btn" onClick={tour.start} data-testid="monitoring-guide-button"><HelpCircle size={13} /> {t("Guide")}</button>
           <button className="mon-btn" onClick={onBack}><ArrowLeft size={13} />{' '}{t("Main Dashboard")}</button>
           <button className="mon-btn" onClick={() => void refresh()}><RefreshCw size={13} />{' '}{t("Refresh")}</button>
         </div>
       </div>
-      <div className="mon-tabs">{TABS.map(([id, label]) => <button key={id} className={`mon-tab ${tab === id ? 'active' : ''}`} onClick={() => setTab(id)}>{t(label)}</button>)}</div>
+      <div className="mon-tabs" data-tour="mon-tabs">{TABS.map(([id, label]) => <button key={id} className={`mon-tab ${tab === id ? 'active' : ''}`} onClick={() => setTab(id)}>{t(label)}</button>)}</div>
       {error && <div className="error-box">{error}</div>}
 
       {tab === 'monitoring' && <>
@@ -148,11 +158,11 @@ export default function MonitoringWorkspace({ initialTab, onBack }: { initialTab
         </section>
 
         {run && <section className="panel module-panel mon-section">
-          <div className="panel-head"><div><h3>{t("Last run ·")}{' '}{run.entity_id}</h3><p>{t("status")}{' '}{run.status}{' '}{t("· fetched")}{' '}{run.documents_fetched}{' '}{t("· matched")}{' '}{run.documents_matched}{' '}{t("· events")}{' '}{run.events_created}{' '}{t("· evidence")}{' '}{run.evidence_created}</p></div></div>
+          <div className="panel-head"><div><h3>{t("Last run ·")}{' '}{run.entity_id}</h3><p>{t("status")}{' '}{systemStatusLabel(language, run.status)}{' '}{t("· fetched")}{' '}{run.documents_fetched}{' '}{t("· matched")}{' '}{run.documents_matched}{' '}{t("· events")}{' '}{run.events_created}{' '}{t("· evidence")}{' '}{run.evidence_created}</p></div></div>
           <p className="muted">{t("Sources:")}{' '}{run.sources.map((s) => `${s.source}: ${s.status}`).join(' · ')}</p>
           <p className="muted">{t("Provisional dimension scores (severity mapping PENDING_APPROVAL):")}{' '}{run.dimension_scores.filter((d) => d.score !== null).map((d) => `${t(d.dimension_name)} ${Math.round(d.score as number)}`).join(' · ') || t('none')}</p>
-          <p>{t("Risk score:")}{' '}<b>{run.risk_score ?? 'N/A'}</b> ({run.risk_level}{t(") · completeness")}{' '}{run.completeness}{' '}{t("· previous")}{' '}{run.previous_score ?? 'N/A'}</p>
-          {run.alerts_created.length > 0 && <p className="muted">{t("Alerts created:")}{' '}{run.alerts_created.map((a) => `${a.priority}: ${a.title}`).join(' · ')}</p>}
+          <p>{t("Risk score:")}{' '}<b>{run.risk_score ?? 'N/A'}</b> ({t(run.risk_level)}{t(") · completeness")}{' '}{t(run.completeness)}{' '}{t("· previous")}{' '}{run.previous_score ?? 'N/A'}</p>
+          {run.alerts_created.length > 0 && <p className="muted">{t("Alerts created:")}{' '}{run.alerts_created.map((a) => `${systemPriorityLabel(language, a.priority)}: ${a.title}`).join(' · ')}</p>}
         </section>}
 
         <section className="panel module-panel mon-section">
@@ -243,7 +253,7 @@ export default function MonitoringWorkspace({ initialTab, onBack }: { initialTab
           <div className="panel-head"><div><h3>{t("Alert Inbox")}</h3><p>{alerts.length}{' '}{t("alert(s) ·")}{' '}{status?.alerts_unread ?? 0}{' '}{t("unread · triggered by real monitoring runs")}</p></div></div>
           {alerts.length === 0 ? <p className="muted">{t("No alerts yet. Add an alert rule and run monitoring.")}</p> : alerts.map((a) => (
             <div className="mon-alert" key={a.alert_id}>
-              <div className="mon-alert-head"><span className={`mon-badge ${a.priority.toLowerCase()}`}>{a.priority}</span> <b>{a.title}</b> <span className={`mon-badge ${a.status}`}>{a.status}</span></div>
+              <div className="mon-alert-head"><span className={`mon-badge ${a.priority.toLowerCase()}`}>{systemPriorityLabel(language, a.priority)}</span> <b>{a.title}</b> <span className={`mon-badge ${a.status}`}>{systemStatusLabel(language, a.status)}</span></div>
               <p>{a.message}</p>
               <p className="muted">{t("Impact:")}{' '}{a.impact_analysis}</p>
               {a.recommended_actions.length > 0 && <p className="muted">{t("Actions:")}{' '}{a.recommended_actions.join(' · ')}</p>}
@@ -253,6 +263,7 @@ export default function MonitoringWorkspace({ initialTab, onBack }: { initialTab
           ))}
         </section>
       </>}
+      <GuidedTour tour={TOURS.monitoring} controller={tour} />
     </div>
   )
 }

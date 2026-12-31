@@ -1,0 +1,256 @@
+/* Agent 6: bring the legacy dark console into the shared CURisk light workspace.
+   Scoped under .a6-shell and the main content area so the dark navigation rail stays
+   consistent with Agent 5, while cards, tables and charts follow the main page. */
+
+.a6-shell { background: var(--ui-canvas); color: var(--ui-text); }
+.a6-shell .a6-main { background: var(--ui-canvas); }
+.a6-shell .a6-content { background: transparent; color: var(--ui-text); }
+
+/* Dark navigation rail, consistent with the Agent 5 sidebar. */
+.a6-shell .a6-sidebar {
+  background: var(--ui-navy);
+  color: #f8fafc;
+  border-color: #263850;
+}
+.a6-shell .a6-sidebar .a6-brand b { color: #f8fafc; }
+.a6-shell .a6-sidebar .a6-brand small,
+.a6-shell .a6-sidebar .a6-sidebar-section-label,
+.a6-shell .a6-sidebar .a6-nav-group-label { color: #a8b8cb; }
+.a6-shell .a6-sidebar .a6-nav-module-head { background: transparent; color: #d5dfeb; border-color: transparent; }
+.a6-shell .a6-sidebar .a6-nav-module-head:hover,
+.a6-shell .a6-sidebar .a6-nav-module.open .a6-nav-module-head { background: #223650; color: #fff; }
+.a6-shell .a6-sidebar .a6-nav-module.active-module { background: #294363; border-color: #3d5e86; color: #fff; }
+.a6-shell .a6-sidebar .a6-nav-subcategories { border-left-color: #52677f; }
+.a6-shell .a6-sidebar .a6-nav-subcategories button { color: #c1cedd; }
+.a6-shell .a6-sidebar .a6-nav-subcategories button:hover,
+.a6-shell .a6-sidebar .a6-nav-subcategories button.active { background: #2a4565; border-color: #49698f; color: #fff; }
+.a6-shell .a6-sidebar .a6-entity-card { background: #20334d; border-color: #3b506a; color: #f1f5f9; }
+.a6-shell .a6-sidebar .a6-entity-card .a6-card-label,
+.a6-shell .a6-sidebar .a6-entity-card dt { color: #b6c4d3; }
+.a6-shell .a6-sidebar .a6-entity-card .a6-entity-name,
+.a6-shell .a6-sidebar .a6-entity-card dd { color: #f8fafc; }
+.a6-shell .a6-sidebar .a6-dashboard-back {
+  background: #fff;
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.a6-shell .a6-sidebar .a6-dashboard-back:hover {
+  background: #f8fafc;
+  color: var(--ui-blue);
+  border-color: #9db6d4;
+}
+.a6-shell .a6-brand-mark { background: #eaf1f8; border-color: #ccdae9; color: var(--ui-blue); }
+
+/* Light top bar and page title. */
+.a6-shell .a6-topbar {
+  background: rgba(255, 255, 255, .97);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+  box-shadow: 0 1px 0 rgba(23, 38, 60, .03);
+}
+.a6-shell .a6-topbar-title h1 {
+  font-family: var(--ui-font-display);
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -.5px;
+  color: var(--ui-text);
+}
+.a6-shell .a6-topbar-title small { color: var(--ui-muted); }
+.a6-shell .a6-topbar-num { color: var(--ui-blue); background: #edf4fc; border-color: #c9d9ee; }
+.a6-shell .a6-topbar .rc-btn,
+.a6-shell .a6-topbar .a6-lang-btn {
+  background: #fff;
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+  min-height: var(--ui-control-h);
+  padding: 0 12px;
+  border-radius: var(--ui-radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+}
+.a6-shell .a6-topbar .rc-btn:hover,
+.a6-shell .a6-topbar .a6-lang-btn:hover { border-color: #9db6d4; color: var(--ui-blue); }
+.a6-shell .a6-entity-select select {
+  background: #fff;
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  min-height: var(--ui-control-h);
+}
+.a6-shell .a6-lang-menu { background: #fff; border-color: var(--ui-border); box-shadow: var(--ui-shadow-popover); }
+.a6-shell .a6-lang-menu button { color: var(--ui-text); }
+.a6-shell .a6-lang-menu button:hover { background: var(--ui-subtle); }
+
+/* Agent 6 content surfaces follow the same white-card language as the main page. */
+.a6-shell .a6-main :is(
+  [class*="-card"],
+  [class*="-panel"],
+  [class*="-toolbar"],
+  [class*="-metric"],
+  [class*="-finding"],
+  [class*="-tile"],
+  [class*="-empty"],
+  [class*="-notice"],
+  [class*="-item"],
+  [class*="-detail"],
+  [class*="-section"],
+  [class*="-block"],
+  [class*="-drawer"],
+  [class*="-modal"],
+  [class*="-subnav"],
+  [class*="-nav-module"],
+  [class*="-chart"],
+  [class*="-graph-scroll"]
+) {
+  background-color: var(--ui-surface);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+.a6-shell .a6-main :is(.a6-kpi-grid > *, .a6-status-tiles > *, .a6-metric-grid > *, .a6-chart-grid > *) {
+  background: var(--ui-surface);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-card);
+}
+.a6-shell .a6-main :is(.a6-ops, .a6-cls, .a6-page, .a6-two-col, .a6-overview-grid, .a6-finding-grid) {
+  color: var(--ui-text);
+}
+.a6-shell .a6-main .a6-chart-card,
+.a6-shell .a6-main .a6-metric-card,
+.a6-shell .a6-main .a6-finding,
+.a6-shell .a6-main .a6-action-card,
+.a6-shell .a6-main .a6-status-tile,
+.a6-shell .a6-main .a6-ops-metric,
+.a6-shell .a6-main .a6-ops-toolbar,
+.a6-shell .a6-main .a6-cls-toolbar,
+.a6-shell .a6-main .a6-ops-empty,
+.a6-shell .a6-main .a6-sim-item,
+.a6-shell .a6-main .a6-sim-node-detail {
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-card);
+}
+.a6-shell .a6-main .a6-chart-title-wrap h4 { color: var(--ui-text); }
+.a6-shell .a6-main .a6-chart-title-wrap p { color: var(--ui-muted); }
+.a6-shell .a6-main .a6-chart-head { border-color: var(--ui-border); }
+.a6-shell .a6-main .a6-chart-body,
+.a6-shell .a6-main .a6-echart,
+.a6-shell .a6-main .a6-cy-canvas-wrap,
+.a6-shell .a6-main .a6-cy-canvas,
+.a6-shell .a6-main .a6-ops-heatmap-scroll,
+.a6-shell .a6-main .a6-ops-heatmap { background: #fff; }
+
+/* Typography inside the light workspace. */
+.a6-shell .a6-main .a6-metric-value,
+.a6-shell .a6-main .a6-metric-label,
+.a6-shell .a6-main .a6-metric-tag,
+.a6-shell .a6-main .a6-kpi-grid b,
+.a6-shell .a6-main .a6-finding h4,
+.a6-shell .a6-main .a6-action-card h4,
+.a6-shell .a6-main .a6-status-tile b,
+.a6-shell .a6-main .a6-block-title,
+.a6-shell .a6-main .a6-chart-title,
+.a6-shell .a6-main .a6-cls-toolbar b,
+.a6-shell .a6-main .a6-cls-title-row h3,
+.a6-shell .a6-main .a6-cls-kv dd,
+.a6-shell .a6-main .a6-sim-node-detail b,
+.a6-shell .a6-main .a6-sim-item b,
+.a6-shell .a6-main .a6-ops-metric-value,
+.a6-shell .a6-main .a6-ops-period-meta b,
+.a6-shell .a6-main .a6-ops-insight-text,
+.a6-shell .a6-main .a6-ops-rule-name,
+.a6-shell .a6-main .a6-ops-rule-count {
+  color: var(--ui-text);
+}
+.a6-shell .a6-main .a6-metric-label,
+.a6-shell .a6-main .a6-metric-hint,
+.a6-shell .a6-main .a6-kpi-hint,
+.a6-shell .a6-main .a6-summary-text,
+.a6-shell .a6-main .a6-finding-rationale,
+.a6-shell .a6-main .a6-action-meta p,
+.a6-shell .a6-main .a6-params,
+.a6-shell .a6-main .a6-timeline,
+.a6-shell .a6-main .a6-note-list p,
+.a6-shell .a6-main .a6-link-grid,
+.a6-shell .a6-main .a6-cls-kv dt,
+.a6-shell .a6-main .a6-sim-hint,
+.a6-shell .a6-main .a6-ops-custom .a6-filter,
+.a6-shell .a6-main .a6-ops-period,
+.a6-shell .a6-main .a6-ops-metric-head,
+.a6-shell .a6-main .a6-ops-metric-detail,
+.a6-shell .a6-main .a6-page-eyebrow,
+.a6-shell .a6-main .a6-block-title small,
+.a6-shell .a6-main .a6-count-chip,
+.a6-shell .a6-main .a6-id-chip {
+  color: var(--ui-muted);
+}
+.a6-shell .a6-main .a6-page-eyebrow { color: var(--ui-blue); }
+.a6-shell .a6-main .a6-metric-tag { background: #edf4fc; border-color: #c9d9ee; }
+
+/* Buttons and inputs. */
+.a6-shell .a6-main .rc-btn,
+.a6-shell .a6-main .mon-btn,
+.a6-shell .a6-main .icon-button {
+  background: #fff;
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+  min-height: var(--ui-control-h);
+  border-radius: var(--ui-radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.a6-shell .a6-main .rc-btn:hover,
+.a6-shell .a6-main .mon-btn:hover,
+.a6-shell .a6-main .icon-button:hover { border-color: #9db6d4; color: var(--ui-blue); }
+.a6-shell .a6-main .rc-btn.primary,
+.a6-shell .a6-main .mon-btn.primary {
+  background: var(--ui-blue);
+  color: #fff;
+  border-color: var(--ui-blue);
+}
+.a6-shell .a6-main :is(input, select, textarea) {
+  background: #fff;
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius-xs);
+  color-scheme: light;
+}
+.a6-shell .a6-main :is(input, select, textarea):focus-visible { outline: 2px solid var(--ui-blue); outline-offset: 2px; }
+
+/* Tables, status chips and empty states. */
+.a6-shell .a6-main .mon-table th,
+.a6-shell .a6-main .a6-date-table th { background: var(--ui-subtle); color: #52647b; }
+.a6-shell .a6-main .mon-table td { color: #42546b; border-color: var(--ui-border); }
+.a6-shell .a6-main .mon-badge.err,
+.a6-shell .a6-main .a6-kpi-err,
+.a6-shell .a6-main .a6-finding[data-level=CRITICAL] { color: var(--ui-critical); }
+.a6-shell .a6-main .a6-notice,
+.a6-shell .a6-main .a6-notice-info,
+.a6-shell .a6-main .a6-ops-proxy-note { background: #edf4fc; border-color: #cfdef0; color: #365b86; }
+.a6-shell .a6-main .a6-notice-warn { background: #fff6e8; border-color: #f0d9b3; color: #87540f; }
+.a6-shell .a6-main .a6-sim-empty,
+.a6-shell .a6-main .a6-ops-empty { background: #f8fafc; color: var(--ui-muted); }
+.a6-shell .a6-main .a6-sim-graph-scroll,
+.a6-shell .a6-main .a6-cy-canvas-wrap { background: #fff; border-color: var(--ui-border); }
+.a6-shell .a6-main .a6-sim-node-label { fill: #42546b; }
+.a6-shell .a6-main .a6-sim-node-role { fill: #64748b; }
+.a6-shell .a6-main .a6-sim-edge-label { fill: #42546b; stroke: #fff; }
+.a6-shell .a6-main .a6-sim-node-priority { fill: #172b45; }
+
+/* Drawers/modals should read as light panels too. */
+.a6-shell .a6-drawer,
+.a6-shell .a6-drawer-head,
+.a6-shell .a6-cls-modal,
+.a6-shell .a6-cls-modal-actions {
+  background: #fff;
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+.a6-shell .a6-drawer-overlay,
+.a6-shell .a6-cls-modal-overlay { background: rgba(23, 38, 60, .32); }

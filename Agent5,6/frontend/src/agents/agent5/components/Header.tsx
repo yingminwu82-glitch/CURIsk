@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronDown, Languages, Search, ShieldCheck } from 'lucide-react'
+import { Check, ChevronDown, HelpCircle, Languages, Search, ShieldCheck } from 'lucide-react'
 import { LANGUAGES } from '../i18n'
 import { useTranslation } from '../i18n/useTranslation'
 
-export default function Header({ title, subtitle }: { title: string; subtitle: string }) {
+export default function Header({ title, subtitle, onGuide }: { title: string; subtitle: string; onGuide?: () => void }) {
   const { t, language, setLanguage } = useTranslation()
   const [open, setOpen] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -19,7 +19,7 @@ export default function Header({ title, subtitle }: { title: string; subtitle: s
 
   const currentLabel = LANGUAGES.find((l) => l.id === language)?.label ?? 'English'
 
-  return <header className="topbar">
+  return <header className="topbar" data-tour="agent5-header">
     <div>
       <div className="breadcrumbs">{t('AGENT 5')} <span>/</span> {title.toUpperCase()}</div>
       <h1>{title}</h1>
@@ -62,6 +62,11 @@ export default function Header({ title, subtitle }: { title: string; subtitle: s
           </ul>
         )}
       </div>
+      {onGuide && (
+        <button className="icon-button" aria-label={t('Guide')} title={t('Guide')} onClick={onGuide} data-testid="agent5-guide-button">
+          <HelpCircle size={18} />
+        </button>
+      )}
       <button className="icon-button" aria-label={t('Search')}><Search size={18} /></button>
     </div>
   </header>

@@ -1,4 +1,5 @@
 import type { ApiEnvelope } from "./types";
+import { memberATranslate } from "./i18n";
 
 const agent1Base = (
   import.meta.env.VITE_AGENT1_BASE_URL as string | undefined
@@ -48,22 +49,30 @@ async function request<T>(
     });
   } catch (error) {
     throw new ApiRequestError(
-      `无法连接服务 ${base}：${error instanceof Error ? error.message : String(error)}`,
+      memberATranslate("Cannot connect to service {base}: {error}", {
+        base,
+        error: error instanceof Error ? error.message : String(error),
+      }),
     );
   }
   let payload: ApiEnvelope<T>;
   try {
     payload = (await response.json()) as ApiEnvelope<T>;
   } catch {
-    throw new ApiRequestError(`服务返回了无法解析的响应（HTTP ${response.status}）`);
+    throw new ApiRequestError(
+      memberATranslate("The service returned an unreadable response (HTTP {status})", {
+        status: response.status,
+      }),
+    );
   }
   if (!response.ok || payload.status === "failed") {
     const message =
-      payload.errors?.[0]?.message || `请求失败（HTTP ${response.status}）`;
+      payload.errors?.[0]?.message ||
+      memberATranslate("Request failed (HTTP {status})", { status: response.status });
     throw new ApiRequestError(message);
   }
   if (payload.data === null) {
-    throw new ApiRequestError("服务返回了空数据");
+    throw new ApiRequestError(memberATranslate("The service returned no data"));
   }
   return payload.data;
 }

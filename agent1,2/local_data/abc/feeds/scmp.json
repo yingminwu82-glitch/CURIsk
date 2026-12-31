@@ -1,0 +1,60 @@
+{
+  "documents": [
+    {
+      "source_item_id": "DOC-002",
+      "url": "https://www.scmp.com/business/companies/article/abc-trading-default",
+      "title": "ABC Trading defaulted on HK$5 million loan, sources say",
+      "content": "ABC Trading Limited has defaulted on a HK$5 million loan, according to a person with knowledge of the matter. The company missed an interest payment earlier this week. ABC Trading did not respond to a request for comment.",
+      "published_at": "2026-12-19T10:30:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "DOC-015",
+      "url": "https://www.scmp.com/business/companies/article/abc-trading-lawsuit",
+      "title": "ABC Trading sued by supplier over unpaid invoices",
+      "content": "A supplier has sued ABC Trading Limited over unpaid invoices of about HK$800,000, a court filing showed. ABC Trading said it is reviewing the claim.",
+      "published_at": "2026-12-21T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-LIQ-02",
+      "url": "https://www.scmp.com/business/companies/article/abc-trading-liquidity-crisis",
+      "title": "ABC Trading warns of liquidity crisis as lenders pull credit lines",
+      "content": "ABC Trading Limited is facing a liquidity crisis after banks withdrew credit lines, according to people familiar with the matter. The Hong Kong-based trading company is seeking a restructuring with its lenders.",
+      "published_at": "2026-11-16T10:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-SHUT-02",
+      "url": "https://www.scmp.com/business/companies/article/abc-trading-factory-shutdown",
+      "title": "ABC Trading factory shutdown after fraud at contractor",
+      "content": "ABC Trading Limited has halted production at one factory after a fraud at a contractor and a related fire. The shutdown is expected to last several weeks.",
+      "published_at": "2026-08-21T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-RANS-02",
+      "url": "https://www.scmp.com/business/companies/article/abc-trading-ransomware",
+      "title": "ABC Trading hit by ransomware attack",
+      "content": "A ransomware attack on ABC Trading Limited has affected its internal systems, the company said. Customer records may have been exposed.",
+      "published_at": "2026-11-21T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-MIS-01",
+      "url": "https://www.scmp.com/business/companies/article/abc-trading-executive-misconduct",
+      "title": "ABC Trading faces boycott over executive misconduct and fraud",
+      "content": "ABC Trading Limited faced a boycott after allegations of executive misconduct and fraud. The company's board has opened a review.",
+      "published_at": "2026-08-15T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-FRAUD-02",
+      "url": "https://www.scmp.com/business/companies/article/abc-trading-fraudulent-transactions",
+      "title": "ABC Trading accused of fraud in a transaction",
+      "content": "A counterparty has accused ABC Trading Limited of fraud in a transaction. ABC Trading said it is seeking legal advice.",
+      "published_at": "2026-06-11T09:00:00+08:00",
+      "language": "en"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ChevronDown, Database, Layers, RefreshCw, Sparkles } from 'lucide-react'
+import { ArrowLeft, Bell, ChevronDown, Database, HelpCircle, RefreshCw, Sparkles } from 'lucide-react'
 import { agent6Api } from './services/agent6Api'
 import type { A6EntityOverview } from './types/agent6'
 import ActionsPage from './ActionsPage'
@@ -10,9 +10,14 @@ import PrioritisationPage from './PrioritisationPage'
 import RelationshipExposurePage from './RelationshipExposurePage'
 import ScenarioAnalysisPage from './ScenarioAnalysisPage'
 import { A6LanguageProvider, useA6 } from './i18n'
+import LanguageSwitcher from './components/LanguageSwitcher'
+import GuidedTour from '../../shared/onboarding/GuidedTour'
+import { TOURS } from '../../shared/onboarding/tours'
+import { useGuidedTour } from '../../shared/onboarding/useGuidedTour'
 import { DataNatureChip, ErrorBox, LevelChip, Notice, fmtMoney } from './shared'
 import './agent6-i18n.css'
 import './agent6-modules.css'
+import './agent6-light.css'
 
 const STORAGE_ENTITY = 'curisk.agent6.entity'
 const DEMO_ENTITY = 'HYPOTHETICAL-IMPACT-DEMO'
@@ -75,6 +80,7 @@ export default function Agent6Workspace({ onBack }: { onBack: () => void }) {
 
 function Agent6WorkspaceInner({ onBack }: { onBack: () => void }) {
   const { t, e, language } = useA6()
+  const tour = useGuidedTour('agent6')
   const [module, setModuleState] = useState<ModuleId>(initialModule)
   const [entityId, setEntityId] = useState<string>(initialEntity)
   const [entities, setEntities] = useState<A6EntityOverview[]>([])
@@ -184,10 +190,10 @@ function Agent6WorkspaceInner({ onBack }: { onBack: () => void }) {
 
   return (
     <div className="a6-shell" data-testid="a6-workspace" data-lang={language}>
-      <aside className="a6-sidebar" data-testid="a6-sidebar">
-        <button type="button" className="rc-btn a6-dashboard-back" data-testid="a6-back" onClick={onBack}><ArrowLeft size={13} /> {t('Dashboard')}</button>
+      <aside className="a6-sidebar" data-testid="a6-sidebar" data-tour="a6-sidebar">
+        <button type="button" className="rc-btn a6-dashboard-back" data-testid="a6-back" onClick={onBack}><ArrowLeft size={14} /> {t('Main Dashboard')}</button>
         <div className="a6-brand">
-          <span className="a6-brand-mark"><Layers size={16} /></span>
+          <span className="a6-brand-mark"><Bell size={16} /></span>
           <div><b>CURisk · Agent 6</b><small>{t('IMPACT & ALERT')}</small></div>
         </div>
         <div className="a6-sidebar-section-label">{t('MODULES · 7')}</div>
@@ -203,7 +209,7 @@ function Agent6WorkspaceInner({ onBack }: { onBack: () => void }) {
         </div>
       </aside>
       <div className="a6-main">
-        <header className="a6-topbar" data-testid="a6-topbar">
+        <header className="a6-topbar" data-testid="a6-topbar" data-tour="a6-topbar">
           <div className="a6-topbar-title">
             <span className="a6-topbar-num">{current.num}</span>
             <div>
@@ -212,6 +218,10 @@ function Agent6WorkspaceInner({ onBack }: { onBack: () => void }) {
             </div>
           </div>
           <div className="a6-topbar-actions">
+            <button type="button" className="rc-btn" onClick={tour.start} data-testid="agent6-guide-button">
+              <HelpCircle size={13} /> {t('Guide')}
+            </button>
+            <LanguageSwitcher />
             <label className="a6-entity-select">
               <span>{t('Company')}</span>
               <select data-testid="a6-entity-select" value={entityId} onChange={(ev) => selectEntity(ev.target.value)}>
@@ -226,7 +236,7 @@ function Agent6WorkspaceInner({ onBack }: { onBack: () => void }) {
           </div>
         </header>
 
-        <div className="a6-content">
+        <div className="a6-content" data-tour="a6-content">
           {entitiesError && <ErrorBox message={t('Could not load Agent 6 entities: {error}', { error: entitiesError })} />}
           {err && <ErrorBox message={err} />}
           {msg && <Notice tone="warn" testId="a6-workspace-msg"><Database size={12} /> {msg}</Notice>}
@@ -250,6 +260,7 @@ function Agent6WorkspaceInner({ onBack }: { onBack: () => void }) {
           )}
         </div>
       </div>
+      <GuidedTour tour={TOURS.agent6} controller={tour} />
     </div>
   )
 }

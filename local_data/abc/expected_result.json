@@ -1,0 +1,62 @@
+{
+  "case": "ABC Trading Limited",
+  "entity_id": "ENT-ABC",
+  "documents": 40,
+  "events": 17,
+  "evidence_items": 36,
+  "event_status_counts": {
+    "verified": 14,
+    "partially_supported": 1,
+    "contradicted": 1,
+    "pending": 1
+  },
+  "dimension_scores": {
+    "financial_risk": 60.0,
+    "legal_regulatory_risk": 90.0,
+    "reputation_risk": 75.0,
+    "operational_risk": 90.0,
+    "transaction_risk": 60.0,
+    "cyber_network_risk": 65.0
+  },
+  "risk_score": 73.33,
+  "risk_level": "PENDING_APPROVAL",
+  "evidence_confidence": {
+    "confidence_score": 0.5772,
+    "confidence_level": "LIMITED",
+    "verified_count": 29,
+    "unverified_count": 3,
+    "contradictory_count": 4,
+    "missing_dimensions": [],
+    "covered_dimensions": [
+      "cyber_network_risk",
+      "financial_risk",
+      "legal_regulatory_risk",
+      "operational_risk",
+      "reputation_risk",
+      "transaction_risk"
+    ],
+    "coverage_ratio": 1.0,
+    "source_reliability_mean": 0.781,
+    "freshness_days_mean": 81.11,
+    "human_review_flags": [
+      "Contradictory evidence present - requires human review.",
+      "Unverified evidence present (partially supported or pending) - requires human review."
+    ]
+  },
+  "overall_impact_level": "CRITICAL",
+  "overall_impact_confidence": "HIGH",
+  "alerts_created": 5,
+  "manual_review": {
+    "required": true,
+    "status": "pending_human_review",
+    "reason": "High-priority alert(s) a6alert-23653a50ae, a6alert-91ea045bda, a6alert-e3fe9edaf2, a6alert-af1e239a8f, a6alert-4499a5842a await human confirmation before case escalation",
+    "alert_ids": [
+      "a6alert-23653a50ae",
+      "a6alert-91ea045bda",
+      "a6alert-e3fe9edaf2",
+      "a6alert-af1e239a8f",
+      "a6alert-4499a5842a"
+    ],
+    "source": "Agent 6 alert evaluation"
+  }
+}

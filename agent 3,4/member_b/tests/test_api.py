@@ -72,6 +72,58 @@ class ApiTests(unittest.TestCase):
         stats = self.client.get("/stats").json()
         self.assertGreaterEqual(stats["events"], 5)
 
+    def test_claim_and_evidence_graph_endpoints(self) -> None:
+        documents = self.client.get("/mock/documents").json()["documents"]
+        payload = self.client.post(
+            "/events/detect", json={"documents": documents}
+        ).json()
+        event = next(
+            item
+            for item in payload["events"]
+            if "defaulted" in item["event_title"].lower()
+        )
+        related = [
+            document
+            for document in documents
+            if document["document_id"] in event["document_ids"]
+        ]
+        verification = self.client.post(
+            "/evidence/verify",
+            json={"event": event, "documents": related},
+        )
+        self.assertEqual(verification.status_code, 200)
+
+        claims = self.client.get(f"/evidence/{event['event_id']}/claims")
+        self.assertEqual(claims.status_code, 200)
+        claim_body = claims.json()
+        self.assertEqual(claim_body["verification_status"], "contradicted")
+        self.assertIn("default_status", claim_body["claim_values"])
+        self.assertTrue(claim_body["needs_human_review"])
+
+        graph = self.client.get(f"/evidence/{event['event_id']}/graph")
+        self.assertEqual(graph.status_code, 200)
+        graph_body = graph.json()
+        node_types = {node["type"] for node in graph_body["nodes"]}
+        self.assertEqual(node_types, {"event", "evidence", "source_group"})
+        relations = {edge["relation"] for edge in graph_body["edges"]}
+        self.assertIn("supports", relations)
+        self.assertIn("contradicts", relations)
+        self.assertIn("belongs_to", relations)
+        self.assertTrue(graph_body["source_groups"])
+        group = graph_body["source_groups"][0]
+        self.assertIn("supporting_count", group)
+        self.assertIn("contradicting_count", group)
+        self.assertIn("max_reliability", group)
+
+        history = self.client.get(f"/evidence/{event['event_id']}/history")
+        self.assertEqual(history.status_code, 200)
+        history_body = history.json()
+        self.assertTrue(history_body["history"])
+        self.assertEqual(
+            history_body["history"][0]["verification"]["verification_status"],
+            "contradicted",
+        )
+
     def test_dashboard_is_served(self) -> None:
         dashboard = self.client.get("/dashboard/")
         self.assertEqual(dashboard.status_code, 200)

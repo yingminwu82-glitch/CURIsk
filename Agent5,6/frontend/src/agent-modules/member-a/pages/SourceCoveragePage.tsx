@@ -7,21 +7,22 @@ import { StatCard } from "../components/StatCard";
 import { ErrorState, LoadingState } from "../components/StateViews";
 import type { CoverageSummary, SourceHealth } from "../types";
 import { formatDateTime, formatPercent } from "../utils";
+import { useMemberATranslate } from "../i18n";
 
-const sourceTypeLabels: Record<string, string> = {
-  news: "新闻",
-  announcement: "公告",
-  regulator: "监管",
-  other: "其他",
+const sourceTypeKeys: Record<string, string> = {
+  news: "News",
+  announcement: "Announcement",
+  regulator: "Regulator",
+  other: "Other",
 };
 
 const healthMeta: Record<
   string,
-  { label: string; tone: "green" | "red" | "slate"; color: string }
+  { labelKey: string; tone: "green" | "red" | "slate"; color: string }
 > = {
-  healthy: { label: "健康", tone: "green", color: "#16a34a" },
-  failed: { label: "失败", tone: "red", color: "#dc2626" },
-  never: { label: "未采集", tone: "slate", color: "#94a3b8" },
+  healthy: { labelKey: "Healthy", tone: "green", color: "#16a34a" },
+  failed: { labelKey: "Collection failed", tone: "red", color: "#dc2626" },
+  never: { labelKey: "Never collected", tone: "slate", color: "#94a3b8" },
 };
 
 function sourceStatus(source: SourceHealth) {
@@ -29,6 +30,7 @@ function sourceStatus(source: SourceHealth) {
 }
 
 export function SourceCoveragePage() {
+  const t = useMemberATranslate();
   const [coverage, setCoverage] = useState<CoverageSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -66,7 +68,7 @@ export function SourceCoveragePage() {
     return {
       tooltip: {
         trigger: "item",
-        formatter: "{b}<br/>{c} 个来源（{d}%）",
+        formatter: t("{b}<br/>{c} sources ({d}%)"),
       },
       legend: {
         bottom: 0,
@@ -77,7 +79,7 @@ export function SourceCoveragePage() {
       },
       series: [
         {
-          name: "Source Coverage",
+          name: t("Source Coverage"),
           type: "pie",
           radius: ["48%", "72%"],
           center: ["50%", "45%"],
@@ -93,17 +95,17 @@ export function SourceCoveragePage() {
           },
           data: [
             {
-              name: "已覆盖",
+              name: t("Covered"),
               value: covered,
               itemStyle: { color: "#16a34a" },
             },
             {
-              name: "采集失败",
+              name: t("Collection failed"),
               value: failed,
               itemStyle: { color: "#dc2626" },
             },
             {
-              name: "尚未采集",
+              name: t("Not collected yet"),
               value: never,
               itemStyle: { color: "#94a3b8" },
             },
@@ -111,16 +113,16 @@ export function SourceCoveragePage() {
         },
       ],
     };
-  }, [coverage]);
+  }, [coverage, t]);
 
   return (
     <section className="page-shell">
       <header className="page-header">
         <div>
-          <p className="eyebrow">Agent 1 · Information Monitoring</p>
-          <h1>Source Coverage</h1>
+          <p className="eyebrow">{t("Agent 1 · Information Monitoring")}</p>
+          <h1>{t("Source Coverage")}</h1>
           <p className="page-subtitle">
-            已配置来源的覆盖、健康状态与最近采集错误。覆盖率不是全网覆盖率。
+            {t("Coverage, health and latest collection errors for configured sources. Coverage is not whole-web coverage.")}
           </p>
         </div>
         <button
@@ -128,45 +130,45 @@ export function SourceCoveragePage() {
           onClick={() => setReloadKey((value) => value + 1)}
           disabled={loading}
         >
-          刷新数据
+          {t("Refresh data")}
         </button>
       </header>
 
       {loading && !coverage ? (
-        <LoadingState label="正在读取来源覆盖数据…" />
+        <LoadingState label={t("Loading source coverage…")} />
       ) : error && !coverage ? (
         <ErrorState message={error} onRetry={() => setReloadKey((value) => value + 1)} />
       ) : coverage ? (
         <>
           <div className="stat-grid five">
             <StatCard
-              label="已配置来源覆盖率"
+              label={t("Configured sources coverage")}
               value={formatPercent(coverage.coverage_ratio)}
-              hint={`${coverage.covered_sources}/${coverage.enabled_sources} 个启用来源`}
+              hint={t("{n}/{total} enabled sources", { n: coverage.covered_sources, total: coverage.enabled_sources })}
               accent="green"
             />
             <StatCard
-              label="启用来源"
+              label={t("Enabled sources")}
               value={coverage.enabled_sources}
-              hint={`总来源 ${coverage.total_sources}`}
+              hint={t("Total sources {n}", { n: coverage.total_sources })}
               accent="blue"
             />
             <StatCard
-              label="健康来源"
+              label={t("Healthy sources")}
               value={coverage.covered_sources}
-              hint="最近一次采集成功"
+              hint={t("Latest collection succeeded")}
               accent="green"
             />
             <StatCard
-              label="采集失败"
+              label={t("Collection failed")}
               value={coverage.failed_sources}
-              hint="最近一次采集失败"
+              hint={t("Latest collection failed")}
               accent="red"
             />
             <StatCard
-              label="未采集 / 停用"
+              label={t("Not collected / disabled")}
               value={`${coverage.never_attempted_sources} / ${coverage.disabled_sources}`}
-              hint="尚未执行或已停用"
+              hint={t("Not attempted or disabled")}
               accent="slate"
             />
           </div>
@@ -175,8 +177,8 @@ export function SourceCoveragePage() {
             <div className="card chart-card">
               <div className="card-heading">
                 <div>
-                  <h2>来源健康分布</h2>
-                  <p>当前启用来源的最近采集状态。</p>
+                  <h2>{t("Source health distribution")}</h2>
+                  <p>{t("Latest collection status of enabled sources.")}</p>
                 </div>
               </div>
               <EChart option={chartOption} height={310} />
@@ -185,27 +187,27 @@ export function SourceCoveragePage() {
             <div className="card">
               <div className="card-heading">
                 <div>
-                  <h2>覆盖说明</h2>
-                  <p>用于演示的来源级可观测性。</p>
+                  <h2>{t("Coverage notes")}</h2>
+                  <p>{t("Source-level observability for the demo.")}</p>
                 </div>
               </div>
               <div className="info-list">
                 <div>
-                  <span className="info-k">覆盖率定义</span>
+                  <span className="info-k">{t("Coverage definition")}</span>
                   <span className="info-v">
-                    最近一个周期成功采集的已验证来源 / 启用来源
+                    {t("Verified sources successfully collected in the latest cycle / enabled sources")}
                   </span>
                 </div>
                 <div>
-                  <span className="info-k">失败处理</span>
+                  <span className="info-k">{t("Failure handling")}</span>
                   <span className="info-v">
-                    单个来源失败不会阻塞其他来源，并保留错误状态
+                    {t("A single failed source does not block the others and keeps its error state")}
                   </span>
                 </div>
                 <div>
-                  <span className="info-k">调度</span>
+                  <span className="info-k">{t("Scheduling")}</span>
                   <span className="info-v">
-                    独立 APScheduler 进程按来源周期触发采集
+                    {t("An independent APScheduler process triggers collection by source schedule")}
                   </span>
                 </div>
               </div>
@@ -215,22 +217,22 @@ export function SourceCoveragePage() {
           <div className="card table-card">
             <div className="card-heading">
               <div>
-                <h2>来源明细</h2>
-                <p>最近成功时间、连续失败次数、文档数量与错误信息。</p>
+                <h2>{t("Source details")}</h2>
+                <p>{t("Latest success time, consecutive failures, document count and errors.")}</p>
               </div>
             </div>
             <div className="table-scroll">
               <table>
                 <thead>
                   <tr>
-                    <th>来源</th>
-                    <th>类型</th>
-                    <th>状态</th>
-                    <th>启用</th>
-                    <th>最近成功</th>
-                    <th>最近尝试</th>
-                    <th>文档数</th>
-                    <th>错误</th>
+                    <th>{t("Source")}</th>
+                    <th>{t("Type")}</th>
+                    <th>{t("Status")}</th>
+                    <th>{t("Enabled")}</th>
+                    <th>{t("Last success")}</th>
+                    <th>{t("Last attempt")}</th>
+                    <th>{t("Documents")}</th>
+                    <th>{t("Error")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -242,11 +244,11 @@ export function SourceCoveragePage() {
                           <div className="strong-cell">{source.source_name}</div>
                           <div className="muted mono">{source.source_id}</div>
                         </td>
-                        <td>{sourceTypeLabels[source.source_type] || source.source_type}</td>
+                        <td>{t(sourceTypeKeys[source.source_type] || source.source_type)}</td>
                         <td>
-                          <Badge tone={status.tone}>{status.label}</Badge>
+                          <Badge tone={status.tone}>{t(status.labelKey)}</Badge>
                         </td>
-                        <td>{source.enabled ? "是" : "否"}</td>
+                        <td>{source.enabled ? t("Yes") : t("No")}</td>
                         <td>{formatDateTime(source.last_success_at)}</td>
                         <td>{formatDateTime(source.last_attempt_at)}</td>
                         <td>{source.last_document_count}</td>

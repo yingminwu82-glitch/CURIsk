@@ -18,10 +18,12 @@ import {
   formatPercent,
   relationshipLabel,
 } from "../utils";
+import { useMemberATranslate } from "../i18n";
 
 const decisionOrder = ["direct", "indirect", "ambiguous", "unmatched"];
 
 export function MatchConfidencePage() {
+  const t = useMemberATranslate();
   const [matchList, setMatchList] = useState<EntityMatchList | null>(null);
   const [entities, setEntities] = useState<EntityProfile[]>([]);
   const [documents, setDocuments] = useState<DocumentList | null>(null);
@@ -123,7 +125,7 @@ export function MatchConfidencePage() {
           const lines = rows.map(
             (item: any) =>
               `${item.marker}${item.seriesName}: ${
-                item.seriesName === "平均置信度"
+                item.seriesName === t("Average confidence")
                   ? formatPercent(item.value)
                   : item.value
               }`,
@@ -151,7 +153,7 @@ export function MatchConfidencePage() {
       yAxis: [
         {
           type: "value",
-          name: "数量",
+          name: t("Count"),
           minInterval: 1,
           splitLine: { lineStyle: { color: "#eef2f7" } },
           nameTextStyle: { color: "#64748b" },
@@ -159,7 +161,7 @@ export function MatchConfidencePage() {
         },
         {
           type: "value",
-          name: "平均置信度",
+          name: t("Average confidence"),
           min: 0,
           max: 1,
           splitLine: { show: false },
@@ -172,7 +174,7 @@ export function MatchConfidencePage() {
       ],
       series: [
         {
-          name: "数量",
+          name: t("Count"),
           type: "bar",
           barMaxWidth: 38,
           data: decisionOrder.map((decision) => ({
@@ -184,7 +186,7 @@ export function MatchConfidencePage() {
           })),
         },
         {
-          name: "平均置信度",
+          name: t("Average confidence"),
           type: "line",
           yAxisIndex: 1,
           smooth: true,
@@ -195,7 +197,7 @@ export function MatchConfidencePage() {
         },
       ],
     };
-  }, [stats]);
+  }, [stats, t]);
 
   const filteredMatches = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -230,7 +232,7 @@ export function MatchConfidencePage() {
     return (
       <div>
         <div>{via}</div>
-        <div className="muted small">{types || "关系路径"}</div>
+        <div className="muted small">{types || t("relationship path")}</div>
       </div>
     );
   }
@@ -239,10 +241,10 @@ export function MatchConfidencePage() {
     <section className="page-shell">
       <header className="page-header">
         <div>
-          <p className="eyebrow">Agent 2 · Entity Intelligence</p>
-          <h1>Entity Matching Confidence</h1>
+          <p className="eyebrow">{t("Agent 2 · Entity Intelligence")}</p>
+          <h1>{t("Entity Matching Confidence")}</h1>
           <p className="page-subtitle">
-            文档与企业目标的匹配决策、置信度、证据和人工复核标记。
+            {t("Match decisions, confidence, evidence and human-review flags for documents and target companies.")}
           </p>
         </div>
         <button
@@ -250,50 +252,50 @@ export function MatchConfidencePage() {
           onClick={() => setReloadKey((value) => value + 1)}
           disabled={loading}
         >
-          刷新数据
+          {t("Refresh data")}
         </button>
       </header>
 
       {loading && !matchList ? (
-        <LoadingState label="正在读取实体匹配结果…" />
+        <LoadingState label={t("Loading entity match results…")} />
       ) : error && !matchList ? (
         <ErrorState message={error} onRetry={() => setReloadKey((value) => value + 1)} />
       ) : !latestMatches.length ? (
         <EmptyState
-          title="还没有实体匹配结果"
-          description="运行 scripts/prepare_dashboard_demo.py，或通过 Agent 2 的 /api/v1/entities/match 执行一次匹配后刷新。"
+          title={t("No entity match results yet")}
+          description={t("Run scripts/prepare_dashboard_demo.py, or run a match through Agent 2's /api/v1/entities/match and refresh.")}
         />
       ) : (
         <>
           <div className="stat-grid five">
             <StatCard
-              label="最新匹配对"
+              label={t("Latest match pairs")}
               value={stats.total}
-              hint="按文档 + 修订 + 目标去重"
+              hint={t("Deduplicated by document + revision + target")}
               accent="blue"
             />
             <StatCard
-              label="直接匹配"
+              label={t("Direct matches")}
               value={stats.counts.direct ?? 0}
-              hint="唯一名称、标识符或确认别名"
+              hint={t("Unique name, identifier or confirmed alias")}
               accent="green"
             />
             <StatCard
-              label="间接关联"
+              label={t("Indirect associations")}
               value={stats.counts.indirect ?? 0}
-              hint="通过已接受关系路径"
+              hint={t("Through accepted relationship paths")}
               accent="blue"
             />
             <StatCard
-              label="歧义匹配"
+              label={t("Ambiguous matches")}
               value={stats.counts.ambiguous ?? 0}
-              hint="需要确认同名企业"
+              hint={t("Same-name companies need confirmation")}
               accent="amber"
             />
             <StatCard
-              label="需要人工复核"
+              label={t("Needs human review")}
               value={stats.review}
-              hint="当前展示结果的复核标记"
+              hint={t("Review flags in the displayed results")}
               accent="red"
             />
           </div>
@@ -301,8 +303,8 @@ export function MatchConfidencePage() {
           <div className="card chart-card">
             <div className="card-heading">
               <div>
-                <h2>匹配决策与平均置信度</h2>
-                <p>柱状图为结果数量，折线为该决策下的平均置信度。</p>
+                <h2>{t("Match decisions & average confidence")}</h2>
+                <p>{t("Bars show result counts; the line shows average confidence per decision.")}</p>
               </div>
             </div>
             <EChart option={chartOption} height={330} />
@@ -311,11 +313,11 @@ export function MatchConfidencePage() {
           <div className="card table-card">
             <div className="card-heading">
               <div>
-                <h2>匹配明细</h2>
+                <h2>{t("Match details")}</h2>
                 <p>
                   {documents
-                    ? `已关联 Agent 1 文档 ${documents.items.length} 篇。`
-                    : "Agent 1 文档列表不可用，仅显示文档 ID。"}
+                    ? t("Linked Agent 1 documents: {n}.", { n: documents.items.length })
+                    : t("Agent 1 document list unavailable; showing document IDs only.")}
                 </p>
               </div>
               <div className="toolbar">
@@ -323,14 +325,14 @@ export function MatchConfidencePage() {
                   className="input"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="搜索文档或企业"
+                  placeholder={t("Search documents or companies")}
                 />
                 <select
                   className="select"
                   value={decisionFilter}
                   onChange={(event) => setDecisionFilter(event.target.value)}
                 >
-                  <option value="all">全部决策</option>
+                  <option value="all">{t("All decisions")}</option>
                   {decisionOrder.map((decision) => (
                     <option key={decision} value={decision}>
                       {decisionLabels[decision]}
@@ -344,13 +346,13 @@ export function MatchConfidencePage() {
               <table>
                 <thead>
                   <tr>
-                    <th>文档</th>
-                    <th>目标企业</th>
-                    <th>决策</th>
-                    <th>置信度</th>
-                    <th>关联路径</th>
-                    <th>复核</th>
-                    <th>时间</th>
+                    <th>{t("Document")}</th>
+                    <th>{t("Target company")}</th>
+                    <th>{t("Decision")}</th>
+                    <th>{t("Confidence")}</th>
+                    <th>{t("Relation path")}</th>
+                    <th>{t("Review")}</th>
+                    <th>{t("Time")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -370,7 +372,7 @@ export function MatchConfidencePage() {
                       <tr key={item.match_id}>
                         <td>
                           <div className="strong-cell">
-                            {document?.title || `文档 ${item.document_id.slice(0, 12)}`}
+                            {document?.title || t("Document {id}", { id: item.document_id.slice(0, 12) })}
                           </div>
                           <div className="muted mono small">{item.document_id}</div>
                           {evidence ? (
@@ -411,7 +413,7 @@ export function MatchConfidencePage() {
                         <td>
                           {item.needs_human_review ? (
                             <div>
-                              <Badge tone="amber">需复核</Badge>
+                              <Badge tone="amber">{t("Needs review")}</Badge>
                               {item.review_reason ? (
                                 <div className="muted small">{item.review_reason}</div>
                               ) : null}
@@ -428,7 +430,7 @@ export function MatchConfidencePage() {
               </table>
             </div>
             {!filteredMatches.length ? (
-              <div className="inline-empty">没有符合当前筛选条件的匹配结果。</div>
+              <div className="inline-empty">{t("No matching results for the current filters.")}</div>
             ) : null}
           </div>
         </>

@@ -18,6 +18,7 @@ from shared.schemas.models import Document, EventSubtype
 from .agents.event_detection.rules import (
     detect_event_type,
     looks_like_risk,
+    looks_like_risk_text,
     severity_for,
     subtype_for_title,
 )
@@ -44,18 +45,30 @@ class MockLLMClient:
 
     def extract_event(self, document: Document) -> dict[str, Any] | None:
         title = document.title or ""
-        if not looks_like_risk(title):
+        content = document.content or ""
+        title_is_risk = looks_like_risk(title)
+        if not title_is_risk and not looks_like_risk_text(content[:4000]):
             return {"is_risk_event": False}
 
+        # Keep title-based classification stable for existing data.  Only when
+        # the headline is neutral do we use the document body as the signal.
+        classification_text = title if title_is_risk else f"{title}\n{content[:4000]}"
+        event_title = title
+        if not title_is_risk:
+            first_line = next(
+                (line.strip() for line in content.splitlines() if line.strip()),
+                "",
+            )
+            event_title = first_line[:160] or title
         return {
             "is_risk_event": True,
-            "event_type": detect_event_type(title).value,
-            "event_subtype": subtype_for_title(title).value,
-            "event_title": title,
+            "event_type": detect_event_type(classification_text).value,
+            "event_subtype": subtype_for_title(classification_text).value,
+            "event_title": event_title,
             "event_time": document.published_at.date().isoformat(),
-            "event_severity": severity_for(title).value,
-            "description": (document.content or title)[:500],
-            "confidence": 0.80,
+            "event_severity": severity_for(classification_text).value,
+            "description": (content or title)[:500],
+            "confidence": 0.80 if title_is_risk else 0.65,
         }
 
 

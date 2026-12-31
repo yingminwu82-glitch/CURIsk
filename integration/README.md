@@ -39,8 +39,10 @@ C 侧另有：`ORCHESTRATOR_AGENT_MODE=internal|external`（默认 `internal`）
 
 ## 实体映射
 
-`entity_map.json` 每条 `{c_entity_id, a_entity_id, company_name, aliases}`；默认统一演示公司为 A 的
-“星河智能股份有限公司”（`ent_xinghe_001`）。网关解析 `a_entity_id` 时先按 `c_entity_id`，再按公司名/别名；
+`entity_map.json` 每条 `{c_entity_id, a_entity_id, company_name, aliases}`；默认本地演示公司为 A 的
+“星河智能股份有限公司”（`ent_xinghe_001`）。六 Agent ABC 演示使用
+`local_data/abc/entity_map.json`（`ENT-ABC` / ABC Trading Limited），本地脚本 `start_local_abc.py`
+和 Vercel 入口 `integration_vercel.py` 会自动选择这张映射。网关解析 `a_entity_id` 时先按 `c_entity_id`，再按公司名/别名；
 B→C 落库时 `entity_id` 改写为请求里的 `c_entity_id`，`structured_attributes.a_entity_id` 保留 A 侧 ID。
 
 ## 上游错误契约（2A-1）

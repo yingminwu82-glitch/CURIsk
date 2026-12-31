@@ -1,0 +1,20 @@
+{
+  "documents": [
+    {
+      "source_item_id": "DOC-011",
+      "url": "https://www.abctrading.example/news/singapore-office",
+      "title": "ABC Trading opens new office in Singapore",
+      "content": "ABC Trading Limited is pleased to announce the opening of a new office in Singapore to support its regional clients. The office will be operational in January.",
+      "published_at": "2026-12-11T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "DOC-019",
+      "url": "https://www.abctrading.example/news/agm-2026",
+      "title": "ABC Trading announces date of annual general meeting",
+      "content": "ABC Trading Limited announces that its annual general meeting will be held on 15 January 2027. Further details will be provided in the notice of meeting.",
+      "published_at": "2026-12-24T09:00:00+08:00",
+      "language": "en"
+    }
+  ]
+}

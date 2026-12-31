@@ -1,0 +1,52 @@
+{
+  "documents": [
+    {
+      "source_item_id": "DOC-014",
+      "url": "https://www.thestandard.com.hk/business/abc-trading-lawsuit",
+      "title": "ABC Trading faces supplier lawsuit over unpaid invoices",
+      "content": "ABC Trading Limited is facing a lawsuit from a supplier over unpaid invoices worth about HK$800,000, according to court filings. The supplier claims the invoices have been outstanding since September.",
+      "published_at": "2026-12-20T10:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-DOWN-02",
+      "url": "https://www.thestandard.com.hk/abc-trading-downgrade-2026-10-11",
+      "title": "Moody's downgraded ABC Trading on debt concerns",
+      "content": "Moody's Investors Service cut ABC Trading Limited's credit rating, pointing to its debt burden and tightening liquidity. The rating remains under review.",
+      "published_at": "2026-10-11T09:30:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-SUPP-02",
+      "url": "https://www.thestandard.com.hk/abc-trading-supply-chain-disruption-2026-07-11",
+      "title": "ABC Trading supply chain disruption after fraud at supplier",
+      "content": "A fraud at a supplier has disrupted ABC Trading Limited's supply chain, according to the company. Several deliveries have been delayed.",
+      "published_at": "2026-07-11T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-NET-02",
+      "url": "https://www.thestandard.com.hk/abc-trading-network-intrusion-2026-10-06",
+      "title": "ABC Trading hacked in network intrusion",
+      "content": "A network intrusion at ABC Trading Limited allowed hackers to access internal systems, the company said. An investigation is underway.",
+      "published_at": "2026-10-06T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-NEG-02",
+      "url": "https://www.thestandard.com.hk/abc-trading-boycott-fraud-2026-09-21",
+      "title": "ABC Trading faces boycott after fraud allegations",
+      "content": "A consumer boycott of ABC Trading Limited has gained support after fraud allegations surfaced. The company said it is reviewing the claims.",
+      "published_at": "2026-09-21T09:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-FRAUD-01",
+      "url": "https://www.thestandard.com.hk/abc-trading-fraudulent-transactions-2026-06-10",
+      "title": "ABC Trading accused of fraud in a transaction",
+      "content": "ABC Trading Limited was accused of fraud in a transaction by a counterparty. The company said the claims are without merit.",
+      "published_at": "2026-06-10T09:00:00+08:00",
+      "language": "en"
+    }
+  ]
+}

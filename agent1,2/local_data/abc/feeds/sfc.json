@@ -1,0 +1,20 @@
+{
+  "documents": [
+    {
+      "source_item_id": "DOC-008",
+      "url": "https://www.sfc.hk/en/news-and-announcements/news/enforcement-news/abc-trading-fine",
+      "title": "SFC fines ABC Trading HK$2 million for disclosure breach",
+      "content": "The Securities and Futures Commission has fined ABC Trading Limited HK$2 million for breaching disclosure requirements between 2024 and 2025. The company has agreed to take remedial measures.",
+      "published_at": "2026-12-15T16:00:00+08:00",
+      "language": "en"
+    },
+    {
+      "source_item_id": "ABC-INV-01",
+      "url": "https://www.sfc.hk/en/news/abc-trading-investigation-2026-09-05",
+      "title": "SFC opens investigation into ABC Trading disclosure",
+      "content": "The Securities and Futures Commission has opened an investigation into ABC Trading Limited's disclosure practices. The regulator said the inquiry is ongoing.",
+      "published_at": "2026-09-05T09:00:00+08:00",
+      "language": "en"
+    }
+  ]
+}

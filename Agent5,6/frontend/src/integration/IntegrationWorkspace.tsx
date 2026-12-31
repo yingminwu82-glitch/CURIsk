@@ -11,6 +11,7 @@ import {
   Database,
   FileSearch,
   Gauge,
+  HelpCircle,
   History,
   Layers,
   Loader2,
@@ -30,6 +31,9 @@ import { integrationApi } from './api'
 import { dict, type Dict, type Lang } from './i18n'
 import { useSystemLanguage } from '../shared/i18n/systemLanguage'
 import SystemLanguageSwitcher from '../shared/i18n/SystemLanguageSwitcher'
+import GuidedTour from '../shared/onboarding/GuidedTour'
+import { TOURS } from '../shared/onboarding/tours'
+import { useGuidedTour } from '../shared/onboarding/useGuidedTour'
 import type {
   Assessment,
   DimensionScore,
@@ -72,15 +76,47 @@ const STATUS_ICON: Record<StepStatus, LucideIcon> = {
 
 // Which agent owns each pipeline step, and which steps C Orchestrator drives
 // (in external mode) through the gateway before the gateway finishes the chain.
-const STEP_AGENT: Record<StepName, { zh: string; en: string }> = {
-  collect: { zh: 'Agent 1 · 信息监测', en: 'Agent 1 · Information Monitoring' },
-  match: { zh: 'Agent 2 · 实体情报', en: 'Agent 2 · Entity Intelligence' },
-  detect: { zh: 'Agent 3 · 事件检测', en: 'Agent 3 · Event Detection' },
-  verify: { zh: 'Agent 4 · 证据验证', en: 'Agent 4 · Evidence Verification' },
-  ingest: { zh: 'Member C · 数据入库', en: 'Member C · Persistence' },
-  assess: { zh: 'Agent 5 · 风险评估', en: 'Agent 5 · Corporate Risk Assessment' },
-  impact: { zh: 'Agent 6 · 影响评估', en: 'Agent 6 · Impact Assessment' },
-  alert: { zh: 'Agent 6 · 预警评估', en: 'Agent 6 · Alert Evaluation' },
+const STEP_AGENT: Record<StepName, Record<Lang, string>> = {
+  collect: {
+    zh: 'Agent 1 · 信息监测',
+    'zh-TW': 'Agent 1 · 資訊監測',
+    en: 'Agent 1 · Information Monitoring',
+  },
+  match: {
+    zh: 'Agent 2 · 实体情报',
+    'zh-TW': 'Agent 2 · 實體情報',
+    en: 'Agent 2 · Entity Intelligence',
+  },
+  detect: {
+    zh: 'Agent 3 · 事件检测',
+    'zh-TW': 'Agent 3 · 事件偵測',
+    en: 'Agent 3 · Event Detection',
+  },
+  verify: {
+    zh: 'Agent 4 · 证据验证',
+    'zh-TW': 'Agent 4 · 證據核驗',
+    en: 'Agent 4 · Evidence Verification',
+  },
+  ingest: {
+    zh: '数据入库',
+    'zh-TW': '資料入庫',
+    en: 'Persistence',
+  },
+  assess: {
+    zh: 'Agent 5 · 风险评估',
+    'zh-TW': 'Agent 5 · 風險評估',
+    en: 'Agent 5 · Corporate Risk Assessment',
+  },
+  impact: {
+    zh: 'Agent 6 · 影响评估',
+    'zh-TW': 'Agent 6 · 影響評估',
+    en: 'Agent 6 · Impact Assessment',
+  },
+  alert: {
+    zh: 'Agent 6 · 预警评估',
+    'zh-TW': 'Agent 6 · 預警評估',
+    en: 'Agent 6 · Alert Evaluation',
+  },
 }
 const ORCHESTRATOR_STEPS: ReadonlySet<StepName> = new Set<StepName>(['collect', 'match', 'detect', 'verify'])
 
@@ -267,8 +303,9 @@ interface Props {
 
 export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
   const systemLanguage = useSystemLanguage()
-  const lang: Lang = systemLanguage === 'en' ? 'en' : 'zh'
+  const lang: Lang = systemLanguage === 'en' ? 'en' : systemLanguage === 'zh-TW' ? 'zh-TW' : 'zh'
   const t = dict[lang]
+  const tour = useGuidedTour('integration')
 
   const [entities, setEntities] = useState<EntityEntry[]>([])
   const [entityId, setEntityId] = useState('')
@@ -466,7 +503,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
 
   return (
     <div className="iw-shell">
-      <header className="iw-header">
+      <header className="iw-header" data-tour="iw-header">
         <button className="iw-back" onClick={onBack} type="button">
           <ArrowLeft size={15} /> {t.back}
         </button>
@@ -487,6 +524,9 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
             {t.pipelineMode}: {gatewayMode || '—'}
           </span>
           <SystemLanguageSwitcher />
+          <button className="iw-icon-btn" type="button" onClick={tour.start} data-testid="integration-guide-button">
+            <HelpCircle size={15} /> {t.guide}
+          </button>
           <button className="iw-icon-btn" type="button" onClick={() => void loadInitial()} disabled={booting}>
             <RefreshCw size={15} className={booting ? 'iw-spin' : undefined} /> {t.refresh}
           </button>
@@ -517,7 +557,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
 
       <main className="iw-main">
         {/* ---------------- Control / Workspace entry ---------------- */}
-        <section className="iw-card iw-controls">
+        <section className="iw-card iw-controls" data-tour="iw-controls">
           <div className="iw-card-title">
             <Building2 size={15} /> {t.enterprise}
             <small>{t.clickToExpand}</small>
@@ -556,7 +596,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
           </div>
           <div className="iw-hint">{t.orchestratorHint}</div>
           {companyInput.trim() && !selectedEntity && !booting && (
-            <div className="iw-reason error">{lang === 'zh' ? '未在实体映射中找到该企业，请从下拉列表选择。' : 'Company not found in the entity map; pick one from the list.'}</div>
+            <div className="iw-reason error">{t.companyNotFound}</div>
           )}
 
           <div className="iw-meta-grid">
@@ -631,9 +671,9 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
         </section>
 
         {/* ---------------- Pipeline visualization ---------------- */}
-        <section className="iw-card" data-testid="iw-pipeline">
+        <section className="iw-card" data-testid="iw-pipeline" data-tour="iw-pipeline">
           <div className="iw-card-title">
-            <Activity size={15} /> {lang === 'zh' ? '流水线可视化 · 8 步' : 'Pipeline Visualization · 8 steps'}
+            <Activity size={15} /> {t.pipelineVisualization}
             <small>{run ? `${run.run_id} · ${fmtTime(run.started_at)}` : t.clickToExpand}</small>
           </div>
           <div className="iw-bands">
@@ -758,7 +798,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
         </section>
 
         {/* ---------------- Risk intelligence results ---------------- */}
-        <section className="iw-stack" data-testid="iw-results">
+        <section className="iw-stack" data-testid="iw-results" data-tour="iw-results">
           <div className="iw-card-title" style={{ marginBottom: 0 }}>
             <TrendingUp size={15} /> {t.resultsTitle}
             <small>{result ? `${result.task_id} · ${runStatusLabel(t, result.status)}` : ''}</small>
@@ -1630,6 +1670,7 @@ export default function IntegrationWorkspace({ onBack, onOpenView }: Props) {
           )}
         </section>
       </main>
+      <GuidedTour tour={TOURS.integration} controller={tour} />
     </div>
   )
 }

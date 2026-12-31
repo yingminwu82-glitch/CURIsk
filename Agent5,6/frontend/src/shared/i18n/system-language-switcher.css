@@ -5,17 +5,18 @@
 }
 
 .system-language-button {
-  min-height: 36px;
+  min-height: 34px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 0 11px;
+  gap: 6px;
+  padding: 0 10px;
   border: 1px solid var(--border, #e2e8f0);
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--surface, #ffffff);
   color: var(--text, #172b45);
   font: inherit;
-  font-size: 13px;
+  font-size: 11px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -31,21 +32,21 @@
   min-width: 150px;
   padding: 5px;
   border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #ffffff;
-  box-shadow: 0 12px 30px rgba(23, 43, 69, .14);
+  box-shadow: 0 8px 24px rgba(23, 43, 69, .10);
 }
 
 .system-language-option {
   width: 100%;
-  min-height: 35px;
+  min-height: 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 0 9px;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: 6px;
   background: transparent;
   color: #172b45;
   font: inherit;

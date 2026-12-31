@@ -1,0 +1,122 @@
+[
+  {
+    "source_id": "reuters",
+    "source_name": "Reuters",
+    "source_type": "news",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "local_data/abc/feeds/reuters.json",
+    "config": {
+      "synthetic": true
+    }
+  },
+  {
+    "source_id": "scmp",
+    "source_name": "South China Morning Post",
+    "source_type": "news",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "local_data/abc/feeds/scmp.json",
+    "config": {
+      "synthetic": true
+    }
+  },
+  {
+    "source_id": "financeasia",
+    "source_name": "FinanceAsia",
+    "source_type": "news",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "local_data/abc/feeds/financeasia.json",
+    "config": {
+      "synthetic": true
+    }
+  },
+  {
+    "source_id": "hkex",
+    "source_name": "HKEX",
+    "source_type": "announcement",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "local_data/abc/feeds/hkex.json",
+    "config": {
+      "synthetic": true
+    }
+  },
+  {
+    "source_id": "rumor_blog",
+    "source_name": "Market Rumor Blog",
+    "source_type": "other",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "local_data/abc/feeds/rumor_blog.json",
+    "config": {
+      "synthetic": true
+    }
+  },
+  {
+    "source_id": "sfc",
+    "source_name": "Securities and Futures Commission",
+    "source_type": "regulator",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "local_data/abc/feeds/sfc.json",
+    "config": {
+      "synthetic": true
+    }
+  },
+  {
+    "source_id": "technews",
+    "source_name": "TechNews Blog",
+    "source_type": "other",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "local_data/abc/feeds/technews.json",
+    "config": {
+      "synthetic": true
+    }
+  },
+  {
+    "source_id": "abc_official",
+    "source_name": "ABC Trading",
+    "source_type": "announcement",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "local_data/abc/feeds/abc_official.json",
+    "config": {
+      "synthetic": true
+    }
+  },
+  {
+    "source_id": "standard",
+    "source_name": "The Standard",
+    "source_type": "news",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "local_data/abc/feeds/standard.json",
+    "config": {
+      "synthetic": true
+    }
+  },
+  {
+    "source_id": "hkbd",
+    "source_name": "HK Business Daily",
+    "source_type": "news",
+    "adapter": "fixture",
+    "enabled": true,
+    "schedule_seconds": 3600,
+    "endpoint": "local_data/abc/feeds/hkbd.json",
+    "config": {
+      "synthetic": true
+    }
+  }
+]

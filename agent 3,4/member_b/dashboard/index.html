@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fraud Radar 2.0 · Member B Evidence Console</title>
+  <title>Fraud Radar 2.0 · Evidence Console</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
     :root {
       --navy: #f5f7fa;
       --panel: #ffffff;
@@ -78,9 +79,10 @@
     .radar-mark i { position: absolute; inset: 3px; border: 1px solid #23716b; border-radius: 50%; }
     .radar-mark i:nth-child(3) { inset: 6px; }
     .brand-text { display: grid; gap: 1px; min-width: 0; }
-    .brand-text b { font-family: var(--font-display); font-size: 14px; letter-spacing: -.2px; white-space: nowrap; }
+    .brand-text b { color: #f8fafc; font-family: var(--font-display); font-size: 14px; letter-spacing: -.2px; white-space: nowrap; }
     .brand-text small { color: var(--muted-2); font-size: 8px; letter-spacing: 1.35px; font-weight: 700; white-space: nowrap; }
     .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    select.mode-badge { appearance: auto; cursor: pointer; color: var(--ink-2); font-weight: 600; }
     .mode-badge {
       display: inline-flex;
       align-items: center;
@@ -287,7 +289,7 @@
     }
 
     /* Focused entry points used by the main dashboard. Standalone /dashboard
-       keeps the original combined Member B console unchanged. */
+       keeps the original combined evidence console unchanged. */
     body[data-agent-view="agent3"] #summary .stat-card:not(:first-child),
     body[data-agent-view="agent3"] .event-card .event-stats,
     body[data-agent-view="agent3"] .event-card .timeline,
@@ -317,25 +319,74 @@
     tbody tr:hover td { background: #f8fafc; }
     .alert-danger, .error-box { background: #fcebea; border-color: #efc5c2; color: #b42318; }
     .alert-warn { background: #fff6e8; border-color: #f0d9b3; color: #87540f; }
+
+    /* Unified controls: solid primary, subtle secondary, no pill outlines. */
+    body { font-size: 13px; }
+    h1 { font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -.4px; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .7px; }
+    .event-title { font-size: 15px; font-weight: 600; }
+    .stat-label { font-size: 11px; font-weight: 600; letter-spacing: .5px; }
+    .mode-badge {
+      height: 34px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    select.mode-badge { color: var(--ink); font-weight: 600; }
+    .mode-dot { box-shadow: none; }
+    .top-actions { gap: 8px; }
+    .chip, .badge { border-color: transparent; }
+    button.primary {
+      height: 34px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: none;
+    }
+    button.primary:hover { background: #285d9f; }
+    .stat-value { font-size: 24px; font-weight: 700; }
+    .stat-card, .panel, .event-card, .table-wrap { border-radius: 12px; }
+    .section-kicker, .alert-label { font-size: 11px; font-weight: 600; letter-spacing: .5px; }
+    .panel-head h2 { font-size: 15px; font-weight: 600; }
+    .stance { font-weight: 600; }
+    .badge, .chip { font-size: 10px; font-weight: 600; }
+    .chip, .badge,
+    .chip.amber, .chip.gray,
+    .badge-teal, .badge-blue, .badge-green, .badge-red, .badge-amber, .badge-gray, .badge-purple {
+      border-color: transparent !important;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark"><span class="radar-mark"><i></i><i></i><span></span></span></span>
-      <span class="brand-text"><b>Fraud Radar 2.0</b><small>MEMBER B · RISK INTELLIGENCE</small></span>
+      <span class="brand-mark" id="brandMark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+      <span class="brand-text"><b>Fraud Radar 2.0</b></span>
     </div>
     <div class="top-actions">
-      <span class="mode-badge"><span class="mode-dot"></span><span id="modeBadge">connecting…</span></span>
-      <button id="runBtn" class="primary" type="button">Run demo</button>
+      <select id="langSelect" class="mode-badge" aria-label="Language">
+        <option value="en">English</option>
+        <option value="zh-CN">简体中文</option>
+        <option value="zh-TW">繁體中文</option>
+      </select>
+      <span class="mode-badge"><span class="mode-dot"></span><span id="modeBadge" data-i18n="connecting…">connecting…</span></span>
+      <button id="runBtn" class="primary" data-i18n="Run demo" type="button">Run demo</button>
     </div>
   </header>
 
   <main>
     <div class="page-head">
       <div>
-        <span class="eyebrow">AGENT 3 · EVENT DETECTION &nbsp;→&nbsp; AGENT 4 · EVIDENCE VERIFICATION</span>
-        <h1>Event &amp; Evidence Console</h1>
+        <span class="eyebrow" data-i18n="Agent 3 · Event Detection → Agent 4 · Evidence Verification">Agent 3 · Event Detection → Agent 4 · Evidence Verification</span>
+        <h1 data-i18n="Event & Evidence Console">Event &amp; Evidence Console</h1>
       </div>
     </div>
 
@@ -345,40 +396,266 @@
     <section class="panel">
       <div class="panel-head">
         <div>
-          <span class="section-kicker">Event intelligence</span>
-          <h2>Risk events &amp; evidence</h2>
+          <span class="section-kicker" data-i18n="Event intelligence">Event intelligence</span>
+          <h2 data-i18n="Risk events & evidence">Risk events &amp; evidence</h2>
         </div>
         <span class="panel-meta" id="eventCount"></span>
       </div>
-      <div id="events"><div class="empty">Loading mock data…</div></div>
+      <div id="events"><div class="empty" data-i18n="Loading mock data…">Loading mock data…</div></div>
     </section>
   </main>
 
   <script>
-    const agentView = new URLSearchParams(window.location.search).get('view');
-    if (agentView === 'agent3' || agentView === 'agent4') {
+    const params = new URLSearchParams(window.location.search);
+    const agentView = params.get('view');
+    const embedded = params.get('embedded') === '1';
+    const SUPPORTED_LANGUAGES = ['en', 'zh-CN', 'zh-TW'];
+    const LANGUAGE_STORAGE_KEY = 'curisk.agent34.language';
+    const BRAND_ICONS = {
+      agent3: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+      agent4: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>'
+    };
+
+    const B_I18N = {
+      'zh-CN': {
+        'connecting…': '连接中…',
+        'Mock LLM': 'Mock 模型',
+        'DeepSeek': 'DeepSeek',
+        'API offline': 'API 离线',
+        'Run demo': '运行示例',
+        'Running…': '运行中…',
+        'Agent 3 · Event Detection → Agent 4 · Evidence Verification': 'Agent 3 · 事件检测 → Agent 4 · 证据核验',
+        'AGENT 3 · EVENT DETECTION': 'Agent 3 · 事件检测',
+        'AGENT 4 · EVIDENCE VERIFICATION': 'Agent 4 · 证据核验',
+        'Event & Evidence Console': '事件与证据控制台',
+        'Risk Event Detection': '风险事件检测',
+        'Evidence Verification': '证据核验',
+        'Event intelligence': '事件情报',
+        'Event detection': '事件检测',
+        'Evidence verification': '证据核验',
+        'Risk events & evidence': '风险事件与证据',
+        'Detected risk events': '检测到的风险事件',
+        'Verified evidence and contradictions': '已验证证据与矛盾',
+        'Loading mock data…': '正在加载 Mock 数据…',
+        'Running Agent 3 and Agent 4…': '正在运行 Agent 3 和 Agent 4…',
+        'No risk events detected.': '未检测到风险事件。',
+        'Events': '事件',
+        'Contradictions': '矛盾',
+        'Human review': '人工复核',
+        'Ignored': '已忽略',
+        'Document review': '文档复核',
+        'Ignored documents': '已忽略文档',
+        '{n} events': '{n} 个事件',
+        'Not verified': '未核验',
+        'Evidence conflict': '证据冲突',
+        'supports': '支持',
+        'contradicts': '相矛盾',
+        'neutral': '中立',
+        'supporting source groups': '支持来源组',
+        'total source groups': '来源组总数',
+        'evidence items': '证据条目',
+        'contradicting docs': '矛盾文档',
+        'Document': '文档',
+        'Source': '来源',
+        'Type': '类型',
+        'Published': '发布时间',
+        'Origin group': '来源组',
+        'Reliability': '可靠性',
+        'Stance': '立场',
+        'Status': '状态',
+        'Claims': '主张',
+        'Regulator': '监管机构',
+        'Exchange': '交易所',
+        'Company official': '公司官方',
+        'Mainstream news': '主流新闻',
+        'Financial media': '财经媒体',
+        'Self media': '自媒体',
+        'Unknown': '未知',
+        'Financial Risk': '财务风险',
+        'Legal & Regulatory Risk': '法律与监管风险',
+        'Reputation Risk': '声誉风险',
+        'Operational Risk': '运营风险',
+        'Transaction Risk': '交易风险',
+        'Cyber & Network Risk': '网络与信息安全风险',
+        'Verified': '已验证',
+        'Partially supported': '部分支持',
+        'Pending': '待验证',
+        'Contradicted': '存在矛盾',
+        'New': '新事件',
+        'Ongoing': '持续',
+        'Update': '进展',
+        'Low': '低',
+        'Medium': '中',
+        'High': '高',
+        'Critical': '严重',
+        'Low entity match confidence': '实体匹配置信度低',
+        'Missing entity match': '缺少实体匹配',
+        'Entity match needs review': '实体匹配需复核',
+        'Ambiguous entity match': '实体匹配存在歧义',
+        'Unmatched entity': '实体未匹配',
+        'Event extraction failed': '事件提取失败',
+        'Fraud Radar 2.0 · Evidence Console': 'Fraud Radar 2.0 · 证据控制台',
+      },
+      'zh-TW': {
+        'connecting…': '連線中…',
+        'Mock LLM': 'Mock 模型',
+        'DeepSeek': 'DeepSeek',
+        'API offline': 'API 離線',
+        'Run demo': '執行範例',
+        'Running…': '執行中…',
+        'Agent 3 · Event Detection → Agent 4 · Evidence Verification': 'Agent 3 · 事件偵測 → Agent 4 · 證據核驗',
+        'AGENT 3 · EVENT DETECTION': 'Agent 3 · 事件偵測',
+        'AGENT 4 · EVIDENCE VERIFICATION': 'Agent 4 · 證據核驗',
+        'Event & Evidence Console': '事件與證據控制台',
+        'Risk Event Detection': '風險事件偵測',
+        'Evidence Verification': '證據核驗',
+        'Event intelligence': '事件情報',
+        'Event detection': '事件偵測',
+        'Evidence verification': '證據核驗',
+        'Risk events & evidence': '風險事件與證據',
+        'Detected risk events': '偵測到的風險事件',
+        'Verified evidence and contradictions': '已驗證證據與矛盾',
+        'Loading mock data…': '正在載入 Mock 資料…',
+        'Running Agent 3 and Agent 4…': '正在執行 Agent 3 和 Agent 4…',
+        'No risk events detected.': '未偵測到風險事件。',
+        'Events': '事件',
+        'Contradictions': '矛盾',
+        'Human review': '人工複核',
+        'Ignored': '已忽略',
+        'Document review': '文件複核',
+        'Ignored documents': '已忽略文件',
+        '{n} events': '{n} 個事件',
+        'Not verified': '未核驗',
+        'Evidence conflict': '證據衝突',
+        'supports': '支持',
+        'contradicts': '相矛盾',
+        'neutral': '中立',
+        'supporting source groups': '支持來源群組',
+        'total source groups': '來源群組總數',
+        'evidence items': '證據條目',
+        'contradicting docs': '矛盾文件',
+        'Document': '文件',
+        'Source': '來源',
+        'Type': '類型',
+        'Published': '發布時間',
+        'Origin group': '來源群組',
+        'Reliability': '可靠性',
+        'Stance': '立場',
+        'Status': '狀態',
+        'Claims': '主張',
+        'Regulator': '監管機構',
+        'Exchange': '交易所',
+        'Company official': '公司官方',
+        'Mainstream news': '主流新聞',
+        'Financial media': '財經媒體',
+        'Self media': '自媒體',
+        'Unknown': '未知',
+        'Financial Risk': '財務風險',
+        'Legal & Regulatory Risk': '法律與監管風險',
+        'Reputation Risk': '聲譽風險',
+        'Operational Risk': '營運風險',
+        'Transaction Risk': '交易風險',
+        'Cyber & Network Risk': '網路與資訊安全風險',
+        'Verified': '已驗證',
+        'Partially supported': '部分支持',
+        'Pending': '待驗證',
+        'Contradicted': '存在矛盾',
+        'New': '新事件',
+        'Ongoing': '持續',
+        'Update': '進展',
+        'Low': '低',
+        'Medium': '中',
+        'High': '高',
+        'Critical': '嚴重',
+        'Low entity match confidence': '實體匹配信心度低',
+        'Missing entity match': '缺少實體匹配',
+        'Entity match needs review': '實體匹配需複核',
+        'Ambiguous entity match': '實體匹配存在歧義',
+        'Unmatched entity': '實體未匹配',
+        'Event extraction failed': '事件擷取失敗',
+        'Fraud Radar 2.0 · Evidence Console': 'Fraud Radar 2.0 · 證據控制台',
+      }
+    };
+
+    let currentLanguage = (() => {
+      const fromUrl = params.get('lang');
+      if (SUPPORTED_LANGUAGES.includes(fromUrl)) return fromUrl;
+      try {
+        const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+        if (SUPPORTED_LANGUAGES.includes(saved)) return saved;
+      } catch (_) { /* storage unavailable */ }
+      return 'en';
+    })();
+    let currentMode = 'connecting';
+
+    function t(key, vars) {
+      const dict = B_I18N[currentLanguage];
+      let out = dict && Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : key;
+      if (vars) {
+        for (const [name, value] of Object.entries(vars)) {
+          out = out.split(`{${name}}`).join(String(value));
+        }
+      }
+      return out;
+    }
+
+    function applyViewLabels() {
+      if (agentView !== 'agent3' && agentView !== 'agent4') return;
       document.body.dataset.agentView = agentView;
-      document.querySelector('.page-head .eyebrow').textContent = agentView === 'agent3'
-        ? 'AGENT 3 · EVENT DETECTION'
-        : 'AGENT 4 · EVIDENCE VERIFICATION';
-      document.querySelector('.page-head h1').textContent = agentView === 'agent3'
-        ? 'Risk Event Detection'
-        : 'Evidence Verification';
-      document.querySelector('.panel-head .section-kicker').textContent = agentView === 'agent3'
-        ? 'Event detection'
-        : 'Evidence verification';
-      document.querySelector('.panel-head h2').textContent = agentView === 'agent3'
-        ? 'Detected risk events'
-        : 'Verified evidence and contradictions';
+      const brandMark = document.getElementById('brandMark');
+      if (brandMark) brandMark.innerHTML = BRAND_ICONS[agentView];
+      document.querySelector('.page-head .eyebrow').textContent = t(
+        agentView === 'agent3' ? 'AGENT 3 · EVENT DETECTION' : 'AGENT 4 · EVIDENCE VERIFICATION'
+      );
+      document.querySelector('.page-head h1').textContent = t(
+        agentView === 'agent3' ? 'Risk Event Detection' : 'Evidence Verification'
+      );
+      document.querySelector('.panel-head .section-kicker').textContent = t(
+        agentView === 'agent3' ? 'Event detection' : 'Evidence verification'
+      );
+      document.querySelector('.panel-head h2').textContent = t(
+        agentView === 'agent3' ? 'Detected risk events' : 'Verified evidence and contradictions'
+      );
+    }
+
+    function renderMode() {
+      const el = document.getElementById('modeBadge');
+      if (!el) return;
+      if (currentMode === 'mock') el.textContent = t('Mock LLM');
+      else if (currentMode === 'deepseek') el.textContent = t('DeepSeek');
+      else if (currentMode === 'offline') el.textContent = t('API offline');
+      else el.textContent = t('connecting…');
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLanguage;
+      document.title = t('Fraud Radar 2.0 · Evidence Console');
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      applyViewLabels();
+      const runBtn = document.getElementById('runBtn');
+      if (runBtn) runBtn.textContent = state.running ? t('Running…') : t('Run demo');
+      renderMode();
+      const langSelect = document.getElementById('langSelect');
+      if (langSelect) langSelect.value = currentLanguage;
+      if (state.detection) render();
+    }
+
+    function setLanguage(language) {
+      if (!SUPPORTED_LANGUAGES.includes(language)) return;
+      currentLanguage = language;
+      try { window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language); } catch (_) { /* ignore */ }
+      applyLanguage();
     }
 
     const DIMENSION_LABELS = {
-      financial_risk: 'Financial Risk · 财务风险',
-      legal_regulatory_risk: 'Legal & Regulatory Risk · 法律与监管风险',
-      reputation_risk: 'Reputation Risk · 声誉风险',
-      operational_risk: 'Operational Risk · 运营风险',
-      transaction_risk: 'Transaction Risk · 交易风险',
-      cyber_network_risk: 'Cyber & Network Risk · 网络安全风险'
+      financial_risk: 'Financial Risk',
+      legal_regulatory_risk: 'Legal & Regulatory Risk',
+      reputation_risk: 'Reputation Risk',
+      operational_risk: 'Operational Risk',
+      transaction_risk: 'Transaction Risk',
+      cyber_network_risk: 'Cyber & Network Risk'
     };
     const COARSE_DIMENSION = {
       financial: 'financial_risk',
@@ -389,13 +666,13 @@
       cyber: 'cyber_network_risk'
     };
     const VERIFICATION_LABELS = {
-      verified: 'Verified · 已验证',
-      partially_supported: 'Partially supported · 部分支持',
-      pending: 'Pending · 待验证',
-      contradicted: 'Contradicted · 存在矛盾'
+      verified: 'Verified',
+      partially_supported: 'Partially supported',
+      pending: 'Pending',
+      contradicted: 'Contradicted'
     };
-    const EVENT_STATUS_LABELS = { new: 'new · 新事件', ongoing: 'ongoing · 持续', update: 'update · 进展' };
-    const SEVERITY_LABELS = { low: 'low · 低', medium: 'medium · 中', high: 'high · 高', critical: 'critical · 严重' };
+    const EVENT_STATUS_LABELS = { new: 'New', ongoing: 'Ongoing', update: 'Update' };
+    const SEVERITY_LABELS = { low: 'Low', medium: 'Medium', high: 'High', critical: 'Critical' };
     const SOURCE_TYPE_LABELS = {
       regulator: 'Regulator',
       exchange: 'Exchange',
@@ -413,7 +690,7 @@
       entity_match_unmatched: 'Unmatched entity'
     };
 
-    const state = { documents: [], detection: null, verifications: [] };
+    const state = { documents: [], detection: null, verifications: [], running: false };
 
     function escapeHtml(value) {
       return String(value ?? '')
@@ -443,8 +720,8 @@
 
     function reviewReasonLabel(item) {
       if (item.detail) return item.detail;
-      if (REVIEW_REASON_LABELS[item.reason]) return REVIEW_REASON_LABELS[item.reason];
-      if (String(item.reason || '').startsWith('extraction_failed')) return 'Event extraction failed';
+      if (REVIEW_REASON_LABELS[item.reason]) return t(REVIEW_REASON_LABELS[item.reason]);
+      if (String(item.reason || '').startsWith('extraction_failed')) return t('Event extraction failed');
       return item.reason;
     }
 
@@ -474,20 +751,21 @@
       try {
         const health = await api('/health');
         const client = health.llm_client || 'unknown';
-        document.getElementById('modeBadge').textContent = client.toLowerCase().includes('mock')
-          ? 'Mock LLM'
-          : 'DeepSeek';
+        currentMode = client.toLowerCase().includes('mock') ? 'mock' : 'deepseek';
+        renderMode();
       } catch (error) {
-        document.getElementById('modeBadge').textContent = 'API offline';
+        currentMode = 'offline';
+        renderMode();
       }
     }
 
     async function runDemo() {
       const button = document.getElementById('runBtn');
+      state.running = true;
       button.disabled = true;
-      button.textContent = 'Running…';
+      button.textContent = t('Running…');
       const eventsBox = document.getElementById('events');
-      eventsBox.innerHTML = '<div class="empty">Running Agent 3 and Agent 4…</div>';
+      eventsBox.innerHTML = `<div class="empty">${escapeHtml(t('Running Agent 3 and Agent 4…'))}</div>`;
 
       try {
         const docsResponse = await api('/mock/documents');
@@ -514,8 +792,9 @@
       } catch (error) {
         eventsBox.innerHTML = `<div class="error-box">${escapeHtml(error.message || error)}</div>`;
       } finally {
+        state.running = false;
         button.disabled = false;
-        button.textContent = 'Run demo';
+        button.textContent = t('Run demo');
       }
     }
 
@@ -537,27 +816,27 @@
       const humanReviewCount = reviewItems.length + eventReviewCount;
 
       document.getElementById('summary').innerHTML = [
-        statCard('Events · 事件', events.length, 'teal'),
-        statCard('Contradictions · 矛盾', contradictionCount, 'red'),
-        statCard('Human review · 人工复核', humanReviewCount, 'amber'),
-        statCard('Ignored · 已忽略', ignored.length, 'slate')
+        statCard(t('Events'), events.length, 'teal'),
+        statCard(t('Contradictions'), contradictionCount, 'red'),
+        statCard(t('Human review'), humanReviewCount, 'amber'),
+        statCard(t('Ignored'), ignored.length, 'slate')
       ].join('');
 
       const intake = document.getElementById('intake');
       const intakeParts = [];
       if (reviewItems.length) {
-        intakeParts.push(`<div class="intake-group"><span class="intake-label">Document review</span>${reviewItems.map(item => `<span class="chip amber" title="${escapeHtml(item.reason)}">${escapeHtml(item.document_id)} · ${escapeHtml(reviewReasonLabel(item))}</span>`).join('')}</div>`);
+        intakeParts.push(`<div class="intake-group"><span class="intake-label">${escapeHtml(t('Document review'))}</span>${reviewItems.map(item => `<span class="chip amber" title="${escapeHtml(item.reason)}">${escapeHtml(item.document_id)} · ${escapeHtml(reviewReasonLabel(item))}</span>`).join('')}</div>`);
       }
       if (ignored.length) {
-        intakeParts.push(`<div class="intake-group"><span class="intake-label">Ignored documents</span>${ignored.map(id => `<span class="chip gray">${escapeHtml(id)}</span>`).join('')}</div>`);
+        intakeParts.push(`<div class="intake-group"><span class="intake-label">${escapeHtml(t('Ignored documents'))}</span>${ignored.map(id => `<span class="chip gray">${escapeHtml(id)}</span>`).join('')}</div>`);
       }
       intake.innerHTML = intakeParts.join('');
       intake.classList.toggle('hidden', intakeParts.length === 0);
 
-      document.getElementById('eventCount').textContent = `${events.length} events`;
+      document.getElementById('eventCount').textContent = t('{n} events', { n: events.length });
       const eventsBox = document.getElementById('events');
       if (!events.length) {
-        eventsBox.innerHTML = '<div class="empty">No risk events detected.</div>';
+        eventsBox.innerHTML = `<div class="empty">${escapeHtml(t('No risk events detected.'))}</div>`;
       } else {
         eventsBox.innerHTML = events.map(event => {
           const verification = verifications.find(item => item.event.event_id === event.event_id);
@@ -569,13 +848,13 @@
     function renderEvent(event, result) {
       const status = result?.verification_status || 'pending';
       const dimensionId = event.dimension_id || COARSE_DIMENSION[event.event_type] || '';
-      const dimensionLabel = DIMENSION_LABELS[dimensionId] || dimensionId || event.event_type;
+      const dimensionLabel = t(DIMENSION_LABELS[dimensionId] || dimensionId || event.event_type);
       const subtype = event.event_subtype || event.event_type;
       const verificationLabel = result
-        ? (VERIFICATION_LABELS[result.verification_status] || result.verification_status)
-        : 'Not verified';
-      const eventStatusLabel = EVENT_STATUS_LABELS[event.event_status] || event.event_status;
-      const severityLabel = SEVERITY_LABELS[event.event_severity] || event.event_severity;
+        ? t(VERIFICATION_LABELS[result.verification_status] || result.verification_status)
+        : t('Not verified');
+      const eventStatusLabel = t(EVENT_STATUS_LABELS[event.event_status] || event.event_status);
+      const severityLabel = t(SEVERITY_LABELS[event.event_severity] || event.event_severity);
 
       const timeline = (event.timeline || []).map(item => `
         <span class="timeline-item"><b>${escapeHtml(item.event_time)}</b> · ${escapeHtml(item.document_id)}</span>
@@ -583,13 +862,13 @@
 
       const conflicts = result?.contradictions || [];
       const conflictHtml = conflicts.length
-        ? `<div class="alert alert-danger"><span class="alert-label">Evidence conflict</span>${conflicts.map(conflict => `
+        ? `<div class="alert alert-danger"><span class="alert-label">${escapeHtml(t('Evidence conflict'))}</span>${conflicts.map(conflict => `
             <div class="conflict-row"><b>${escapeHtml(conflict.claim)}</b>${Object.entries(conflict.values || {}).map(([value, docs]) => `<span class="claim-chip">${escapeHtml(value)}: ${escapeHtml(docs.join(', '))}</span>`).join('')}</div>
           `).join('')}</div>`
         : '';
 
       const reviewHtml = result?.needs_human_review
-        ? `<div class="alert alert-warn"><span class="alert-label">Human review</span>${escapeHtml((result.review_reasons || []).join(' · '))}</div>`
+        ? `<div class="alert alert-warn"><span class="alert-label">${escapeHtml(t('Human review'))}</span>${escapeHtml((result.review_reasons || []).join(' · '))}</div>`
         : '';
 
       const evidenceRows = (result?.evidence || []).map(item => {
@@ -610,12 +889,12 @@
           <tr>
             <td><span class="doc-id">${escapeHtml(item.document_id)}</span>${revision}</td>
             <td>${source}</td>
-            <td>${escapeHtml(SOURCE_TYPE_LABELS[item.source_type] || item.source_type)}</td>
+            <td>${escapeHtml(t(SOURCE_TYPE_LABELS[item.source_type] || item.source_type))}</td>
             <td>${escapeHtml(formatDate(item.published_at))}</td>
             <td>${escapeHtml(item.independence_group)}</td>
             <td><div class="rel"><span class="rel-score">${escapeHtml(item.reliability_score)}</span><span class="rel-track"><i class="rel-fill rel-${relTone}" style="width:${Math.round(item.reliability_score * 100)}%"></i></span></div></td>
-            <td><span class="stance ${stance[1]}">${stance[0]}</span></td>
-            <td>${badge(VERIFICATION_LABELS[item.verification_status] || item.verification_status, verificationTone(item.verification_status))}</td>
+            <td><span class="stance ${stance[1]}">${escapeHtml(t(stance[0]))}</span></td>
+            <td>${badge(t(VERIFICATION_LABELS[item.verification_status] || item.verification_status), verificationTone(item.verification_status))}</td>
             <td>${claims || '<span class="muted">—</span>'}</td>
           </tr>`;
       }).join('');
@@ -639,10 +918,10 @@
           <p class="event-desc">${escapeHtml(event.description)}</p>
 
           <div class="event-stats">
-            <span><strong>${result?.independent_sources ?? '—'}</strong> supporting source groups</span>
-            <span><strong>${result?.independent_sources_total ?? '—'}</strong> total source groups</span>
-            <span><strong>${(result?.evidence || []).length}</strong> evidence items</span>
-            <span><strong>${(result?.contradicting_evidence || []).length}</strong> contradicting docs</span>
+            <span><strong>${result?.independent_sources ?? '—'}</strong> ${escapeHtml(t('supporting source groups'))}</span>
+            <span><strong>${result?.independent_sources_total ?? '—'}</strong> ${escapeHtml(t('total source groups'))}</span>
+            <span><strong>${(result?.evidence || []).length}</strong> ${escapeHtml(t('evidence items'))}</span>
+            <span><strong>${(result?.contradicting_evidence || []).length}</strong> ${escapeHtml(t('contradicting docs'))}</span>
           </div>
 
           <div class="timeline">${timeline}</div>
@@ -653,9 +932,9 @@
             <table>
               <thead>
                 <tr>
-                  <th>Document</th><th>Source</th><th>Type</th><th>Published</th>
-                  <th>Origin group</th><th>Reliability</th><th>Stance</th>
-                  <th>Status</th><th>Claims</th>
+                  <th>${escapeHtml(t('Document'))}</th><th>${escapeHtml(t('Source'))}</th><th>${escapeHtml(t('Type'))}</th><th>${escapeHtml(t('Published'))}</th>
+                  <th>${escapeHtml(t('Origin group'))}</th><th>${escapeHtml(t('Reliability'))}</th><th>${escapeHtml(t('Stance'))}</th>
+                  <th>${escapeHtml(t('Status'))}</th><th>${escapeHtml(t('Claims'))}</th>
                 </tr>
               </thead>
               <tbody>${evidenceRows}</tbody>
@@ -665,6 +944,32 @@
       `;
     }
 
+    const langSelect = document.getElementById('langSelect');
+    if (embedded && langSelect) langSelect.hidden = true;
+    if (langSelect) {
+      langSelect.value = currentLanguage;
+      langSelect.addEventListener('change', () => setLanguage(langSelect.value));
+    }
+
+    const allowedParentOrigins = new Set([
+      window.location.origin,
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      'http://localhost:4173',
+      'http://127.0.0.1:4173'
+    ]);
+    try {
+      if (document.referrer) allowedParentOrigins.add(new URL(document.referrer).origin);
+    } catch (_) { /* ignore malformed referrer */ }
+    window.addEventListener('message', (event) => {
+      if (!allowedParentOrigins.has(event.origin)) return;
+      const data = event.data || {};
+      if (data.type === 'curisk:language' && SUPPORTED_LANGUAGES.includes(data.language)) {
+        setLanguage(data.language);
+      }
+    });
+
+    applyLanguage();
     document.getElementById('runBtn').addEventListener('click', runDemo);
     loadMode().then(runDemo);
   </script>
