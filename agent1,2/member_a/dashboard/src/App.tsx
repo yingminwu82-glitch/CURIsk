@@ -88,7 +88,7 @@ export default function App() {
         <div className="brand-block">
           <div className="brand-mark"><AgentMark /></div>
           <div>
-            <div className="brand-name">Fraud Radar 2.0</div>
+            <div className="brand-name">CURisk</div>
           </div>
         </div>
         <nav className="tabs" aria-label="Dashboard views">
