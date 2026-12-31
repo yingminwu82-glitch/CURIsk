@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fraud Radar 2.0 · Evidence Console</title>
+  <title>CURisk · Evidence Console</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
     :root {
@@ -369,7 +369,7 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark" id="brandMark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-      <span class="brand-text"><b>Fraud Radar 2.0</b></span>
+      <span class="brand-text"><b>CURisk</b></span>
     </div>
     <div class="top-actions">
       <select id="langSelect" class="mode-badge" aria-label="Language">
@@ -494,7 +494,7 @@
         'Ambiguous entity match': '实体匹配存在歧义',
         'Unmatched entity': '实体未匹配',
         'Event extraction failed': '事件提取失败',
-        'Fraud Radar 2.0 · Evidence Console': 'Fraud Radar 2.0 · 证据控制台',
+        'CURisk · Evidence Console': 'CURisk · 证据控制台',
       },
       'zh-TW': {
         'connecting…': '連線中…',
@@ -573,7 +573,7 @@
         'Ambiguous entity match': '實體匹配存在歧義',
         'Unmatched entity': '實體未匹配',
         'Event extraction failed': '事件擷取失敗',
-        'Fraud Radar 2.0 · Evidence Console': 'Fraud Radar 2.0 · 證據控制台',
+        'CURisk · Evidence Console': 'CURisk · 證據控制台',
       }
     };
 
@@ -629,7 +629,7 @@
 
     function applyLanguage() {
       document.documentElement.lang = currentLanguage;
-      document.title = t('Fraud Radar 2.0 · Evidence Console');
+      document.title = t('CURisk · Evidence Console');
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         el.textContent = t(el.dataset.i18n);
       });
