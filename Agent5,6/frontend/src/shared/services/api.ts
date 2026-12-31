@@ -19,6 +19,7 @@ export const api = {
   chatHistory: (id:number,sessionId:number) => request<{analysis_id:number;session_id:number;messages:ChatMessage[]}>(`/api/ai/chat/${id}/${sessionId}`),
   clearChat: (id:number,sessionId:number) => request<{status:string}>(`/api/ai/chat/${id}/${sessionId}`,{method:'DELETE'}),
   demoAssessment: () => request<CorporateAssessment>('/api/corporate/demo', {method:'POST'}),
+  latestCorporate: (entityId:string) => request<CorporateAssessment>(`/api/corporate/entities/${encodeURIComponent(entityId)}/latest`),
   assessCorporate: (entityId:string, body:{weights:Record<string,number>; dimension_scores:Record<string, number|null>}) => request<CorporateAssessment>(`/api/corporate/entities/${entityId}/assess`, {method:'POST', body:JSON.stringify(body)}),
   corporateHistory: (entityId:string) => request<AssessmentSnapshot[]>(`/api/corporate/entities/${entityId}/history`),
   corporateEntities: () => request<ChangeEntity[]>('/api/corporate/entities'),

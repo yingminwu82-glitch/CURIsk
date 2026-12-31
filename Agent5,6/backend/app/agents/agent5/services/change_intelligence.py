@@ -79,6 +79,9 @@ def classify_data_nature(entity_id: str) -> str:
         return "HYPOTHETICAL"
     if eid.startswith("MOCK"):
         return "MOCK"
+    # The ABC case is a seeded demonstration dataset, not a real bank customer.
+    if eid.startswith("ENT-ABC"):
+        return "SYNTHETIC"
     return "REAL"
 
 

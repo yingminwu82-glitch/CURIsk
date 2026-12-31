@@ -31,7 +31,14 @@ export function useCorporateRisk(): CorporateRiskState {
   const reload = useCallback(async () => {
     setBusy(true); setError('')
     try {
-      const result = await api.demoAssessment()
+      const preferredEntity = new URLSearchParams(window.location.search).get('entity') || 'ENT-ABC'
+      let result: CorporateAssessment
+      try {
+        result = await api.latestCorporate(preferredEntity)
+      } catch {
+        // Standalone demos without an integrated assessment still fall back to MOCK-CO.
+        result = await api.demoAssessment()
+      }
       setAssessment(result)
       setHistory(await api.corporateHistory(result.entity_id))
       setOnline(true)

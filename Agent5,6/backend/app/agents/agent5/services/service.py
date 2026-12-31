@@ -210,6 +210,43 @@ class CorporateRiskService:
             report=rule_report,
         )
 
+    def latest(self, entity_id: str) -> CorporateAssessmentResponse:
+        """Return the latest persisted assessment for an entity.
+
+        Used by the standalone Agent 5 workspace so it can display the current
+        integrated ABC assessment instead of seeding the legacy MOCK-CO demo.
+        """
+        row = (
+            self.db.query(CorporateAssessment)
+            .filter(CorporateAssessment.entity_id == entity_id)
+            .order_by(CorporateAssessment.id.desc())
+            .first()
+        )
+        if row is None:
+            raise ValueError(f"no assessment recorded for entity {entity_id}")
+        score_result = scoring.compute_corporate_risk_score(
+            row.dimension_scores or {}, row.weights or {}
+        )
+        return CorporateAssessmentResponse(
+            schema_version=row.schema_version,
+            task_id=row.task_id,
+            status=row.status,
+            created_at=row.created_at,
+            errors=row.errors or [],
+            entity_id=row.entity_id,
+            model_version=row.model_version,
+            assessment_id=row.assessment_id,
+            risk_score=row.risk_score,
+            risk_level=row.risk_level,
+            dimension_scores=score_result.dimension_scores,
+            evidence_confidence=row.evidence_confidence or {},
+            completeness_status=row.completeness_status,
+            missing_dimensions=score_result.missing_dimensions,
+            weight_coverage=score_result.weight_coverage,
+            events=self._events(entity_id),
+            report=row.report or {},
+        )
+
     def history(self, entity_id: str) -> list[AssessmentSnapshotRead]:
         rows = (
             self.db.query(AssessmentSnapshot)

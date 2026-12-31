@@ -25,7 +25,7 @@ export default function Overview({ assessment, busy, onReload, onOpenDetail, sel
     <div className="corp-module">
       <div className="welcome-row">
         <div>
-          <h2>{t("Corporate Risk Overview")}{' '}<span className="mock-badge">{t("MOCK DATA")}</span></h2>
+          <h2>{t("Corporate Risk Overview")}{' '}{assessment.entity_id.startsWith('MOCK') && <span className="mock-badge">{t("MOCK DATA")}</span>}</h2>
           <p>{t("Deterministic six-dimension assessment for entity")}{' '}<b>{assessment.entity_id}</b>.</p>
         </div>
         <button className="primary-button" onClick={onReload} disabled={busy}>{busy ? <LoaderCircle className="spin" size={15} /> : <><RefreshCw size={15} />{' '}{t("Reload")}</>}</button>

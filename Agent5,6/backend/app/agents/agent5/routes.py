@@ -95,6 +95,17 @@ def run_demo(
     return service.run_demo()
 
 
+@router.get("/entities/{entity_id}/latest", response_model=CorporateAssessmentResponse)
+def latest_entity(
+    entity_id: str,
+    service: CorporateRiskService = Depends(get_corporate_risk_service),
+) -> CorporateAssessmentResponse:
+    try:
+        return service.latest(entity_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
 @router.get("/entities/{entity_id}/history", response_model=list[AssessmentSnapshotRead])
 def entity_history(
     entity_id: str,

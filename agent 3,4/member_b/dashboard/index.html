@@ -768,6 +768,33 @@
       eventsBox.innerHTML = `<div class="empty">${escapeHtml(t('Running Agent 3 and Agent 4…'))}</div>`;
 
       try {
+        // Prefer the current integrated ABC events. The legacy 20-document mock
+        // fixture remains as a fallback for standalone B demos.
+        try {
+          const stored = await api('/events');
+          const storedEvents = stored.events || [];
+          if (storedEvents.length) {
+            const verifications = [];
+            for (const event of storedEvents) {
+              let verification = null;
+              try {
+                const response = await api(`/evidence/${encodeURIComponent(event.event_id)}`);
+                verification = response.result || response;
+              } catch (_) {
+                verification = null;
+              }
+              verifications.push({ event, result: verification });
+            }
+            state.documents = [];
+            state.detection = { events: storedEvents };
+            state.verifications = verifications;
+            render();
+            return;
+          }
+        } catch (_) {
+          // Fall through to the legacy local demo below.
+        }
+
         const docsResponse = await api('/mock/documents');
         const documents = docsResponse.documents || [];
         const detection = await api('/events/detect', {

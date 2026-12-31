@@ -45,7 +45,7 @@ export default function RiskIntelligence({ assessment, onOpenDetail, onSelectDim
     <div className="corp-module">
       <div className="welcome-row">
         <div>
-          <h2>{t("Risk Intelligence")}{' '}<span className="mock-badge">{t("MOCK DATA")}</span></h2>
+          <h2>{t("Risk Intelligence")}{' '}{assessment.entity_id.startsWith('MOCK') && <span className="mock-badge">{t("MOCK DATA")}</span>}</h2>
           <p>{t("Risk dependency graph, propagation analysis, what-if simulation and a traceable decision summary.")}</p>
         </div>
       </div>
