@@ -35,7 +35,7 @@ export default function App() {
   const embedded = new URLSearchParams(window.location.search).get("embedded") === "1";
   const agentParam = new URLSearchParams(window.location.search).get("agent");
   useEffect(() => {
-    document.title = `Fraud Radar 2.0 · ${agentParam === "2" ? "Entity Intelligence" : "Information Intelligence"}`;
+    document.title = `CURisk · ${agentParam === "2" ? "Entity Intelligence" : "Information Intelligence"}`;
   }, [agentParam]);
   const visibleTabs = tabsForAgent();
   const [activeTab, setActiveTab] = useState<TabId>(() => tabFromHash(visibleTabs));
@@ -75,7 +75,7 @@ export default function App() {
         <div className="brand-block">
           <div className="brand-mark">{agentParam === "2" ? <Network size={18} /> : <Radio size={18} />}</div>
           <div>
-            <div className="brand-name">Fraud Radar 2.0</div>
+            <div className="brand-name">CURisk</div>
           </div>
         </div>
         <nav className="tabs" aria-label={t("Dashboard views")}>
